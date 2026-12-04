@@ -179,6 +179,8 @@ h1 mark{background:linear-gradient(transparent 58%,var(--mark) 58%);color:inheri
 .prog .b i{display:block;height:100%;background:var(--acc)}
 .prog small{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--muted)}
 .row .arr{color:var(--muted)}
+.row.soon{cursor:default}.row.soon:hover{background:transparent}.row.soon .arr{opacity:.25}
+.soonb{font-size:12px;font-weight:600;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:2px 10px}
 .total{display:flex;justify-content:flex-end;gap:12px;padding:14px 22px;font-size:14px;border-top:2px solid var(--ink)}
 .total b{font-family:"JetBrains Mono",monospace}
 
@@ -326,7 +328,7 @@ var T={
   secI:{ro:'Structura testului',ru:'Структура теста',en:'Structure of the paper'},
   secIp:{ro:'Alege un item ca să exersezi variante noi, cu rezolvare și teorie.',ru:'Выберите задание, чтобы решать новые варианты с решением и теорией.',en:'Pick an item to practise new variants, with solutions and theory.'},
   hN:{ro:'Nr.',ru:'№',en:'No.'}, hI:{ro:'Item',ru:'Задание',en:'Item'}, hD:{ro:'Domenii',ru:'Разделы',en:'Topics'}, hP:{ro:'Punctaj',ru:'Баллы',en:'Points'}, hG:{ro:'Progres',ru:'Прогресс',en:'Progress'},
-  tot:{ro:'Total',ru:'Всего',en:'Total'}, all:{ro:'Toate',ru:'Все',en:'All'}, pu:{ro:'p',ru:'б',en:'pts'},
+  tot:{ro:'Total',ru:'Всего',en:'Total'}, soon:{ro:'în curând',ru:'скоро',en:'coming soon'}, all:{ro:'Toate',ru:'Все',en:'All'}, pu:{ro:'p',ru:'б',en:'pts'},
   lic:{ro:'Licență',ru:'Лицензия',en:'License'}
 };
 var DOM={
@@ -350,15 +352,17 @@ var ITEMS={
   3:{p:10,d:['all'],ro:['Adevărat sau fals','5 afirmații de evaluat'],ru:['Верно или неверно','5 утверждений'],en:['True or false','5 statements to judge']},
   4:{p:4,d:['mec','el'],ro:['Reprezentarea forțelor','Toate forțele, pe desen'],ru:['Изображение сил','Все силы на рисунке'],en:['Drawing forces','Every force, on the diagram']},
   5:{p:6,d:['cua'],ro:['Fotoefect și modelul Bohr','Lucru de extracție, tensiune de stopare, niveluri'],ru:['Фотоэффект и модель Бора','Работа выхода, задерживающее напряжение, уровни'],en:['Photoelectric effect & Bohr','Work function, stopping voltage, levels']},
-  6:{p:5,d:['mec'],ro:['Cinematică și impuls','Grafice v(t), distanță, ciocniri'],ru:['Кинематика и импульс','Графики v(t), путь, столкновения'],en:['Kinematics & momentum','v(t) graphs, distance, collisions']},
+  6:{p:5,d:['mec'],ro:['Cinematică și impuls','Grafice v(t), distanță, accelerație'],ru:['Кинематика и импульс','Графики v(t), путь, ускорение'],en:['Kinematics & momentum','v(t) graphs, distance, acceleration']},
   7:{p:7,d:['el','mec'],ro:['Electrostatică și lucru mecanic','Câmp rezultant, condensatoare, graficul F(x)'],ru:['Электростатика и работа','Поле, конденсаторы, график F(x)'],en:['Electrostatics & work','Net field, capacitors, F(x) graph']},
   8:{p:9,d:['term'],ro:['Termodinamica gazului ideal','Procese din grafic, Q, L, ΔU'],ru:['Термодинамика идеального газа','Процессы по графику, Q, A, ΔU'],en:['Ideal-gas thermodynamics','Processes from graphs, Q, W, ΔU']},
-  9:{p:9,d:['el'],ro:['Circuite electrice','Ohm pentru circuitul întreg, condensator, LC'],ru:['Электрические цепи','Закон Ома для полной цепи, конденсатор, LC'],en:['Electric circuits','Ohm’s law for a full circuit, capacitor, LC']},
+  9:{p:9,d:['el'],ro:['Circuite electrice','Ohm pentru circuitul întreg, voltmetru, întrerupător'],ru:['Электрические цепи','Закон Ома для полной цепи, вольтметр, ключ'],en:['Electric circuits','Ohm’s law for a full circuit, voltmeter, switch']},
   10:{p:11,d:['mec','term'],ro:['Problemă: legi de conservare','Energie, plan înclinat, ciocniri cu încălzire'],ru:['Задача: законы сохранения','Энергия, наклонная плоскость, удары с нагревом'],en:['Problem: conservation laws','Energy, inclines, collisions with heating']},
   11:{p:11,d:['opt','el','term'],ro:['Problemă: câmpuri, optică, gaze','Rețea de difracție, particule în câmpuri, piston'],ru:['Задача: поля, оптика, газы','Решётка, частицы в полях, поршень'],en:['Problem: fields, optics, gases','Grating, particles in fields, piston']},
   12:{p:8,d:['exp'],ro:['Experimentul','Metodă, schemă, formula de calcul'],ru:['Эксперимент','Метод, схема, расчётная формула'],en:['The experiment','Method, setup sketch, formula']}
 };
 /* Schema de convertire Fizica (R): [punctaj minim, notă] */
+/* itemii publicați (ceilalți apar „în curând”) — LINK: adaugă numărul aici când pagina itemului e gata */
+var READY=[1,2,3,5,6,7,8,9];
 var SCALE=[[0,1],[1,2],[9,3],[17,4],[25,5],[42,6],[58,7],[74,8],[90,9],[96,10]];
 function grade(p){var g=1;SCALE.forEach(function(s){if(p>=s[0])g=s[1]});return g}
 
@@ -377,14 +381,14 @@ function drawRows(){
   PARTS.forEach(function(P){
     h+='<div class="part">'+P.h[lang]+' <span>· '+P.s+' '+t('pu')+'</span></div>';
     P.items.forEach(function(n){
-      var it=ITEMS[n],pr=progress(n),show=!filter||it.d.indexOf(filter)>-1||it.d[0]==='all';
-      h+='<a class="row'+(show?'':' dim')+'" style="--c:var('+DOM[it.d[0]].c+')" href="item-'+(n<10?'0':'')+n+'.html">'+
+      var it=ITEMS[n],pr=progress(n),show=!filter||it.d.indexOf(filter)>-1||it.d[0]==='all',ready=READY.indexOf(n)>-1;
+      h+='<'+(ready?'a':'div')+' class="row'+(show?'':' dim')+(ready?'':' soon')+'" style="--c:var('+DOM[it.d[0]].c+')"'+(ready?' href="item-'+(n<10?'0':'')+n+'.html"':'')+'>'+
         '<span class="n">'+n+'</span>'+
         '<div class="t"><h3 data-p="'+it.p+' '+t('pu')+'">'+it[lang][0]+'</h3><p>'+it[lang][1]+'</p></div>'+
         '<div class="doms">'+it.d.map(function(k){return '<span class="dom" style="--c:var('+DOM[k].c+')">'+DOM[k][lang]+'</span>'}).join('')+'</div>'+
         '<span class="pt">'+it.p+' '+t('pu')+'</span>'+
-        '<div class="prog"><div class="b"><i style="width:'+(pr*2)+'%"></i></div><small>'+pr+'/50</small></div>'+
-        '<svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>';
+        (ready?'<div class="prog"><div class="b"><i style="width:'+(pr*2)+'%"></i></div><small>'+pr+'/50</small></div>':'<div class="prog"><span class="soonb">'+t('soon')+'</span></div>')+
+        '<svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></'+(ready?'a':'div')+'>';
     });
   });
   $('rows').innerHTML=h;
