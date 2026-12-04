@@ -39,7 +39,19 @@ html:not(.dark) body{
   background-attachment:fixed;
 }
 html:not(.dark){--paper:rgba(255,253,248,.93)}
-html.dark body{background-color:#1c2536;background-image:radial-gradient(900px 600px at 0% 0%,rgba(52,211,166,.16),transparent 60%),radial-gradient(800px 600px at 100% 20%,rgba(122,108,240,.20),transparent 60%),radial-gradient(900px 700px at 50% 100%,rgba(56,130,220,.18),transparent 60%),linear-gradient(160deg,#1d2a3f 0%,#1c2536 45%,#241f3d 100%);background-attachment:fixed}
+html.dark body{
+  /* noapte: caiet în pătrățele (linii deschise, discrete) peste degradeul albastru-violet */
+  background-color:#1c2536;
+  background-image:
+    linear-gradient(rgba(160,190,240,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(160,190,240,.08) 1px,transparent 1px),
+    radial-gradient(900px 600px at 0% 0%,rgba(52,211,166,.16),transparent 60%),
+    radial-gradient(800px 600px at 100% 20%,rgba(122,108,240,.20),transparent 60%),
+    radial-gradient(900px 700px at 50% 100%,rgba(56,130,220,.18),transparent 60%),
+    linear-gradient(160deg,#1d2a3f 0%,#1c2536 45%,#241f3d 100%);
+  background-size:24px 24px,24px 24px,auto,auto,auto,auto;
+  background-attachment:fixed;
+}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
