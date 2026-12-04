@@ -33,6 +33,20 @@ html.dark{
   --shadow:0 1px 0 rgba(0,0,0,.2),0 14px 34px -18px rgba(5,10,25,.7);
   --d-mec:#7aa8f7; --d-term:#ff9370; --d-el:#b39af3; --d-opt:#4fd0ec; --d-cua:#ea86d6; --d-exp:#34d3a6; --d-all:#a3afc2;
 }
+/* zi: foaie de caiet în pătrățele + pete de culoare în degrade */
+html:not(.dark) body{
+  background-color:#f7f5ef;
+  background-image:
+    linear-gradient(rgba(64,120,200,.14) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(64,120,200,.14) 1px,transparent 1px),
+    radial-gradient(900px 600px at 0% 0%,rgba(14,159,126,.16),transparent 60%),
+    radial-gradient(800px 600px at 100% 15%,rgba(122,108,240,.15),transparent 60%),
+    radial-gradient(900px 700px at 30% 100%,rgba(255,170,90,.18),transparent 60%),
+    radial-gradient(700px 500px at 100% 90%,rgba(56,130,220,.14),transparent 60%);
+  background-size:24px 24px,24px 24px,auto,auto,auto,auto;
+  background-attachment:fixed;
+}
+html:not(.dark){--paper:rgba(255,253,248,.93)}
 html.dark body{
   background-color:#1c2536;
   background-image:
@@ -128,9 +142,9 @@ h1 mark{background:linear-gradient(transparent 58%,var(--mark) 58%);color:inheri
 .test h3{font-family:Fraunces,Georgia,serif;font-size:22px;letter-spacing:-.01em;margin:8px 0 6px}
 .test p{margin:0 0 14px;color:var(--muted);font-size:14px}
 .test .go{font-size:14px;font-weight:700;color:var(--acc-ink)}
-.test.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.test.dark p,.test.dark .k{color:color-mix(in srgb,var(--bg) 70%,transparent)}
-.test.dark .go{color:var(--acc)}
+.test.dark{background:linear-gradient(135deg,#0e9f7e,#2f6fdb 55%,#6a4fd6);color:#fff;border-color:transparent}
+.test.dark p,.test.dark .k{color:rgba(255,255,255,.82)}
+.test.dark .go{color:#fff}
 
 /* ---------- Structura testului (rânduri ca în testul oficial) ---------- */
 .sec{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:60px 0 18px;flex-wrap:wrap}
