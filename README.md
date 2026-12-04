@@ -1,0 +1,13 @@
+# BAC Fizică · profil real
+
+Pagini de pregătire pentru examenul de bacalaureat la fizică (profil real), RO · RU · EN.
+Autori: Godovaniuc Sergiu, Godovaniuc Ana · Licență CC BY-NC-SA 4.0
+
+## Fișiere publicate
+- `index.html` — pagina de start
+- `item-01.html` … `item-03.html` — paginile itemilor (autonome, se pot încărca direct)
+
+## Sursele paginilor de item (`src/`)
+- `src/item-template.html` — designul și motorul comun
+- `src/data/item01.js` … — băncile de enunțuri (teste ANCE 2025–2026 + enunțuri noi)
+- `python3 src/build.py` — regenerează `item-0N.html` după orice modificare în `src/`

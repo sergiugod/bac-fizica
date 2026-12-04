@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAC Fizică · profil real</title>
+<meta name="description" content="Pregătire pentru examenul de bacalaureat la fizică, profil real: exersare pe itemi, teste complete, rezolvări pas cu pas. RO · RU · EN">
+<meta name="theme-color" content="#1c2536" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<!-- FAVICON: același simbol ca logoul — o undă care poartă o particulă (dualismul undă–particulă) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314161a'/%3E%3Cpath d='M8 36 C 16 14, 24 14, 32 32 S 48 50, 56 28' fill='none' stroke='%23ffffff' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='21' r='7' fill='%2322c39a'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2314161a'/%3E%3Cpath d='M8 36 C 16 14, 24 14, 32 32 S 48 50, 56 28' fill='none' stroke='%23ffffff' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='21' r='7' fill='%2322c39a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   VARIANTA 2 — „Foaia de examen”
+   - hârtie caldă, cerneală neagră, accent verde-turcoaz (semnal)
+   - marker galben ca pe o foaie corectată
+   - itemii arată ca rândurile testului oficial (Nr. · Item · Punctaj)
+   ========================================================= */
+:root{
+  --bg:#f6f3ec; --paper:#fffdf8; --ink:#14161a; --muted:#646a73; --line:#e4ded2; --soft:#efe9dd;
+  --acc:#0e9f7e; --acc-ink:#0a6f58; --mark:#ffe36e; --warn:#e8590c;
+  --shadow:0 1px 0 rgba(20,22,26,.04),0 12px 30px -18px rgba(20,22,26,.25);
+  --d-mec:#2f6fdb; --d-term:#e2562b; --d-el:#7a4fd6; --d-opt:#0b93b3; --d-cua:#c23aa8; --d-exp:#0e9f7e; --d-all:#7b818a;
+}
+html.dark{
+  /* noapte: albastru-ardezie (nu negru), cu fundal în degrade */
+  --bg:#1c2536; --paper:rgba(39,50,71,.82); --ink:#edf1f7; --muted:#a3afc2; --line:#36435c; --soft:#2c3850;
+  --acc:#34d3a6; --acc-ink:#6ee7c5; --mark:#6b5a1a;
+  --shadow:0 1px 0 rgba(0,0,0,.2),0 14px 34px -18px rgba(5,10,25,.7);
+  --d-mec:#7aa8f7; --d-term:#ff9370; --d-el:#b39af3; --d-opt:#4fd0ec; --d-cua:#ea86d6; --d-exp:#34d3a6; --d-all:#a3afc2;
+}
+html.dark body{
+  background-color:#1c2536;
+  background-image:
+    radial-gradient(900px 600px at 0% 0%,rgba(52,211,166,.16),transparent 60%),
+    radial-gradient(800px 600px at 100% 20%,rgba(122,108,240,.20),transparent 60%),
+    radial-gradient(900px 700px at 50% 100%,rgba(56,130,220,.18),transparent 60%),
+    linear-gradient(160deg,#1d2a3f 0%,#1c2536 45%,#241f3d 100%);
+  background-attachment:fixed;
+}
+html.dark .test.dark{background:linear-gradient(135deg,#2f6a8f,#4b3f8f);color:#fff;border-color:transparent}
+html.dark .test.dark p,html.dark .test.dark .k{color:rgba(255,255,255,.78)}
+html.dark .test.dark .go{color:#a7f3d9}
+html.dark .langs button.on{background:var(--acc);color:#0d2a22}
+html.dark .btn.solid{background:var(--acc);color:#0d2a22;border-color:var(--acc)}
+html.dark .btn.solid:hover{box-shadow:4px 4px 0 #7a6cf0}
+html.dark .chip.on{background:var(--acc);color:#0d2a22;border-color:var(--acc)}
+html.dark .total{border-top-color:var(--acc)}
+html.dark .brand rect{fill:#2c3850}
+html.dark .brand path{stroke:#edf1f7}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;transition:background-color .25s,color .25s}
+a{color:inherit}
+button{font:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.serif{font-family:Fraunces,Georgia,"Times New Roman",serif}
+.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
+
+/* ---------- Antet ---------- */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;height:68px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto}
+.brand svg{flex:none}
+.brand b{display:block;font-family:Fraunces,Georgia,serif;font-size:19px;letter-spacing:-.01em;line-height:1.1}
+.brand span{display:block;font-size:12px;color:var(--muted)}
+nav.links{display:flex;gap:4px}
+nav.links a{font-size:14px;font-weight:600;text-decoration:none;padding:8px 12px;border-radius:8px;color:var(--muted)}
+nav.links a:hover{background:var(--soft);color:var(--ink)}
+.langs{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.langs button{border:0;background:transparent;font-size:12.5px;font-weight:700;padding:7px 11px;color:var(--muted)}
+.langs button+button{border-left:1px solid var(--line)}
+.langs button.on{background:var(--ink);color:var(--bg)}
+.icon-btn{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:transparent;display:grid;place-items:center}
+
+/* ---------- Hero ---------- */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:64px 0 48px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc-ink)}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent)}
+h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(38px,5.4vw,64px);line-height:1.02;letter-spacing:-.025em;margin:18px 0 18px}
+h1 mark{background:linear-gradient(transparent 58%,var(--mark) 58%);color:inherit;padding:0 .08em}
+.lead{font-size:17.5px;color:var(--muted);max-width:540px;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 20px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--ink);transition:transform .15s,box-shadow .15s}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.solid:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--acc)}
+.btn.line:hover{background:var(--soft)}
+.byline{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);padding-top:16px;margin:0}
+.byline b{color:var(--ink);font-weight:600}
+
+/* Fișa „rigla de note” */
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sheet-h .mono{letter-spacing:0;color:var(--ink);font-size:13px}
+.sheet-b{padding:22px 20px 18px}
+.readout{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.readout .p{font-size:14px;color:var(--muted)}
+.readout .p b{font-family:"JetBrains Mono",monospace;font-size:40px;color:var(--ink);line-height:1;display:block}
+.stamp{width:92px;height:92px;border-radius:50%;border:3px solid var(--acc);color:var(--acc-ink);display:grid;place-items:center;text-align:center;transform:rotate(-8deg);transition:border-color .2s,color .2s}
+.stamp b{font-family:Fraunces,Georgia,serif;font-size:42px;line-height:.9;display:block}
+.stamp small{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.stamp.low{border-color:var(--warn);color:var(--warn)}
+/* rigla */
+.ruler{position:relative;height:64px;margin:0 4px}
+.ticks{position:absolute;inset:0 0 auto 0;height:26px;background:
+   repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 10%),
+   repeating-linear-gradient(90deg,var(--muted) 0 1px,transparent 1px 2%);
+   background-size:100% 26px,100% 12px;background-repeat:no-repeat;opacity:.55}
+.ruler input{position:absolute;left:-4px;right:-4px;top:0;width:calc(100% + 8px);height:26px;margin:0;opacity:0;cursor:pointer}
+.needle{position:absolute;top:-6px;width:2px;height:38px;background:var(--acc);transform:translateX(-1px);pointer-events:none;transition:left .05s}
+.needle::after{content:"";position:absolute;top:-6px;left:-5px;width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.bands{position:absolute;left:0;right:0;top:34px;height:22px;display:flex}
+.bands span{height:100%;border-right:1px solid var(--paper);background:var(--soft);font-size:10.5px;font-weight:700;display:grid;place-items:center;color:var(--muted);transition:background .2s,color .2s}
+.bands span.on{background:var(--acc);color:#fff}
+.nums{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin:2px 0 0}
+.src{font-size:11.5px;color:var(--muted);margin:12px 0 0}
+
+/* ---------- Teste ---------- */
+.tests{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.test{position:relative;display:block;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.test:hover{transform:translateY(-3px);border-color:var(--ink)}
+.test .k{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted)}
+.test h3{font-family:Fraunces,Georgia,serif;font-size:22px;letter-spacing:-.01em;margin:8px 0 6px}
+.test p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.test .go{font-size:14px;font-weight:700;color:var(--acc-ink)}
+.test.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.test.dark p,.test.dark .k{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.test.dark .go{color:var(--acc)}
+
+/* ---------- Structura testului (rânduri ca în testul oficial) ---------- */
+.sec{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:60px 0 18px;flex-wrap:wrap}
+.sec h2{font-family:Fraunces,Georgia,serif;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1}
+.sec p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:7px}
+.chip i{width:8px;height:8px;border-radius:2px;background:var(--c)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+.paper{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.thead,.row{display:grid;grid-template-columns:64px 1fr 220px 92px 150px 28px;align-items:center;gap:16px;padding:0 22px}
+.thead{height:44px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line)}
+.part{padding:12px 22px;background:var(--soft);font-size:13px;font-weight:700;display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--line)}
+.part span{font-weight:500;color:var(--muted)}
+.row{min-height:76px;text-decoration:none;border-bottom:1px solid var(--line);transition:background .15s,opacity .2s}
+.row:last-child{border-bottom:0}
+.row:hover{background:color-mix(in srgb,var(--mark) 35%,transparent)}
+.row.dim{opacity:.3}
+.row .n{font-family:Fraunces,Georgia,serif;font-size:28px;font-weight:700;color:var(--c)}
+.row h3{margin:0;font-size:16px;font-weight:700;letter-spacing:-.005em}
+.row p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.doms{display:flex;flex-wrap:wrap;gap:5px}
+.dom{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:6px;color:var(--c);background:color-mix(in srgb,var(--c) 11%,transparent)}
+.pt{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:14px}
+.prog{display:flex;align-items:center;gap:9px}
+.prog .b{flex:1;height:6px;border-radius:9px;background:var(--soft);overflow:hidden}
+.prog .b i{display:block;height:100%;background:var(--acc)}
+.prog small{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--muted)}
+.row .arr{color:var(--muted)}
+.total{display:flex;justify-content:flex-end;gap:12px;padding:14px 22px;font-size:14px;border-top:2px solid var(--ink)}
+.total b{font-family:"JetBrains Mono",monospace}
+
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:60px 0 0;padding:22px 0 34px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer b{color:var(--ink);font-weight:600}
+
+/* ---------- Responsive ---------- */
+@media (max-width:980px){
+  nav.links{display:none}
+  .hero{grid-template-columns:1fr;gap:32px;padding-top:40px}
+  .tests{grid-template-columns:1fr 1fr}.tests .dark{grid-column:1/-1}
+  .thead{display:none}
+  .row{grid-template-columns:40px 1fr auto;grid-template-areas:"n t p" ". d d" ". g g";row-gap:8px;column-gap:12px;padding:14px 16px}
+  .row .n{grid-area:n;align-self:start}.row .t{grid-area:t}.row .pt{grid-area:p;align-self:start;font-size:13px;color:var(--muted)}
+  .row .arr{display:none}
+  .row .doms{grid-area:d}
+  .row .prog{grid-area:g}
+}
+@media (max-width:600px){
+  .wrap{padding:0 15px}
+  .brand span{display:none}
+  .tests{grid-template-columns:1fr}
+  .sec h2{font-size:26px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>
+try{var th=localStorage.getItem('bacf-theme');if(th==='dark'||(!th&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="BAC Fizică">
+      <!-- LOGO: undă + particulă (dualismul undă–particulă) -->
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="var(--ink)"/>
+        <path d="M8 36 C 16 14, 24 14, 32 32 S 48 50, 56 28" fill="none" stroke="var(--bg)" stroke-width="5.5" stroke-linecap="round"/>
+        <circle cx="20" cy="21" r="6.5" fill="var(--acc)"/>
+      </svg>
+      <div><b id="tBrand"></b><span id="tBrandSub"></span></div>
+    </a>
+    <nav class="links">
+      <!-- LINK-uri din antet: test-complet.html · din-examene.html · formule.html -->
+      <a href="test-complet.html" id="tN1"></a>
+      <a href="din-examene.html" id="tN2"></a>
+      <a href="formule.html" id="tN3"></a>
+    </nav>
+    <div class="langs" id="langs" role="group" aria-label="Language"></div>
+    <button class="icon-btn" id="themeBtn" aria-label="Tema"></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div>
+      <span class="kicker"><i></i><span id="tKick"></span></span>
+      <h1 id="tH1"></h1>
+      <p class="lead" id="tLead"></p>
+      <div class="cta">
+        <!-- LINK: test-complet.html -->
+        <a class="btn solid" href="test-complet.html" id="tStart"></a>
+        <a class="btn line" href="#itemi" id="tPick"></a>
+      </div>
+      <p class="byline"><span id="tAut"></span> <b>Godovaniuc Sergiu, Godovaniuc Ana</b></p>
+    </div>
+
+    <!-- Fișa: din puncte în notă (rigla gradată) -->
+    <div class="sheet" aria-live="polite">
+      <div class="sheet-h"><span id="tConvH"></span><span class="mono">0 – 100</span></div>
+      <div class="sheet-b">
+        <div class="readout">
+          <div class="p"><b id="ptsVal">60</b><span id="tPts"></span></div>
+          <div class="stamp" id="stamp"><div><b id="gradeVal">7</b><small id="tNota"></small></div></div>
+        </div>
+        <div class="ruler">
+          <div class="ticks"></div>
+          <div class="needle" id="needle"></div>
+          <input type="range" id="ptsRange" min="0" max="100" value="60" aria-labelledby="tConvH">
+          <div class="bands" id="bands"></div>
+        </div>
+        <div class="nums mono"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+        <p class="src" id="tSrc"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Teste ===== -->
+  <section class="tests">
+    <!-- LINK: test-complet.html -->
+    <a class="test dark" href="test-complet.html"><span class="k mono" id="tK1">180:00 · 100 p</span><h3 id="tT1"></h3><p id="tT1p"></p><span class="go" id="tGo1"></span></a>
+    <!-- LINK: din-examene.html -->
+    <a class="test" href="din-examene.html"><span class="k mono">2025 – 2026</span><h3 id="tT2"></h3><p id="tT2p"></p><span class="go" id="tGo2"></span></a>
+    <!-- LINK: formule.html -->
+    <a class="test" href="formule.html"><span class="k mono">ƒ(x) · PDF</span><h3 id="tT3"></h3><p id="tT3p"></p><span class="go" id="tGo3"></span></a>
+  </section>
+
+  <!-- ===== Itemii, ca rândurile testului oficial ===== -->
+  <div class="sec" id="itemi">
+    <div><h2 id="tSecI"></h2><p id="tSecIp"></p></div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="paper">
+    <div class="thead"><span id="hN"></span><span id="hI"></span><span id="hD"></span><span id="hP"></span><span id="hG"></span><span></span></div>
+    <div id="rows"></div>
+    <div class="total"><span id="tTot"></span><b>100</b></div>
+  </div>
+
+  <footer>
+    <span>© 2026 · <span id="tFAut"></span> <b>Godovaniuc Sergiu, Godovaniuc Ana</b></span>
+    <span><span id="tLic"></span> <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></span>
+  </footer>
+</main>
+
+<script>
+/* =========================================================
+   1. TEXTE (RO bază · RU · EN)
+   ========================================================= */
+var T={
+  brand:{ro:'BAC Fizică',ru:'БАК Физика',en:'BAC Physics'},
+  brandSub:{ro:'profil real',ru:'реальный профиль',en:'science track'},
+  n1:{ro:'Test complet',ru:'Полный тест',en:'Full test'}, n2:{ro:'Examene anterioare',ru:'Прошлые экзамены',en:'Past exams'}, n3:{ro:'Formule',ru:'Формулы',en:'Formulas'},
+  kick:{ro:'Examenul național de bacalaureat · Fizică',ru:'Национальный экзамен на бакалавриат · Физика',en:'National baccalaureate exam · Physics'},
+  h1:{ro:'Rezolvă ca la examen. <mark>Pas cu pas.</mark>',ru:'Решай как на экзамене. <mark>Шаг за шагом.</mark>',en:'Solve it like the exam. <mark>Step by step.</mark>'},
+  lead:{ro:'Toți cei 12 itemi ai testului, cu variante noi la fiecare încercare, rezolvări punctate după barem și testele reale din sesiunile anterioare.',
+        ru:'Все 12 заданий теста: новые варианты при каждой попытке, решения с баллами по критериям и реальные тесты прошлых сессий.',
+        en:'All 12 items of the paper, with new variants every time, solutions marked step by step and real papers from past sessions.'},
+  start:{ro:'Începe testul complet',ru:'Начать полный тест',en:'Start the full test'},
+  pick:{ro:'Exersează un item',ru:'Тренировать задание',en:'Practise an item'},
+  aut:{ro:'Autori:',ru:'Авторы:',en:'Authors:'},
+  convH:{ro:'Din puncte în notă',ru:'Из баллов в оценку',en:'Points to grade'},
+  pts:{ro:'puncte din 100',ru:'баллов из 100',en:'points out of 100'}, nota:{ro:'nota',ru:'оценка',en:'grade'},
+  src:{ro:'Trage de riglă. Schema de convertire a punctelor în note, Fizica (R), anexa la ordinul MEC din 02.06.2023.',
+       ru:'Перетащите линейку. Схема перевода баллов в оценки, Физика (R), приложение к приказу МОИ от 02.06.2023.',
+       en:'Drag along the ruler. Official points-to-grade scale, Physics (R), annex to the Ministry order of 02.06.2023.'},
+  t1:{ro:'Test complet',ru:'Полный тест',en:'Full test'},
+  t1p:{ro:'12 itemi în ordinea examenului, cronometru de 180 de minute și nota la final.',ru:'12 заданий в порядке экзамена, таймер на 180 минут и оценка в конце.',en:'12 items in exam order, a 180-minute timer and your grade at the end.'},
+  t2:{ro:'Examene anterioare',ru:'Прошлые экзамены',en:'Past exams'},
+  t2p:{ro:'Sesiuni de bază și suplimentare, pretestări, simulări — cu baremul oficial ANCE.',ru:'Основные и дополнительные сессии, претестирования, пробные — с официальными критериями ANCE.',en:'Main and resit sessions, pilots and mocks — with the official ANCE scheme.'},
+  t3:{ro:'Formule și constante',ru:'Формулы и константы',en:'Formulas & constants'},
+  t3p:{ro:'Anexa testului explicată pe domenii: ce înseamnă fiecare mărime și când se aplică.',ru:'Приложение к тесту по разделам: смысл каждой величины и когда её применять.',en:'The test annex explained by topic: what each quantity means and when it applies.'},
+  go:{ro:'Deschide →',ru:'Открыть →',en:'Open →'},
+  secI:{ro:'Structura testului',ru:'Структура теста',en:'Structure of the paper'},
+  secIp:{ro:'Alege un item ca să exersezi variante noi, cu rezolvare și teorie.',ru:'Выберите задание, чтобы решать новые варианты с решением и теорией.',en:'Pick an item to practise new variants, with solutions and theory.'},
+  hN:{ro:'Nr.',ru:'№',en:'No.'}, hI:{ro:'Item',ru:'Задание',en:'Item'}, hD:{ro:'Domenii',ru:'Разделы',en:'Topics'}, hP:{ro:'Punctaj',ru:'Баллы',en:'Points'}, hG:{ro:'Progres',ru:'Прогресс',en:'Progress'},
+  tot:{ro:'Total',ru:'Всего',en:'Total'}, all:{ro:'Toate',ru:'Все',en:'All'}, pu:{ro:'p',ru:'б',en:'pts'},
+  lic:{ro:'Licență',ru:'Лицензия',en:'License'}
+};
+var DOM={
+  mec:{c:'--d-mec',ro:'Mecanică',ru:'Механика',en:'Mechanics'},
+  term:{c:'--d-term',ro:'Termodinamică',ru:'Термодинамика',en:'Thermodynamics'},
+  el:{c:'--d-el',ro:'Electrodinamică',ru:'Электродинамика',en:'Electrodynamics'},
+  opt:{c:'--d-opt',ro:'Optică',ru:'Оптика',en:'Optics'},
+  cua:{c:'--d-cua',ro:'Fizică cuantică',ru:'Квантовая физика',en:'Quantum physics'},
+  exp:{c:'--d-exp',ro:'Experiment',ru:'Эксперимент',en:'Experiment'},
+  all:{c:'--d-all',ro:'Toate domeniile',ru:'Все разделы',en:'All topics'}
+};
+var PARTS=[
+  {items:[1,2,3],h:{ro:'I · Răspuns scurt',ru:'I · Краткий ответ',en:'I · Short answer'},s:'30'},
+  {items:[4,5,6,7,8,9],h:{ro:'II · Răspunsuri argumentate',ru:'II · Ответы с обоснованием',en:'II · Reasoned answers'},s:'40'},
+  {items:[10,11,12],h:{ro:'III · Rezolvare completă',ru:'III · Полное решение',en:'III · Full solutions'},s:'30'}
+];
+/* LINK: fiecare rând duce la item-01.html … item-12.html */
+var ITEMS={
+  1:{p:10,d:['all'],ro:['Completarea enunțurilor','5 propoziții de completat'],ru:['Дополнение утверждений','5 предложений'],en:['Sentence completion','5 statements']},
+  2:{p:10,d:['all'],ro:['Mărimi fizice și unități','Corespondență, cu multipli și submultipli'],ru:['Величины и единицы','Соответствие, с кратными и дольными'],en:['Quantities and units','Matching, with prefixes']},
+  3:{p:10,d:['all'],ro:['Adevărat sau fals','5 afirmații de evaluat'],ru:['Верно или неверно','5 утверждений'],en:['True or false','5 statements to judge']},
+  4:{p:4,d:['mec','el'],ro:['Reprezentarea forțelor','Toate forțele, pe desen'],ru:['Изображение сил','Все силы на рисунке'],en:['Drawing forces','Every force, on the diagram']},
+  5:{p:6,d:['cua'],ro:['Fotoefect și modelul Bohr','Lucru de extracție, tensiune de stopare, niveluri'],ru:['Фотоэффект и модель Бора','Работа выхода, задерживающее напряжение, уровни'],en:['Photoelectric effect & Bohr','Work function, stopping voltage, levels']},
+  6:{p:5,d:['mec'],ro:['Cinematică și impuls','Grafice v(t), distanță, ciocniri'],ru:['Кинематика и импульс','Графики v(t), путь, столкновения'],en:['Kinematics & momentum','v(t) graphs, distance, collisions']},
+  7:{p:7,d:['el','mec'],ro:['Electrostatică și lucru mecanic','Câmp rezultant, condensatoare, graficul F(x)'],ru:['Электростатика и работа','Поле, конденсаторы, график F(x)'],en:['Electrostatics & work','Net field, capacitors, F(x) graph']},
+  8:{p:9,d:['term'],ro:['Termodinamica gazului ideal','Procese din grafic, Q, L, ΔU'],ru:['Термодинамика идеального газа','Процессы по графику, Q, A, ΔU'],en:['Ideal-gas thermodynamics','Processes from graphs, Q, W, ΔU']},
+  9:{p:9,d:['el'],ro:['Circuite electrice','Ohm pentru circuitul întreg, condensator, LC'],ru:['Электрические цепи','Закон Ома для полной цепи, конденсатор, LC'],en:['Electric circuits','Ohm’s law for a full circuit, capacitor, LC']},
+  10:{p:11,d:['mec','term'],ro:['Problemă: legi de conservare','Energie, plan înclinat, ciocniri cu încălzire'],ru:['Задача: законы сохранения','Энергия, наклонная плоскость, удары с нагревом'],en:['Problem: conservation laws','Energy, inclines, collisions with heating']},
+  11:{p:11,d:['opt','el','term'],ro:['Problemă: câmpuri, optică, gaze','Rețea de difracție, particule în câmpuri, piston'],ru:['Задача: поля, оптика, газы','Решётка, частицы в полях, поршень'],en:['Problem: fields, optics, gases','Grating, particles in fields, piston']},
+  12:{p:8,d:['exp'],ro:['Experimentul','Metodă, schemă, formula de calcul'],ru:['Эксперимент','Метод, схема, расчётная формула'],en:['The experiment','Method, setup sketch, formula']}
+};
+/* Schema de convertire Fizica (R): [punctaj minim, notă] */
+var SCALE=[[0,1],[1,2],[9,3],[17,4],[25,5],[42,6],[58,7],[74,8],[90,9],[96,10]];
+function grade(p){var g=1;SCALE.forEach(function(s){if(p>=s[0])g=s[1]});return g}
+
+/* =========================================================
+   2. LIMBA, TEMA, DESENAREA
+   ========================================================= */
+var LANGS=['ro','ru','en'],lang='ro',filter=null;
+try{var sl=localStorage.getItem('bacf-lang');if(LANGS.indexOf(sl)>-1)lang=sl}catch(e){}
+try{var q=new URLSearchParams(location.search).get('lang');if(LANGS.indexOf(q)>-1)lang=q}catch(e){}
+function $(id){return document.getElementById(id)}
+function t(k){return T[k][lang]}
+function progress(n){var v=0;try{v=parseInt(localStorage.getItem('bacf-progress-'+n))||0}catch(e){}return Math.min(v,50)}
+
+function drawRows(){
+  var h='';
+  PARTS.forEach(function(P){
+    h+='<div class="part">'+P.h[lang]+' <span>· '+P.s+' '+t('pu')+'</span></div>';
+    P.items.forEach(function(n){
+      var it=ITEMS[n],pr=progress(n),show=!filter||it.d.indexOf(filter)>-1||it.d[0]==='all';
+      h+='<a class="row'+(show?'':' dim')+'" style="--c:var('+DOM[it.d[0]].c+')" href="item-'+(n<10?'0':'')+n+'.html">'+
+        '<span class="n">'+n+'</span>'+
+        '<div class="t"><h3 data-p="'+it.p+' '+t('pu')+'">'+it[lang][0]+'</h3><p>'+it[lang][1]+'</p></div>'+
+        '<div class="doms">'+it.d.map(function(k){return '<span class="dom" style="--c:var('+DOM[k].c+')">'+DOM[k][lang]+'</span>'}).join('')+'</div>'+
+        '<span class="pt">'+it.p+' '+t('pu')+'</span>'+
+        '<div class="prog"><div class="b"><i style="width:'+(pr*2)+'%"></i></div><small>'+pr+'/50</small></div>'+
+        '<svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>';
+    });
+  });
+  $('rows').innerHTML=h;
+}
+function drawChips(){
+  var c=$('chips');c.innerHTML='';
+  [null,'mec','term','el','opt','cua','exp'].forEach(function(k){
+    var b=document.createElement('button');b.type='button';b.className='chip'+(filter===k?' on':'');
+    b.style.setProperty('--c','var('+(k?DOM[k].c:'--d-all')+')');
+    b.innerHTML='<i></i>'+(k?DOM[k][lang]:t('all'));b.setAttribute('aria-pressed',filter===k);
+    b.onclick=function(){filter=k;drawChips();drawRows()};c.appendChild(b);
+  });
+}
+function drawRuler(){
+  var p=+$('ptsRange').value,g=grade(p);
+  $('ptsVal').textContent=p;$('gradeVal').textContent=g;
+  $('stamp').classList.toggle('low',g<5);
+  $('needle').style.left=p+'%';
+  /* benzile notelor, proporționale cu intervalul de puncte */
+  var html='';SCALE.forEach(function(s,i){
+    var from=s[0],to=i<SCALE.length-1?SCALE[i+1][0]:101,w=Math.max(to-from,1);
+    if(i===0)w=1;
+    html+='<span class="'+(s[1]===g?'on':'')+'" style="flex:'+w+'">'+(w>=4?s[1]:'')+'</span>';
+  });$('bands').innerHTML=html;
+}
+function draw(){
+  document.documentElement.lang=lang;
+  var map={tBrand:'brand',tBrandSub:'brandSub',tN1:'n1',tN2:'n2',tN3:'n3',tKick:'kick',tLead:'lead',tStart:'start',tPick:'pick',
+    tAut:'aut',tFAut:'aut',tConvH:'convH',tPts:'pts',tNota:'nota',tSrc:'src',
+    tT1:'t1',tT1p:'t1p',tT2:'t2',tT2p:'t2p',tT3:'t3',tT3p:'t3p',tGo1:'go',tGo2:'go',tGo3:'go',
+    tSecI:'secI',tSecIp:'secIp',hN:'hN',hI:'hI',hD:'hD',hP:'hP',hG:'hG',tTot:'tot',tLic:'lic'};
+  for(var id in map)$(id).textContent=t(map[id]);
+  $('tH1').innerHTML=t('h1');
+  $('tK1').textContent='180:00 · 100 '+t('pu');
+  var lg=$('langs');lg.innerHTML='';
+  LANGS.forEach(function(l){var b=document.createElement('button');b.type='button';b.textContent=l.toUpperCase();
+    b.className=l===lang?'on':'';b.setAttribute('aria-pressed',l===lang);
+    b.onclick=function(){lang=l;try{localStorage.setItem('bacf-lang',l)}catch(e){}draw()};lg.appendChild(b)});
+  drawChips();drawRows();drawRuler();drawTheme();
+}
+function drawTheme(){
+  var d=document.documentElement.classList.contains('dark');
+  $('themeBtn').innerHTML=d
+   ?'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+   :'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+}
+$('themeBtn').onclick=function(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('bacf-theme',d?'dark':'light')}catch(e){}drawTheme()};
+$('ptsRange').oninput=drawRuler;
+draw();
+</script>
+</body>
+</html>

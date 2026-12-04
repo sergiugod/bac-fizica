@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itemul 3 · Adevărat sau fals · BAC Fizică</title>
+<meta name="theme-color" content="#1c2536" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<!-- FAVICON: undă + particulă (același ca pe pagina de start) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314161a'/%3E%3Cpath d='M8 36 C 16 14, 24 14, 32 32 S 48 50, 56 28' fill='none' stroke='%23ffffff' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='21' r='7' fill='%2322c39a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ======== Tema (identică cu pagina de start) ======== */
+:root{
+  --bg:#f6f3ec; --paper:#fffdf8; --ink:#14161a; --muted:#646a73; --line:#e4ded2; --soft:#efe9dd;
+  --acc:#0e9f7e; --acc-ink:#0a6f58; --mark:#ffe36e; --warn:#e8590c; --bad:#d9480f; --good:#0e9f7e;
+  --shadow:0 1px 0 rgba(20,22,26,.04),0 12px 30px -18px rgba(20,22,26,.25);
+  --d-mec:#2f6fdb; --d-term:#e2562b; --d-el:#7a4fd6; --d-opt:#0b93b3; --d-cua:#c23aa8; --d-exp:#0e9f7e; --d-all:#7b818a;
+}
+html.dark{
+  --bg:#1c2536; --paper:rgba(39,50,71,.82); --ink:#edf1f7; --muted:#a3afc2; --line:#36435c; --soft:#2c3850;
+  --acc:#34d3a6; --acc-ink:#6ee7c5; --mark:#6b5a1a; --bad:#ff8a65; --good:#34d3a6;
+  --shadow:0 1px 0 rgba(0,0,0,.2),0 14px 34px -18px rgba(5,10,25,.7);
+  --d-mec:#7aa8f7; --d-term:#ff9370; --d-el:#b39af3; --d-opt:#4fd0ec; --d-cua:#ea86d6; --d-exp:#34d3a6; --d-all:#a3afc2;
+}
+html.dark body{background-color:#1c2536;background-image:radial-gradient(900px 600px at 0% 0%,rgba(52,211,166,.16),transparent 60%),radial-gradient(800px 600px at 100% 20%,rgba(122,108,240,.20),transparent 60%),radial-gradient(900px 700px at 50% 100%,rgba(56,130,220,.18),transparent 60%),linear-gradient(160deg,#1d2a3f 0%,#1c2536 45%,#241f3d 100%);background-attachment:fixed}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
+
+/* Antet */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto}
+.brand b{display:block;font-family:Fraunces,Georgia,serif;font-size:18px;line-height:1.1}
+.brand span{display:block;font-size:12px;color:var(--muted)}
+html.dark .brand rect{fill:#2c3850} html.dark .brand path{stroke:#edf1f7}
+nav.links{display:flex;gap:4px}
+nav.links a{font-size:14px;font-weight:600;text-decoration:none;padding:8px 12px;border-radius:8px;color:var(--muted)}
+nav.links a:hover{background:var(--soft);color:var(--ink)}
+.langs{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.langs button{border:0;background:transparent;font-size:12.5px;font-weight:700;padding:7px 11px;color:var(--muted)}
+.langs button+button{border-left:1px solid var(--line)}
+.langs button.on{background:var(--ink);color:var(--bg)}
+html.dark .langs button.on{background:var(--acc);color:#0d2a22}
+.icon-btn{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:transparent;display:grid;place-items:center}
+
+/* Capul itemului */
+.crumb{display:inline-flex;align-items:center;gap:6px;margin:26px 0 14px;font-size:14px;font-weight:600;color:var(--muted);text-decoration:none}
+.crumb:hover{color:var(--ink)}
+.ihead{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.inum{font-family:Fraunces,Georgia,serif;font-size:72px;font-weight:700;line-height:.9;color:var(--acc)}
+.ihead h1{font-family:Fraunces,Georgia,serif;font-size:clamp(28px,4vw,40px);letter-spacing:-.02em;margin:0;line-height:1.1}
+.imeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--muted)}
+.imeta span{border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--paper)}
+.ring{margin-left:auto;display:flex;align-items:center;gap:12px}
+.ring svg{transform:rotate(-90deg)}
+.ring b{font-family:"JetBrains Mono",monospace;font-size:15px;display:block}
+.ring small{font-size:12px;color:var(--muted)}
+.ring button{border:0;background:none;color:var(--muted);font-size:12px;text-decoration:underline;padding:0}
+
+/* File (tab-uri) */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line);margin-bottom:22px}
+.tab{border:0;background:none;padding:11px 14px;font-weight:700;font-size:14.5px;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab.on{color:var(--ink);border-bottom-color:var(--acc)}
+.tools{margin-left:auto;display:flex;gap:8px;padding-bottom:6px}
+.pill{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:7px 12px;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:7px}
+.pill.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+html.dark .pill.on{background:var(--acc);color:#0d2a22;border-color:var(--acc)}
+
+/* Foaia de lucru */
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.sheet-h{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.sheet-h .task{font-weight:700;font-size:15.5px}
+.src{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);border:1px dashed var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.sheet-b{padding:8px 22px 4px}
+.q{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:start;padding:14px 0;border-bottom:1px dashed var(--line)}
+.q:last-child{border-bottom:0}
+.q .l{font-weight:700;color:var(--muted);padding-top:3px}
+.q .txt{font-size:16.5px;line-height:1.9}
+.q .mk{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;min-width:44px;text-align:right;padding-top:5px}
+.blank{display:inline-block;min-width:150px;max-width:100%;border:0;border-bottom:2px solid var(--ink);background:color-mix(in srgb,var(--mark) 25%,transparent);padding:1px 8px;font-weight:600;font-size:16px;border-radius:4px 4px 0 0}
+.blank:focus{outline:none;background:color-mix(in srgb,var(--mark) 60%,transparent)}
+.blank.ok{border-bottom-color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}
+.blank.no{border-bottom-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.blank:disabled{opacity:1;-webkit-text-fill-color:var(--ink)}
+.expl{margin-top:6px;font-size:14px;color:var(--muted);border-left:3px solid var(--acc);padding:4px 0 4px 12px;line-height:1.55}
+.expl b{color:var(--ink)}
+.expl .alt{display:block;margin-top:4px;font-size:13px}
+.expl button{margin-top:6px;border:1px solid var(--line);background:transparent;border-radius:8px;padding:3px 10px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.key{color:var(--good);font-weight:700}
+.tf{display:flex;gap:6px}
+.tf button{width:44px;height:38px;border-radius:10px;border:1.5px solid var(--line);background:transparent;font-weight:800}
+.tf button.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tf button.ok{background:var(--good);border-color:var(--good);color:#fff}
+.tf button.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.tf button.key2{box-shadow:0 0 0 3px color-mix(in srgb,var(--good) 45%,transparent)}
+.tf button:disabled{cursor:default}
+
+/* Corespondențe (itemul 2) */
+.match{position:relative;display:grid;grid-template-columns:1fr minmax(40px,140px) 1fr;padding:18px 0}
+.match svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.col{display:flex;flex-direction:column;gap:10px}
+.node{position:relative;display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;min-height:46px;font-weight:600;text-align:left;width:100%}
+.col.right .node{justify-content:flex-start;font-family:"JetBrains Mono",monospace}
+.node .dot{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2.5px solid var(--muted);top:50%;margin-top:-6px}
+.col.left .dot{right:-7px}.col.right .dot{left:-7px}
+.node.sel{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+.node.linked .dot{background:var(--c);border-color:var(--c)}
+.node.ok{border-color:var(--good)} .node.no{border-color:var(--bad)}
+.node:disabled{cursor:default}
+.match-hint{font-size:13px;color:var(--muted);padding:0 0 4px}
+
+/* Acțiuni + rezultat */
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 22px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--soft) 50%,transparent)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:11px;font-weight:700;font-size:14.5px;border:1.5px solid var(--ink);background:transparent;text-decoration:none}
+.btn.solid{background:var(--ink);color:var(--bg)}
+html.dark .btn.solid{background:var(--acc);color:#0d2a22;border-color:var(--acc)}
+.btn:disabled{opacity:.4;cursor:default}
+.score{margin-left:auto;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:18px}
+.score small{font-size:13px;color:var(--muted);font-weight:500}
+.note{font-size:13px;color:var(--muted);padding:10px 22px 0}
+.timer{font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--muted)}
+select.sess{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 12px;font-weight:600;margin-bottom:14px}
+
+/* Teorie */
+.theory{display:grid;gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow)}
+.card h2{font-family:Fraunces,Georgia,serif;font-size:22px;margin:0 0 10px}
+.card h3{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+.card ul{margin:0;padding-left:20px}.card li{margin:5px 0}
+table.t{width:100%;border-collapse:collapse;font-size:14.5px}
+table.t th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding:8px 8px}
+table.t td{border-bottom:1px solid var(--line);padding:8px 8px;vertical-align:top}
+table.t td.m{font-family:"JetBrains Mono",monospace;white-space:nowrap}
+.dchip{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:6px;color:var(--c);background:color-mix(in srgb,var(--c) 11%,transparent);margin-right:6px}
+.fact{padding:7px 0;border-bottom:1px dashed var(--line)}
+.fact:last-child{border:0}
+.fact mark{background:color-mix(in srgb,var(--mark) 70%,transparent);color:inherit;padding:0 4px;border-radius:3px;font-weight:700}
+
+/* Navigare între itemi */
+.inav{display:flex;justify-content:space-between;gap:12px;margin:36px 0 0}
+.inav a{flex:1;max-width:48%;border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:14px 18px;text-decoration:none}
+.inav a small{display:block;font-size:12px;color:var(--muted)}
+.inav a b{font-size:15px}
+.inav a.next{text-align:right;margin-left:auto}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:48px 0 0;padding:22px 0 34px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer b{color:var(--ink);font-weight:600}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+/* Fișa de tipar */
+#print{display:none}
+@media print{
+  @page{size:A4;margin:14mm 14mm 14mm 16mm}
+  body{background:#fff!important;color:#000}
+  header,main,footer,.toast{display:none!important}
+  #print{display:block;font-family:Inter,Arial,sans-serif;font-size:11pt;color:#000;line-height:1.45}
+  #print .ph{display:flex;justify-content:space-between;border-bottom:1.5pt solid #000;padding-bottom:4pt;margin-bottom:6pt;font-size:10pt}
+  #print h2{font-family:Fraunces,Georgia,serif;font-size:15pt;margin:2pt 0 4pt}
+  #print .who{display:flex;gap:18pt;margin:2pt 0 8pt;font-size:10pt}
+  #print .who span{flex:1;border-bottom:.6pt solid #000;padding-bottom:2pt}
+  #print .set{break-inside:avoid;border:.8pt solid #999;border-radius:5pt;padding:5pt 8pt;margin-bottom:6pt}
+  #print .set .h{font-weight:700;font-size:10pt;margin-bottom:2pt}
+  #print .pq{display:grid;grid-template-columns:14pt 1fr 40pt;gap:4pt;padding:2.5pt 0}
+  #print .pq .af{font-weight:700;text-align:right;letter-spacing:6pt}
+  #print .pm{display:grid;grid-template-columns:1fr 40pt 1fr;gap:2pt 0;font-size:10.5pt}
+  #print .pm div{padding:1.5pt 0}
+  #print .pm .r{font-family:"JetBrains Mono",monospace}
+  #print .pm .c{text-align:center}
+  #print .keyp{break-before:page}
+  #print .keyp .k{columns:2;font-size:10pt}
+  #print .keyp .k div{break-inside:avoid;margin-bottom:3pt}
+  #print .foot{margin-top:6pt;font-size:8.5pt;color:#555;text-align:right}
+}
+
+@media (max-width:820px){
+  nav.links{display:none}
+  .ring{margin-left:0}
+  .tools{margin-left:0;width:100%;padding-bottom:10px}
+  .q{grid-template-columns:22px 1fr}
+  .q .mk{grid-column:2;text-align:left;padding:0}
+  .q .tf{grid-column:2}
+  .match{grid-template-columns:1fr 52px 1fr}
+  .tab{white-space:nowrap;padding:11px 8px;font-size:14px}
+  .tools{order:-1;width:100%;justify-content:flex-start;padding-bottom:8px}
+  .ihead{gap:14px}.ring{width:100%}
+  .node{padding:9px 10px;font-size:14px}
+  .score{margin-left:0;width:100%}
+}
+@media (max-width:560px){.wrap{padding:0 14px}.brand span{display:none}.inum{font-size:54px}.blank{min-width:120px}}
+</style>
+<script>try{var th=localStorage.getItem('bacf-theme');if(th==='dark'||(!th&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html">
+      <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--ink)"/><path d="M8 36 C 16 14, 24 14, 32 32 S 48 50, 56 28" fill="none" stroke="var(--bg)" stroke-width="5.5" stroke-linecap="round"/><circle cx="20" cy="21" r="6.5" fill="var(--acc)"/></svg>
+      <div><b id="uBrand"></b><span id="uBrandSub"></span></div>
+    </a>
+    <nav class="links">
+      <!-- LINK-uri din antet -->
+      <a href="test-complet.html" id="uN1"></a><a href="din-examene.html" id="uN2"></a><a href="formule.html" id="uN3"></a>
+    </nav>
+    <div class="langs" id="langs" role="group" aria-label="Language"></div>
+    <button class="icon-btn" id="themeBtn" aria-label="Tema"></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- LINK: înapoi la lista itemilor de pe pagina de start -->
+  <a class="crumb" href="index.html#itemi">← <span id="uBack"></span></a>
+  <div class="ihead">
+    <div class="inum">3</div>
+    <div><h1 id="uTitle"></h1><div class="imeta" id="uMeta"></div></div>
+    <div class="ring" title="">
+      <svg width="54" height="54" viewBox="0 0 54 54"><circle cx="27" cy="27" r="22" fill="none" stroke="var(--soft)" stroke-width="6"/><circle id="ringArc" cx="27" cy="27" r="22" fill="none" stroke="var(--acc)" stroke-width="6" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="138.2"/></svg>
+      <div><b id="ringVal">0/50</b><small id="uProg"></small><br><button id="resetBtn"></button></div>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" data-t="ex" id="uT1"></button>
+    <button class="tab" data-t="test" id="uT2"></button>
+    <button class="tab" data-t="real" id="uT3"></button>
+    <button class="tab" data-t="th" id="uT4"></button>
+    <div class="tools">
+      <button class="pill" id="printBtn">⎙ <span id="uPrint"></span></button>
+      <button class="pill" id="teachBtn">👁 <span id="uTeach"></span></button>
+    </div>
+  </div>
+
+  <section id="view"></section>
+
+  <div class="inav">
+    <!-- LINK: itemul anterior / următor -->
+    <a class="prev" href="item-02.html" data-l="2" data-ro="Mărimi fizice și unități" data-ru="Величины и единицы" data-en="Quantities and units"><small></small><b></b></a>
+    <a class="next" href="item-04.html" data-l="4" data-ro="Reprezentarea forțelor" data-ru="Изображение сил" data-en="Drawing forces"><small></small><b></b></a>
+  </div>
+
+  <footer>
+    <span>© 2026 · <span id="uAut"></span> <b>Godovaniuc Sergiu, Godovaniuc Ana</b></span>
+    <span><span id="uLic"></span> <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></span>
+  </footer>
+</main>
+<div id="print"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ======================= DATELE ITEMULUI ======================= */
+/* =========================================================
+   ITEMUL 3 · Adevărat sau fals (10 p)
+   Fiecare afirmație: s = sursa, d = domeniul, a = true (A) / false (F),
+   ro/ru/en = [afirmația, explicația]
+   ========================================================= */
+var ITEM={n:3,type:'tf',points:10,per:5,
+title:{ro:'Adevărat sau fals',ru:'Верно или неверно',en:'True or false'},
+task:{ro:'Determinați valoarea de adevăr a următoarelor afirmații, marcând A, dacă afirmația este adevărată și F, dacă afirmația este falsă:',
+      ru:'Определите истинность следующих утверждений: отметьте И, если утверждение истинно, и Л, если оно ложно:',
+      en:'Decide whether each statement is true or false: mark T if it is true and F if it is false:'},
+domains:['all']};
+
+var BANK=[
+/* ---- Test de exersare 2025, var. 1 ---- */
+{s:'es25-1',d:'mec',a:false,
+ ro:['Graficul vitezei unui corp în funcție de timp, la mișcarea uniformă, este o funcție pătratică.','La mișcarea uniformă v = const: graficul v(t) e o dreaptă paralelă cu axa timpului.'],
+ ru:['График зависимости скорости тела от времени при равномерном движении — квадратичная функция.','При равномерном движении v = const: график v(t) — прямая, параллельная оси времени.'],
+ en:['The velocity–time graph of a body in uniform motion is a quadratic function.','In uniform motion v = const: the v(t) graph is a line parallel to the time axis.']},
+{s:'es25-1',d:'term',a:false,
+ ro:['Dependența presiunii de volum în procesul izoterm al unei cantități constante de gaz ideal este o funcție liniară.','pV = const: p = const/V, deci graficul e o hiperbolă, nu o dreaptă.'],
+ ru:['Зависимость давления от объёма в изотермическом процессе для постоянного количества идеального газа — линейная функция.','pV = const: p = const/V — график гипербола, а не прямая.'],
+ en:['In an isothermal process for a fixed amount of ideal gas, pressure depends linearly on volume.','pV = const: p = const/V, so the graph is a hyperbola, not a straight line.']},
+{s:'es25-1',d:'el',a:false,
+ ro:['Lucrul forțelor electrice la deplasarea unei sarcini constante în câmp electric omogen este egal cu zero oricând.','L = qEd: lucrul e nul doar dacă deplasarea e perpendiculară pe linii sau traiectoria e închisă.'],
+ ru:['Работа электрических сил при перемещении постоянного заряда в однородном электрическом поле всегда равна нулю.','A = qEd: работа равна нулю, только если перемещение перпендикулярно линиям поля или траектория замкнута.'],
+ en:['The work of electric forces when a constant charge moves in a uniform electric field is always zero.','W = qEd: it is zero only if the displacement is perpendicular to the field lines or the path is closed.']},
+{s:'es25-1',d:'opt',a:false,
+ ro:['Indiferent de frecvența acestora, undele electromagnetice au lungime de undă constantă.','λ = c/ν: frecvențe diferite înseamnă lungimi de undă diferite.'],
+ ru:['Независимо от частоты электромагнитные волны имеют одинаковую длину волны.','λ = c/ν: разным частотам соответствуют разные длины волн.'],
+ en:['Regardless of their frequency, electromagnetic waves all have the same wavelength.','λ = c/ν: different frequencies mean different wavelengths.']},
+{s:'es25-1',d:'cua',a:true,
+ ro:['Atomul în modelul lui Bohr emite sau absoarbe radiații doar la trecerea electronului de la o stare staționară la alta.','Postulatul lui Bohr: în stările staționare atomul nu radiază; hν = E_k − E_n.'],
+ ru:['Атом в модели Бора излучает или поглощает энергию только при переходе электрона из одного стационарного состояния в другое.','Постулат Бора: в стационарных состояниях атом не излучает; hν = E_k − E_n.'],
+ en:['In the Bohr model, an atom emits or absorbs radiation only when the electron moves from one stationary state to another.','Bohr’s postulate: in stationary states the atom does not radiate; hν = E_k − E_n.']},
+/* ---- Test de exersare 2025, var. 2 ---- */
+{s:'es25-2',d:'mec',a:false,
+ ro:['Perioada oscilațiilor unui pendul gravitațional este aceeași pe Lună și pe Pământ.','T = 2π√(l/g): pe Lună g e mai mic, deci perioada e mai mare.'],
+ ru:['Период колебаний математического маятника одинаков на Луне и на Земле.','T = 2π√(l/g): на Луне g меньше, поэтому период больше.'],
+ en:['The period of a simple pendulum is the same on the Moon as on the Earth.','T = 2π√(l/g): g is smaller on the Moon, so the period is longer.']},
+{s:'es25-2',d:'term',a:true,
+ ro:['Lucrul mecanic al gazului ideal pe un ciclu închis poate fi negativ.','Dacă ciclul în diagrama p–V e parcurs în sens antiorar (mașina frigorifică), lucrul gazului e negativ.'],
+ ru:['Работа идеального газа за замкнутый цикл может быть отрицательной.','Если цикл на p–V-диаграмме обходится против часовой стрелки (холодильная машина), работа газа отрицательна.'],
+ en:['The work done by an ideal gas over a closed cycle can be negative.','If the cycle on a p–V diagram runs anticlockwise (a refrigerator), the gas does negative work.']},
+{s:'es25-2',d:'el',a:true,
+ ro:['Cu cât viteza de variație a curentului electric printr-o bobină este mai mare, cu atât mai mare va fi modulul tensiunii autoinduse la bornele acesteia.','|ε| = L·|Δi/Δt|.'],
+ ru:['Чем больше скорость изменения тока в катушке, тем больше модуль ЭДС самоиндукции на её выводах.','|ε| = L·|Δi/Δt|.'],
+ en:['The faster the current in a coil changes, the larger the self-induced voltage across it.','|ε| = L·|Δi/Δt|.']},
+{s:'es25-2',d:'opt',a:true,
+ ro:['La suprapunerea a două unde electromagnetice coerente cu o diferență de drum egală cu un număr par de semilungimi de undă se obține maxim de interferență.','Δ = 2k·λ/2 = kλ — condiția de maxim.'],
+ ru:['При наложении двух когерентных электромагнитных волн с разностью хода, равной чётному числу полуволн, наблюдается интерференционный максимум.','Δ = 2k·λ/2 = kλ — условие максимума.'],
+ en:['When two coherent electromagnetic waves overlap with a path difference equal to an even number of half-wavelengths, an interference maximum forms.','Δ = 2k·λ/2 = kλ is the condition for a maximum.']},
+{s:'es25-2',d:'cua',a:true,
+ ro:['Reacția de fuziune nucleară conduce la formarea unui nucleu mai mare decât fiecare dintre particulele inițiale.','La fuziune nucleele ușoare se unesc într-un nucleu mai greu.'],
+ ru:['Реакция ядерного синтеза приводит к образованию ядра, большего, чем каждая из исходных частиц.','При синтезе лёгкие ядра объединяются в более тяжёлое ядро.'],
+ en:['Nuclear fusion produces a nucleus larger than each of the original particles.','In fusion light nuclei join into a heavier nucleus.']},
+/* ---- Test de exersare 2026, var. 1 ---- */
+{s:'es26-1',d:'mec',a:false,
+ ro:['La schimbarea direcției forței rezultante, vectorul accelerației corpului nu se schimbă.','a = F/m: accelerația are mereu direcția forței rezultante.'],
+ ru:['При изменении направления равнодействующей силы вектор ускорения тела не изменяется.','a = F/m: ускорение всегда направлено так же, как равнодействующая.'],
+ en:['When the direction of the net force changes, the acceleration vector of the body does not change.','a = F/m: the acceleration always points along the net force.']},
+{s:'es26-1',d:'term',a:false,
+ ro:['Înălțimea la care urcă apa într-un tub capilar de sticlă este mai mare dacă diametrul tubului este mai mare.','h = 4σ/(ρgd): înălțimea e invers proporțională cu diametrul.'],
+ ru:['Высота подъёма воды в стеклянном капилляре больше, если диаметр трубки больше.','h = 4σ/(ρgd): высота обратно пропорциональна диаметру.'],
+ en:['Water rises higher in a glass capillary tube if the tube’s diameter is larger.','h = 4σ/(ρgd): the height is inversely proportional to the diameter.']},
+{s:'es26-1',d:'el',a:true,
+ ro:['La mărirea tensiunii la bornele unui condensator, energia acestuia crește.','W = CU²/2.'],
+ ru:['При увеличении напряжения на конденсаторе его энергия растёт.','W = CU²/2.'],
+ en:['If the voltage across a capacitor increases, its energy increases.','W = CU²/2.']},
+{s:'es26-1',d:'el',a:false,
+ ro:['Forța electromagnetică nu depinde de intensitatea curentului ce trece prin conductor.','F = IBl·sin α: forța e proporțională cu I.'],
+ ru:['Сила Ампера не зависит от силы тока в проводнике.','F = IBl·sin α: сила пропорциональна I.'],
+ en:['The electromagnetic force on a conductor does not depend on the current through it.','F = IBl·sin α: the force is proportional to I.']},
+{s:'es26-1',d:'cua',a:false,
+ ro:['Dezintegrarea radioactivă este un proces controlat și dirijat.','Dezintegrarea e spontană; nu poate fi accelerată sau încetinită prin mijloace obișnuite.'],
+ ru:['Радиоактивный распад — управляемый и контролируемый процесс.','Распад спонтанен: обычными средствами его нельзя ускорить или замедлить.'],
+ en:['Radioactive decay is a controlled, directed process.','Decay is spontaneous; ordinary means cannot speed it up or slow it down.']},
+/* ---- Test de exersare 2026, var. 2 ---- */
+{s:'es26-2',d:'mec',a:false,
+ ro:['Frecvența oscilațiilor unui pendul gravitațional este aceeași pe Lună și pe Pământ.','ν = (1/2π)√(g/l): pe Lună g e mai mic, deci frecvența e mai mică.'],
+ ru:['Частота колебаний математического маятника одинакова на Луне и на Земле.','ν = (1/2π)√(g/l): на Луне g меньше, частота меньше.'],
+ en:['The frequency of a simple pendulum is the same on the Moon as on the Earth.','ν = (1/2π)√(g/l): g is smaller on the Moon, so the frequency is lower.']},
+{s:'es26-2',d:'term',a:true,
+ ro:['La dilatarea adiabatică a unui gaz, acesta se răcește.','Q = 0, L > 0 ⇒ ΔU < 0 ⇒ T scade.'],
+ ru:['При адиабатном расширении газ охлаждается.','Q = 0, A > 0 ⇒ ΔU < 0 ⇒ T уменьшается.'],
+ en:['A gas cools down when it expands adiabatically.','Q = 0, W > 0 ⇒ ΔU < 0 ⇒ T falls.']},
+{s:'es26-2',d:'el',a:true,
+ ro:['În circuitul oscilant ideal LC, energia maximă a câmpului magnetic și cea a câmpului electric sunt egale.','Energia se conservă: CU_m²/2 = LI_m²/2.'],
+ ru:['В идеальном колебательном LC-контуре максимальные энергии магнитного и электрического полей равны.','Энергия сохраняется: CU_m²/2 = LI_m²/2.'],
+ en:['In an ideal LC circuit, the maximum magnetic-field energy equals the maximum electric-field energy.','Energy is conserved: CU_m²/2 = LI_m²/2.']},
+{s:'es26-2',d:'opt',a:true,
+ ro:['La trecerea luminii albe printr-o rețea de difracție, aceasta se va descompune în spectru, cu excepția maximului de ordin 0.','Pentru k = 0 toate culorile se suprapun (sin φ = 0), deci maximul central rămâne alb.'],
+ ru:['При прохождении белого света через дифракционную решётку он разлагается в спектр, кроме максимума нулевого порядка.','При k = 0 все цвета совпадают (sin φ = 0), поэтому центральный максимум белый.'],
+ en:['White light passing through a diffraction grating is split into a spectrum, except for the zeroth-order maximum.','For k = 0 all colours coincide (sin φ = 0), so the central maximum stays white.']},
+{s:'es26-2',d:'cua',a:true,
+ ro:['Dacă masa sumară a particulelor până la reacție este mai mare decât cea a particulelor după reacția nucleară, atunci reacția este exoenergetică.','Δm > 0 ⇒ se eliberează energia Δm·c².'],
+ ru:['Если суммарная масса частиц до ядерной реакции больше, чем после неё, реакция идёт с выделением энергии.','Δm > 0 ⇒ выделяется энергия Δm·c².'],
+ en:['If the total mass of the particles before a nuclear reaction is greater than after it, the reaction releases energy.','Δm > 0 ⇒ an energy Δm·c² is released.']},
+/* ---- Pretestare 2025 ---- */
+{s:'pr25',d:'mec',a:false,
+ ro:['Drumul parcurs de un corp este o mărime vectorială.','Drumul e o mărime scalară (lungimea traiectoriei); deplasarea e vectorială.'],
+ ru:['Путь, пройденный телом, — векторная величина.','Путь — скалярная величина (длина траектории); перемещение — векторная.'],
+ en:['The distance travelled by a body is a vector quantity.','Distance is a scalar (length of the path); displacement is the vector.']},
+{s:'pr25',d:'term',a:false,
+ ro:['Un gaz ideal într-o transformare izocoră efectuează un lucru nenul.','La V = const, ΔV = 0 ⇒ L = 0.'],
+ ru:['Идеальный газ в изохорном процессе совершает ненулевую работу.','При V = const ΔV = 0 ⇒ A = 0.'],
+ en:['An ideal gas in an isochoric process does non-zero work.','At constant V, ΔV = 0 ⇒ W = 0.']},
+{s:'pr25',d:'el',a:true,
+ ro:['Lucrul realizat de o sursă de curent la trecerea unei sarcini prin ea este de atâtea ori mai mare de câte ori tensiunea electromotoare este mai mare.','L = εq: la aceeași sarcină, L ~ ε.'],
+ ru:['Работа источника тока при прохождении через него заряда во столько раз больше, во сколько раз больше его ЭДС.','A = εq: при одинаковом заряде A ~ ε.'],
+ en:['The work done by a source when a charge passes through it is as many times larger as its emf is larger.','W = εq: for the same charge, W ~ ε.']},
+{s:'pr25',d:'opt',a:false,
+ ro:['Lungimea de undă a uneia și aceleiași unde electromagnetice este aceeași în aer și în sticlă.','λ = v/ν: în sticlă viteza e mai mică (v = c/n), deci și λ e mai mică.'],
+ ru:['Длина волны одной и той же электромагнитной волны одинакова в воздухе и в стекле.','λ = v/ν: в стекле скорость меньше (v = c/n), значит и λ меньше.'],
+ en:['The wavelength of a given electromagnetic wave is the same in air and in glass.','λ = v/ν: light is slower in glass (v = c/n), so λ is shorter.']},
+{s:'pr25',d:'cua',a:true,
+ ro:['La emisia unui foton de către un atom izolat, aflat inițial în repaus, acesta va începe să se miște.','Fotonul are impuls p = h/λ; din conservarea impulsului, atomul capătă un impuls opus (recul).'],
+ ru:['При испускании фотона изолированным атомом, первоначально покоившимся, атом начнёт двигаться.','Фотон имеет импульс p = h/λ; по закону сохранения импульса атом получает противоположный импульс (отдача).'],
+ en:['When an isolated atom initially at rest emits a photon, the atom starts to move.','The photon carries momentum p = h/λ; by momentum conservation the atom recoils.']},
+/* ---- Pretestare 2026 ---- */
+{s:'pr26',d:'mec',a:true,
+ ro:['La alunecarea unui corp pe o suprafață fixă cu asperități, energia mecanică a corpului se transformă parțial în căldură.','Forța de frecare efectuează lucru negativ, iar energia mecanică pierdută devine energie internă.'],
+ ru:['При скольжении тела по неподвижной шероховатой поверхности механическая энергия тела частично превращается в теплоту.','Сила трения совершает отрицательную работу, потерянная механическая энергия переходит во внутреннюю.'],
+ en:['When a body slides over a fixed rough surface, part of its mechanical energy turns into heat.','Friction does negative work and the lost mechanical energy becomes internal energy.']},
+{s:'pr26',d:'term',a:true,
+ ro:['Suma energiilor cinetice de translație ale tuturor moleculelor unui gaz ideal monoatomic este egală cu energia internă a gazului.','În gazul ideal monoatomic moleculele nu interacționează și nu au alte forme de energie: U = N·(3/2)kT.'],
+ ru:['Сумма кинетических энергий поступательного движения всех молекул идеального одноатомного газа равна его внутренней энергии.','В идеальном одноатомном газе молекулы не взаимодействуют: U = N·(3/2)kT.'],
+ en:['The sum of the translational kinetic energies of all molecules of a monatomic ideal gas equals its internal energy.','In a monatomic ideal gas the molecules do not interact: U = N·(3/2)kT.']},
+{s:'pr26',d:'el',a:true,
+ ro:['Sarcina electrică de pe un condensator plan deconectat de la sursă nu se modifică la îndepărtarea plăcilor acestuia una de alta.','Condensatorul izolat nu are pe unde să piardă sau să primească sarcină: q = const.'],
+ ru:['Заряд плоского конденсатора, отключённого от источника, не изменяется при раздвижении его пластин.','Изолированный конденсатор не может получить или потерять заряд: q = const.'],
+ en:['The charge on a parallel-plate capacitor disconnected from the source does not change when its plates are pulled apart.','An isolated capacitor cannot gain or lose charge: q = const.']},
+{s:'pr26',d:'el',a:false,
+ ro:['Fluxul câmpului magnetic printr-o suprafață plană este maxim dacă liniile de câmp magnetic sunt paralele cu planul suprafeței.','Φ = BS·cos α, cu α între B și normala la suprafață: liniile paralele cu planul dau α = 90°, deci Φ = 0.'],
+ ru:['Магнитный поток через плоскую поверхность максимален, если линии магнитного поля параллельны её плоскости.','Φ = BS·cos α, α — угол между B и нормалью: линии параллельны плоскости ⇒ α = 90°, Φ = 0.'],
+ en:['The magnetic flux through a flat surface is maximum when the field lines are parallel to the surface.','Φ = BS·cos α with α between B and the normal: lines parallel to the plane give α = 90°, so Φ = 0.']},
+{s:'pr26',d:'cua',a:false,
+ ro:['Fotoelectronul poate fi extras din suprafața catodului dacă energia fotonului incident este mai mică decât lucrul de extracție al catodului.','Efectul fotoelectric are loc doar dacă hν ≥ L_extr.'],
+ ru:['Фотоэлектрон может быть выбит с поверхности катода, если энергия падающего фотона меньше работы выхода катода.','Фотоэффект возможен только при hν ≥ A_вых.'],
+ en:['A photoelectron can be emitted from the cathode if the incident photon’s energy is less than the work function.','The photoelectric effect occurs only if hν ≥ the work function.']},
+/* ---- Sesiunea de bază 2025 ---- */
+{s:'sb25',d:'opt',a:true,
+ ro:['Viteza undelor mecanice depinde de proprietățile mediului elastic prin care se propagă unda.','Viteza undelor mecanice e determinată de elasticitatea și densitatea mediului.'],
+ ru:['Скорость механических волн зависит от свойств упругой среды, в которой распространяется волна.','Скорость механических волн определяется упругостью и плотностью среды.'],
+ en:['The speed of mechanical waves depends on the properties of the elastic medium they travel through.','It is set by the elasticity and the density of the medium.']},
+{s:'sb25',d:'term',a:false,
+ ro:['La dilatarea izotermă a gazului ideal volumul acestuia scade.','Dilatare înseamnă creșterea volumului.'],
+ ru:['При изотермическом расширении идеального газа его объём уменьшается.','Расширение означает увеличение объёма.'],
+ en:['In isothermal expansion of an ideal gas its volume decreases.','Expansion means the volume increases.']},
+{s:'sb25',d:'el',a:true,
+ ro:['Lucrul generat de o sursă de curent electric este direct proporțional cu sarcina electrică care trece prin ea.','L = εq.'],
+ ru:['Работа источника тока прямо пропорциональна заряду, прошедшему через него.','A = εq.'],
+ en:['The work done by a current source is directly proportional to the charge passing through it.','W = εq.']},
+{s:'sb25',d:'el',a:true,
+ ro:['În circuitul oscilant ideal, suma energiilor câmpului electric și a câmpului magnetic, ambele măsurate în același moment de timp, se conservă.','W = q²/(2C) + Li²/2 = const în circuitul fără pierderi.'],
+ ru:['В идеальном колебательном контуре сумма энергий электрического и магнитного полей, измеренных в один и тот же момент, сохраняется.','W = q²/(2C) + Li²/2 = const в контуре без потерь.'],
+ en:['In an ideal oscillating circuit, the sum of the electric and magnetic field energies at the same instant is conserved.','W = q²/(2C) + Li²/2 = const in a lossless circuit.']},
+{s:'sb25',d:'cua',a:true,
+ ro:['La dezintegrarea radioactivă, numărul de nuclee nedezintegrate se micșorează exponențial cu timpul.','Legea dezintegrării: N = N₀·2^(−t/T½).'],
+ ru:['При радиоактивном распаде число нераспавшихся ядер уменьшается со временем по экспоненте.','Закон распада: N = N₀·2^(−t/T½).'],
+ en:['In radioactive decay the number of undecayed nuclei decreases exponentially with time.','Decay law: N = N₀·2^(−t/T½).']},
+/* ---- Sesiunea de bază 2026 ---- */
+{s:'sb26',d:'mec',a:true,
+ ro:['Lucrul forței de greutate este negativ la mișcarea corpului în sus.','Greutatea e îndreptată în jos, deplasarea în sus: L = −mgh.'],
+ ru:['Работа силы тяжести отрицательна при движении тела вверх.','Сила тяжести направлена вниз, перемещение вверх: A = −mgh.'],
+ en:['The work done by gravity is negative when a body moves upwards.','Gravity points down, the displacement points up: W = −mgh.']},
+{s:'sb26',d:'term',a:false,
+ ro:['Gazul se răcește dacă este comprimat adiabatic.','Q = 0, L < 0 ⇒ ΔU > 0: la comprimare adiabatică gazul se încălzește.'],
+ ru:['Газ охлаждается при адиабатном сжатии.','Q = 0, A < 0 ⇒ ΔU > 0: при адиабатном сжатии газ нагревается.'],
+ en:['A gas cools down when it is compressed adiabatically.','Q = 0, W < 0 ⇒ ΔU > 0: adiabatic compression heats the gas.']},
+{s:'sb26',d:'el',a:true,
+ ro:['Dacă intensitatea curentului electric care circulă printr-o bobină variază, la bornele acesteia apare tensiune de autoinducție.','ε = −L·Δi/Δt ≠ 0 când Δi ≠ 0.'],
+ ru:['Если сила тока в катушке изменяется, на её выводах возникает напряжение самоиндукции.','ε = −L·Δi/Δt ≠ 0 при Δi ≠ 0.'],
+ en:['If the current through a coil changes, a self-induced voltage appears across it.','ε = −L·Δi/Δt ≠ 0 when Δi ≠ 0.']},
+{s:'sb26',d:'el',a:false,
+ ro:['O sarcină electrică negativă plasată într-un câmp electric se va mișca sub acțiunea câmpului în același sens cu liniile acestuia.','F = qE: pentru q < 0 forța e opusă liniilor de câmp.'],
+ ru:['Отрицательный заряд, помещённый в электрическое поле, будет двигаться под действием поля в направлении его линий.','F = qE: при q < 0 сила направлена против линий поля.'],
+ en:['A negative charge placed in an electric field moves under the field’s action in the direction of the field lines.','F = qE: for q < 0 the force is opposite to the field lines.']},
+{s:'sb26',d:'cua',a:true,
+ ro:['Energia de repaus a unei particule relativiste este aceeași în toate sistemele de referință inerțiale.','E₀ = m₀c² nu depinde de viteza particulei, deci nici de sistemul de referință.'],
+ ru:['Энергия покоя релятивистской частицы одинакова во всех инерциальных системах отсчёта.','E₀ = m₀c² не зависит от скорости частицы, а значит, и от системы отсчёта.'],
+ en:['The rest energy of a relativistic particle is the same in all inertial frames.','E₀ = m₀c² does not depend on the particle’s speed, so not on the frame either.']},
+/* ---- Sesiunea suplimentară 2025 ---- */
+{s:'ss25',d:'mec',a:true,
+ ro:['Vectorii variației impulsului unui corp și al forței rezultante ce acționează asupra lui sunt paraleli și de același sens.','Δp = F·Δt.'],
+ ru:['Векторы изменения импульса тела и равнодействующей силы, действующей на него, параллельны и сонаправлены.','Δp = F·Δt.'],
+ en:['The change-in-momentum vector of a body and the net force on it are parallel and point the same way.','Δp = F·Δt.']},
+{s:'ss25',d:'term',a:true,
+ ro:['La dilatarea izobară a gazului ideal temperatura acestuia crește.','V/T = const: V crește ⇒ T crește.'],
+ ru:['При изобарном расширении идеального газа его температура растёт.','V/T = const: V растёт ⇒ T растёт.'],
+ en:['In isobaric expansion of an ideal gas its temperature rises.','V/T = const: V increases ⇒ T increases.']},
+{s:'ss25',d:'el',a:true,
+ ro:['Dintre două rezistoare legate în paralel, conectate la o sursă de curent, va trece un curent cu o intensitate mai mare prin rezistorul cu rezistența electrică mai mică.','În paralel U e aceeași: I = U/R.'],
+ ru:['Из двух параллельно соединённых резисторов, подключённых к источнику, больший ток идёт через резистор с меньшим сопротивлением.','При параллельном соединении U одинаково: I = U/R.'],
+ en:['Of two resistors connected in parallel to a source, the larger current flows through the one with the smaller resistance.','In parallel U is the same: I = U/R.']},
+{s:'ss25',d:'opt',a:false,
+ ro:['Energia fotonului se schimbă la trecerea acestuia dintr-un mediu transparent în altul, ce are un alt indice de refracție.','E = hν, iar frecvența nu se schimbă la trecerea în alt mediu.'],
+ ru:['Энергия фотона изменяется при переходе из одной прозрачной среды в другую с другим показателем преломления.','E = hν, а частота при переходе в другую среду не меняется.'],
+ en:['A photon’s energy changes when it passes into another transparent medium with a different refractive index.','E = hν and the frequency does not change between media.']},
+{s:'ss25',d:'cua',a:true,
+ ro:['În urma emisiei unui foton gama de către un nucleu radioactiv, numărul de protoni și neutroni din nucleu nu se modifică.','Radiația γ e un foton: nu schimbă nici Z, nici A.'],
+ ru:['При испускании гамма-кванта радиоактивным ядром число протонов и нейтронов в ядре не изменяется.','γ-излучение — фотон: оно не меняет ни Z, ни A.'],
+ en:['When a radioactive nucleus emits a gamma photon, its numbers of protons and neutrons do not change.','γ radiation is a photon: it changes neither Z nor A.']},
+/* ---- Sesiunea suplimentară 2026 ---- */
+{s:'ss26',d:'mec',a:true,
+ ro:['Lucrul forțelor care acționează asupra corpului este nul când variația energiei cinetice este nulă.','Teorema energiei cinetice: L_total = ΔEc = 0.'],
+ ru:['Работа сил, действующих на тело, равна нулю, когда изменение кинетической энергии равно нулю.','Теорема о кинетической энергии: A_полн = ΔEк = 0.'],
+ en:['The work of the forces acting on a body is zero when its change in kinetic energy is zero.','Work–energy theorem: W_total = ΔEk = 0.']},
+{s:'ss26',d:'term',a:true,
+ ro:['Presiunea gazului depinde de concentrația particulelor acestuia.','p = nkT.'],
+ ru:['Давление газа зависит от концентрации его частиц.','p = nkT.'],
+ en:['The pressure of a gas depends on the concentration of its particles.','p = nkT.']},
+{s:'ss26',d:'el',a:true,
+ ro:['Dacă apropiem brusc un magnet de planul unui inel conductor, prin acesta va circula un curent de inducție.','Fluxul prin inel variază ⇒ apare t.e.m. de inducție și curent.'],
+ ru:['Если резко приблизить магнит к плоскости проводящего кольца, в нём возникнет индукционный ток.','Поток через кольцо меняется ⇒ возникает ЭДС индукции и ток.'],
+ en:['If a magnet is quickly brought towards a conducting ring, an induced current flows in the ring.','The flux through the ring changes ⇒ an induced emf and current appear.']},
+{s:'ss26',d:'el',a:true,
+ ro:['O sarcină electrică pozitivă plasată într-un câmp electric se va mișca sub acțiunea câmpului în același sens cu liniile acestuia.','F = qE: pentru q > 0 forța are sensul liniilor de câmp.'],
+ ru:['Положительный заряд, помещённый в электрическое поле, будет двигаться под действием поля в направлении его линий.','F = qE: при q > 0 сила направлена вдоль линий поля.'],
+ en:['A positive charge placed in an electric field moves under the field’s action in the direction of the field lines.','F = qE: for q > 0 the force points along the field lines.']},
+{s:'ss26',d:'cua',a:false,
+ ro:['Impulsul relativist al unei particule relativiste este același în toate sistemele de referință inerțiale.','p = mv depinde de viteză, iar viteza diferă de la un sistem de referință la altul.'],
+ ru:['Релятивистский импульс частицы одинаков во всех инерциальных системах отсчёта.','p = mv зависит от скорости, а скорость в разных системах отсчёта разная.'],
+ en:['The relativistic momentum of a particle is the same in all inertial frames.','p = mv depends on the speed, which differs from frame to frame.']},
+/* ---- Afirmații noi, în stilul testelor ---- */
+{s:'nou',d:'mec',a:true,
+ ro:['Impulsul unui corp are aceeași direcție și același sens ca viteza corpului.','p = mv, iar m > 0.'],
+ ru:['Импульс тела направлен так же, как его скорость.','p = mv, а m > 0.'],
+ en:['A body’s momentum has the same direction as its velocity.','p = mv and m > 0.']},
+{s:'nou',d:'mec',a:false,
+ ro:['Perioada oscilațiilor pendulului gravitațional depinde de masa corpului suspendat.','T = 2π√(l/g): masa nu apare în formulă.'],
+ ru:['Период колебаний математического маятника зависит от массы подвешенного груза.','T = 2π√(l/g): масса в формулу не входит.'],
+ en:['The period of a simple pendulum depends on the mass of the bob.','T = 2π√(l/g): mass does not appear in the formula.']},
+{s:'nou',d:'mec',a:false,
+ ro:['Energia potențială a unui resort deformat este direct proporțională cu deformația acestuia.','Ep = kx²/2: e proporțională cu pătratul deformației.'],
+ ru:['Потенциальная энергия деформированной пружины прямо пропорциональна её деформации.','Eп = kx²/2: пропорциональна квадрату деформации.'],
+ en:['The potential energy of a deformed spring is directly proportional to its deformation.','Ep = kx²/2: it is proportional to the square of the deformation.']},
+{s:'nou',d:'mec',a:true,
+ ro:['Într-un sistem închis, în absența forțelor de frecare, energia mecanică totală se conservă.','Ec + Ep = const când lucrează doar forțele conservative.'],
+ ru:['В замкнутой системе при отсутствии трения полная механическая энергия сохраняется.','Eк + Eп = const, если действуют только консервативные силы.'],
+ en:['In a closed system without friction, the total mechanical energy is conserved.','Ek + Ep = const when only conservative forces act.']},
+{s:'nou',d:'term',a:true,
+ ro:['La aceeași temperatură, moleculele de hidrogen și cele de oxigen au aceeași energie cinetică medie de translație.','ε = (3/2)kT depinde doar de temperatură, nu de masa moleculei.'],
+ ru:['При одинаковой температуре молекулы водорода и кислорода имеют одинаковую среднюю кинетическую энергию поступательного движения.','ε = (3/2)kT зависит только от температуры, а не от массы молекулы.'],
+ en:['At the same temperature, hydrogen and oxygen molecules have the same mean translational kinetic energy.','ε = (3/2)kT depends only on temperature, not on molecular mass.']},
+{s:'nou',d:'term',a:true,
+ ro:['În procesul izoterm, energia internă a gazului ideal nu se modifică.','U depinde doar de T; la T = const, ΔU = 0.'],
+ ru:['В изотермическом процессе внутренняя энергия идеального газа не изменяется.','U зависит только от T; при T = const ΔU = 0.'],
+ en:['In an isothermal process the internal energy of an ideal gas does not change.','U depends only on T; at constant T, ΔU = 0.']},
+{s:'nou',d:'term',a:false,
+ ro:['Un motor termic poate transforma integral căldura primită în lucru mecanic.','O parte din căldură trebuie cedată sursei reci, deci η < 1.'],
+ ru:['Тепловой двигатель может полностью превратить полученную теплоту в механическую работу.','Часть теплоты должна отдаваться холодильнику, поэтому η < 1.'],
+ en:['A heat engine can turn all the heat it receives into mechanical work.','Some heat must go to the cold reservoir, so η < 1.']},
+{s:'nou',d:'term',a:true,
+ ro:['La dilatarea izobară gazul ideal primește căldură.','Q = ΔU + L, cu ΔU > 0 (T crește) și L > 0.'],
+ ru:['При изобарном расширении идеальный газ получает теплоту.','Q = ΔU + A, где ΔU > 0 (T растёт) и A > 0.'],
+ en:['In isobaric expansion an ideal gas absorbs heat.','Q = ΔU + W with ΔU > 0 (T rises) and W > 0.']},
+{s:'nou',d:'el',a:true,
+ ro:['Intensitatea câmpului electric în interiorul unui conductor în echilibru electrostatic este nulă.','Altfel sarcinile libere din conductor s-ar mișca.'],
+ ru:['Напряжённость электрического поля внутри проводника в электростатическом равновесии равна нулю.','Иначе свободные заряды в проводнике двигались бы.'],
+ en:['The electric field inside a conductor in electrostatic equilibrium is zero.','Otherwise the free charges in the conductor would move.']},
+{s:'nou',d:'el',a:false,
+ ro:['La legarea în paralel a condensatoarelor, capacitatea echivalentă este mai mică decât cea mai mică dintre capacități.','În paralel C = C₁ + C₂ + …, deci e mai mare decât fiecare.'],
+ ru:['При параллельном соединении конденсаторов общая ёмкость меньше наименьшей из ёмкостей.','При параллельном соединении C = C₁ + C₂ + …, она больше каждой.'],
+ en:['For capacitors in parallel, the equivalent capacitance is smaller than the smallest capacitance.','In parallel C = C₁ + C₂ + …, so it is larger than each one.']},
+{s:'nou',d:'el',a:true,
+ ro:['Tensiunea la bornele unei surse este mai mică decât tensiunea electromotoare a ei atunci când prin sursă circulă curent.','U = ε − Ir < ε pentru I > 0.'],
+ ru:['Напряжение на зажимах источника меньше его ЭДС, когда через источник идёт ток.','U = ε − Ir < ε при I > 0.'],
+ en:['The terminal voltage of a source is less than its emf when current flows through it.','U = ε − Ir < ε for I > 0.']},
+{s:'nou',d:'el',a:false,
+ ro:['Asupra unui conductor cu curent așezat paralel cu liniile câmpului magnetic acționează forța electromagnetică maximă.','F = IBl·sin α; pentru α = 0, F = 0.'],
+ ru:['На проводник с током, расположенный параллельно линиям магнитного поля, действует максимальная сила Ампера.','F = IBl·sin α; при α = 0 F = 0.'],
+ en:['A current-carrying conductor parallel to the magnetic field lines experiences the maximum electromagnetic force.','F = IBl·sin α; for α = 0, F = 0.']},
+{s:'nou',d:'el',a:true,
+ ro:['O particulă încărcată care intră perpendicular pe liniile unui câmp magnetic omogen se mișcă pe un cerc.','Forța Lorentz e perpendiculară pe viteză și constantă ca modul: joacă rol de forță centripetă.'],
+ ru:['Заряженная частица, влетевшая перпендикулярно линиям однородного магнитного поля, движется по окружности.','Сила Лоренца перпендикулярна скорости и постоянна по модулю — играет роль центростремительной.'],
+ en:['A charged particle entering a uniform magnetic field perpendicular to its lines moves in a circle.','The Lorentz force is perpendicular to v and constant in size, so it acts as a centripetal force.']},
+{s:'nou',d:'el',a:false,
+ ro:['Reactanța capacitivă crește odată cu creșterea frecvenței curentului alternativ.','X_C = 1/(ωC): scade când frecvența crește.'],
+ ru:['Ёмкостное сопротивление увеличивается с ростом частоты переменного тока.','X_C = 1/(ωC): уменьшается с ростом частоты.'],
+ en:['Capacitive reactance increases as the frequency of the alternating current increases.','X_C = 1/(ωC): it decreases as frequency increases.']},
+{s:'nou',d:'el',a:false,
+ ro:['Transformatorul funcționează și în curent continuu.','Transformatorul are nevoie de un flux variabil; curentul continuu nu produce inducție în secundar.'],
+ ru:['Трансформатор работает и на постоянном токе.','Трансформатору нужен переменный магнитный поток; постоянный ток не создаёт индукции во вторичной обмотке.'],
+ en:['A transformer also works with direct current.','A transformer needs a changing flux; direct current induces nothing in the secondary.']},
+{s:'nou',d:'opt',a:true,
+ ro:['La reflexia luminii, unghiul de reflexie este egal cu unghiul de incidență.','Legea reflexiei.'],
+ ru:['При отражении света угол отражения равен углу падения.','Закон отражения.'],
+ en:['In reflection of light, the angle of reflection equals the angle of incidence.','Law of reflection.']},
+{s:'nou',d:'opt',a:false,
+ ro:['Lumina roșie are lungimea de undă mai mică decât lumina violetă.','Roșu ≈ 700 nm, violet ≈ 400 nm: roșul are λ mai mare.'],
+ ru:['Красный свет имеет меньшую длину волны, чем фиолетовый.','Красный ≈ 700 нм, фиолетовый ≈ 400 нм: у красного λ больше.'],
+ en:['Red light has a shorter wavelength than violet light.','Red ≈ 700 nm, violet ≈ 400 nm: red has the longer wavelength.']},
+{s:'nou',d:'cua',a:true,
+ ro:['Viteza luminii în vid este aceeași în toate sistemele de referință inerțiale.','Al doilea postulat al teoriei relativității restrânse.'],
+ ru:['Скорость света в вакууме одинакова во всех инерциальных системах отсчёта.','Второй постулат специальной теории относительности.'],
+ en:['The speed of light in a vacuum is the same in all inertial frames.','Second postulate of special relativity.']},
+{s:'nou',d:'cua',a:true,
+ ro:['Lungimea de undă de Broglie a unei particule scade odată cu creșterea impulsului ei.','λ = h/p.'],
+ ru:['Длина волны де Бройля частицы уменьшается с ростом её импульса.','λ = h/p.'],
+ en:['The de Broglie wavelength of a particle decreases as its momentum increases.','λ = h/p.']},
+{s:'nou',d:'cua',a:false,
+ ro:['Nucleul atomic este format din protoni și electroni.','Nucleul e format din protoni și neutroni (nucleoni); electronii sunt în învelișul atomului.'],
+ ru:['Атомное ядро состоит из протонов и электронов.','Ядро состоит из протонов и нейтронов (нуклонов); электроны находятся в оболочке атома.'],
+ en:['The atomic nucleus is made of protons and electrons.','The nucleus is made of protons and neutrons (nucleons); electrons are outside it.']}
+];
+
+var THEORY={
+ro:'<h2>Cum se rezolvă itemul 3</h2><ul><li>5 afirmații × <b>2 p</b> = 10 p. Marchezi doar <b>A</b> sau <b>F</b>, fără justificare.</li><li>Cuvintele absolute (<b>întotdeauna, oricând, indiferent, niciodată, integral</b>) fac adesea afirmația falsă. Caută un singur contraexemplu.</li><li>Scrie în gând formula: dacă mărimea nu apare în formulă, nu depinde de ea (T = 2π√(l/g) nu conține masa).</li><li>Capcane frecvente: <b>drum ≠ deplasare</b>, <b>frecvența</b> nu se schimbă la trecerea luminii în alt mediu, dar <b>lungimea de undă</b> da; sarcina negativă se mișcă <b>contra</b> liniilor de câmp.</li></ul><h3>Procesele gazului ideal</h3><table class="t"><thead><tr><th>Proces</th><th>Constant</th><th>Legea</th><th>L</th><th>ΔU</th><th>Q</th></tr></thead><tbody><tr><td>Izoterm</td><td class="m">T</td><td class="m">pV = const</td><td class="m">≠ 0</td><td class="m">0</td><td class="m">Q = L</td></tr><tr><td>Izobar</td><td class="m">p</td><td class="m">V/T = const</td><td class="m">pΔV</td><td class="m">≠ 0</td><td class="m">ΔU + L</td></tr><tr><td>Izocor</td><td class="m">V</td><td class="m">p/T = const</td><td class="m">0</td><td class="m">≠ 0</td><td class="m">Q = ΔU</td></tr><tr><td>Adiabatic</td><td class="m">Q = 0</td><td class="m">—</td><td class="m">−ΔU</td><td class="m">−L</td><td class="m">0</td></tr></tbody></table><h3>Recapitulare</h3><p>Toate afirmațiile din bancă, cu răspunsul și explicația, pe domenii.</p>',
+ru:'<h2>Как решать задание 3</h2><ul><li>5 утверждений × <b>2 б</b> = 10 б. Отмечается только <b>И</b> или <b>Л</b>, без обоснования.</li><li>Абсолютные слова (<b>всегда, в любой момент, независимо, никогда, полностью</b>) часто делают утверждение ложным — ищите один контрпример.</li><li>Вспомните формулу: если величины нет в формуле, от неё ничего не зависит (T = 2π√(l/g) не содержит массы).</li><li>Частые ловушки: <b>путь ≠ перемещение</b>; при переходе света в другую среду <b>частота</b> не меняется, а <b>длина волны</b> меняется; отрицательный заряд движется <b>против</b> линий поля.</li></ul><h3>Процессы идеального газа</h3><table class="t"><thead><tr><th>Процесс</th><th>Постоянно</th><th>Закон</th><th>A</th><th>ΔU</th><th>Q</th></tr></thead><tbody><tr><td>Изотермический</td><td class="m">T</td><td class="m">pV = const</td><td class="m">≠ 0</td><td class="m">0</td><td class="m">Q = A</td></tr><tr><td>Изобарный</td><td class="m">p</td><td class="m">V/T = const</td><td class="m">pΔV</td><td class="m">≠ 0</td><td class="m">ΔU + A</td></tr><tr><td>Изохорный</td><td class="m">V</td><td class="m">p/T = const</td><td class="m">0</td><td class="m">≠ 0</td><td class="m">Q = ΔU</td></tr><tr><td>Адиабатный</td><td class="m">Q = 0</td><td class="m">—</td><td class="m">−ΔU</td><td class="m">−A</td><td class="m">0</td></tr></tbody></table><h3>Повторение</h3><p>Все утверждения банка с ответом и пояснением, по разделам.</p>',
+en:'<h2>How to solve item 3</h2><ul><li>5 statements × <b>2 pts</b> = 10 pts. You only mark <b>T</b> or <b>F</b>, no justification.</li><li>Absolute words (<b>always, at any time, regardless, never, entirely</b>) often make a statement false — look for one counterexample.</li><li>Recall the formula: if a quantity is not in it, nothing depends on it (T = 2π√(l/g) has no mass).</li><li>Common traps: <b>distance ≠ displacement</b>; when light enters another medium its <b>frequency</b> stays the same but its <b>wavelength</b> changes; a negative charge moves <b>against</b> the field lines.</li></ul><h3>Ideal-gas processes</h3><table class="t"><thead><tr><th>Process</th><th>Constant</th><th>Law</th><th>W</th><th>ΔU</th><th>Q</th></tr></thead><tbody><tr><td>Isothermal</td><td class="m">T</td><td class="m">pV = const</td><td class="m">≠ 0</td><td class="m">0</td><td class="m">Q = W</td></tr><tr><td>Isobaric</td><td class="m">p</td><td class="m">V/T = const</td><td class="m">pΔV</td><td class="m">≠ 0</td><td class="m">ΔU + W</td></tr><tr><td>Isochoric</td><td class="m">V</td><td class="m">p/T = const</td><td class="m">0</td><td class="m">≠ 0</td><td class="m">Q = ΔU</td></tr><tr><td>Adiabatic</td><td class="m">Q = 0</td><td class="m">—</td><td class="m">−ΔU</td><td class="m">−W</td><td class="m">0</td></tr></tbody></table><h3>Review</h3><p>Every statement in the bank with its answer and explanation, by topic.</p>'
+};
+
+</script>
+<script>
+/* ======================= MOTORUL PAGINII DE ITEM =======================
+   Tipuri: fill (completare), match (corespondență), tf (adevărat/fals).
+   Progres: bacf-progress-<n> = răspunsuri corecte (max 50), citit și de pagina de start. */
+var U={
+  brand:{ro:'BAC Fizică',ru:'БАК Физика',en:'BAC Physics'}, brandSub:{ro:'profil real',ru:'реальный профиль',en:'science track'},
+  n1:{ro:'Test complet',ru:'Полный тест',en:'Full test'}, n2:{ro:'Examene anterioare',ru:'Прошлые экзамены',en:'Past exams'}, n3:{ro:'Formule',ru:'Формулы',en:'Formulas'},
+  back:{ro:'Toți itemii',ru:'Все задания',en:'All items'},
+  item:{ro:'Itemul',ru:'Задание',en:'Item'}, part1:{ro:'Partea I',ru:'Часть I',en:'Part I'},
+  pts:{ro:'p',ru:'б',en:'pts'},
+  prog:{ro:'răspunsuri corecte',ru:'верных ответов',en:'correct answers'}, reset:{ro:'resetează',ru:'сбросить',en:'reset'},
+  resetQ:{ro:'Ștergi progresul la acest item?',ru:'Сбросить прогресс по этому заданию?',en:'Reset your progress on this item?'},
+  t1:{ro:'Exersare',ru:'Тренировка',en:'Practice'}, t2:{ro:'Test · 10',ru:'Тест · 10',en:'Test · 10'}, t3:{ro:'Din examene',ru:'Из экзаменов',en:'From exams'}, t4:{ro:'Teorie',ru:'Теория',en:'Theory'},
+  print:{ro:'Fișă PDF',ru:'Лист PDF',en:'PDF sheet'}, teach:{ro:'Mod profesor',ru:'Режим учителя',en:'Teacher mode'},
+  check:{ro:'Verifică',ru:'Проверить',en:'Check'}, show:{ro:'Arată rezolvarea',ru:'Показать решение',en:'Show solution'},
+  next:{ro:'Variantă nouă →',ru:'Новый вариант →',en:'New variant →'},
+  finish:{ro:'Termină testul',ru:'Завершить тест',en:'Finish test'}, again:{ro:'Test nou',ru:'Новый тест',en:'New test'},
+  correct:{ro:'Răspuns așteptat:',ru:'Ожидаемый ответ:',en:'Expected answer:'}, also:{ro:'Se acceptă și:',ru:'Принимается также:',en:'Also accepted:'},
+  syn:{ro:'Am scris un sinonim corect',ru:'Я написал(а) верный синоним',en:'I wrote a correct synonym'},
+  locked:{ro:'Ai văzut rezolvarea: aceste răspunsuri nu se mai punctează. Treci la o variantă nouă.',ru:'Решение показано: эти ответы уже не засчитываются. Перейдите к новому варианту.',en:'You viewed the solution, so these answers no longer count. Move on to a new variant.'},
+  fillAll:{ro:'Completează toate răspunsurile.',ru:'Заполните все ответы.',en:'Answer every question first.'},
+  matchHint:{ro:'Apasă pe o mărime, apoi pe unitatea ei. Apasă din nou pe mărime ca să ștergi săgeata.',ru:'Нажмите на величину, затем на её единицу. Повторное нажатие на величину удаляет стрелку.',en:'Tap a quantity, then its unit. Tap the quantity again to remove the arrow.'},
+  extra:{ro:'O unitate este în plus.',ru:'Одна единица лишняя.',en:'One unit is left over.'},
+  sess:{ro:'Alege testul:',ru:'Выберите тест:',en:'Choose the paper:'},
+  testIntro:{ro:'10 întrebări alese la întâmplare. Răspunde la toate, apoi apasă „Termină testul”.',ru:'10 случайных вопросов. Ответьте на все и нажмите «Завершить тест».',en:'10 random questions. Answer them all, then press “Finish test”.'},
+  result:{ro:'Rezultat',ru:'Результат',en:'Result'},
+  saved:{ro:'+1 la progres',ru:'+1 к прогрессу',en:'+1 progress'},
+  teachOn:{ro:'Mod profesor: răspunsurile corecte sunt afișate',ru:'Режим учителя: правильные ответы показаны',en:'Teacher mode: correct answers are shown'},
+  A:{ro:'A',ru:'И',en:'T'}, F:{ro:'F',ru:'Л',en:'F'},
+  aut:{ro:'Autori:',ru:'Авторы:',en:'Authors:'}, lic:{ro:'Licență',ru:'Лицензия',en:'License'},
+  sheetT:{ro:'Fișă de lucru',ru:'Рабочий лист',en:'Worksheet'}, name:{ro:'Numele, prenumele',ru:'Фамилия, имя',en:'Name'}, cls:{ro:'Clasa',ru:'Класс',en:'Class'}, date:{ro:'Data',ru:'Дата',en:'Date'},
+  keyT:{ro:'Răspunsuri',ru:'Ответы',en:'Answer key'}, setW:{ro:'Varianta',ru:'Вариант',en:'Variant'},
+  withKey:{ro:'Fișa se tipărește cu pagina de răspunsuri la final.',ru:'Лист печатается с ответами в конце.',en:'The sheet prints with an answer key at the end.'},
+  si:{ro:'unitate fundamentală SI',ru:'основная единица СИ',en:'SI base unit'},
+  qty:{ro:'Mărimea',ru:'Величина',en:'Quantity'}, unit:{ro:'Unități',ru:'Единицы',en:'Units'}, rel:{ro:'Relația',ru:'Формула',en:'Relation'},
+  dom:{ro:'Domeniu',ru:'Раздел',en:'Topic'}
+};
+var SRC={'es25-1':{ro:'Test de exersare 2025, nr. 1',ru:'Тренировочный тест 2025, № 1',en:'Practice test 2025, no. 1'},
+ 'es25-2':{ro:'Test de exersare 2025, nr. 2',ru:'Тренировочный тест 2025, № 2',en:'Practice test 2025, no. 2'},
+ 'es26-1':{ro:'Test de exersare 2026, nr. 1',ru:'Тренировочный тест 2026, № 1',en:'Practice test 2026, no. 1'},
+ 'es26-2':{ro:'Test de exersare 2026, nr. 2',ru:'Тренировочный тест 2026, № 2',en:'Practice test 2026, no. 2'},
+ 'pr25':{ro:'Pretestare 2025',ru:'Претестирование 2025',en:'Pilot test 2025'}, 'pr26':{ro:'Pretestare 2026',ru:'Претестирование 2026',en:'Pilot test 2026'},
+ 'sb25':{ro:'Sesiunea de bază 2025',ru:'Основная сессия 2025',en:'Main session 2025'}, 'sb26':{ro:'Sesiunea de bază 2026',ru:'Основная сессия 2026',en:'Main session 2026'},
+ 'ss25':{ro:'Sesiunea suplimentară 2025',ru:'Дополнительная сессия 2025',en:'Resit session 2025'}, 'ss26':{ro:'Sesiunea suplimentară 2026',ru:'Дополнительная сессия 2026',en:'Resit session 2026'},
+ 'nou':{ro:'Enunț nou',ru:'Новое задание',en:'New item'}};
+var SRC_ORDER=['sb26','ss26','pr26','es26-1','es26-2','sb25','ss25','pr25','es25-1','es25-2'];
+var DOM={mec:{c:'--d-mec',ro:'Mecanică',ru:'Механика',en:'Mechanics'},term:{c:'--d-term',ro:'Fizică moleculară și termodinamică',ru:'Молекулярная физика и термодинамика',en:'Molecular physics & thermodynamics'},
+ el:{c:'--d-el',ro:'Electrodinamică',ru:'Электродинамика',en:'Electrodynamics'},opt:{c:'--d-opt',ro:'Oscilații, unde, optică',ru:'Колебания, волны, оптика',en:'Waves & optics'},
+ cua:{c:'--d-cua',ro:'Relativitate, fizică cuantică și nucleară',ru:'Относительность, квантовая и ядерная физика',en:'Relativity, quantum & nuclear physics'}};
+var LETTERS='abcde';
+
+/* ---------- utilitare ---------- */
+var LANGS=['ro','ru','en'],lang='ro',tab='ex',teach=false;
+try{var sl=localStorage.getItem('bacf-lang');if(LANGS.indexOf(sl)>-1)lang=sl}catch(e){}
+try{var qp=new URLSearchParams(location.search).get('lang');if(LANGS.indexOf(qp)>-1)lang=qp}catch(e){}
+try{teach=sessionStorage.getItem('bacf-teach')==='1'}catch(e){}
+function $(id){return document.getElementById(id)}
+function u(k){return U[k][lang]}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},1400)}
+var PKEY='bacf-progress-'+ITEM.n;
+function getProg(){var v=0;try{v=parseInt(localStorage.getItem(PKEY))||0}catch(e){}return Math.min(v,50)}
+function addProg(k){var v=Math.min(getProg()+k,50);try{localStorage.setItem(PKEY,v)}catch(e){}drawRing();if(k>0)toast('+'+k+' · '+v+'/50')}
+function drawRing(){var v=getProg();$('ringVal').textContent=v+'/50';$('ringArc').style.strokeDashoffset=138.2*(1-v/50)}
+
+/* normalizarea răspunsurilor scrise */
+function norm(s){
+  s=String(s).toLowerCase().replace(/ё/g,'е');
+  s=s.normalize('NFD').replace(/[̀-ͯ]/g,'');           /* ă→a, ș→s, ț→t, î→i */
+  s=s.replace(/[.,;:!?"'«»„”“()\[\]…]/g,' ').replace(/\s+/g,' ').trim();
+  s=s.replace(/^(se |va |vor |mai |este |e |sa |the |is |are |a |an |it |will |будет |станет )+/,'');
+  return s;
+}
+function nonAscii(x){return (x.match(/[^\x00-\x7F]/g)||[]).length}
+/* grupează variantele care diferă doar prin diacritice; din fiecare grup păstrează forma cu diacritice */
+function forms(str){var g={},order=[];str.split('|').forEach(function(a){var k=norm(a);if(!(k in g)){g[k]=a;order.push(k)}else if(nonAscii(a)>nonAscii(g[k]))g[k]=a});return order.map(function(k){return g[k]})}
+function mainAns(str){return forms(str)[0]}
+function isRight(input,list){
+  var x=norm(input); if(!x)return false;
+  for(var i=0;i<list.length;i++){var a=norm(list[i]); if(!a)continue;
+    if(x===a)return true;
+    var xw=x.split(' '),aw=a.split(' ');
+    if(xw.length<=aw.length+2 && (' '+x+' ').indexOf(' '+a+' ')>-1)return true;}
+  return false;
+}
+
+/* ---------- generarea seturilor ---------- */
+function pickSet(n,pool){return shuffle(pool||BANK).slice(0,n)}
+function pickMatch(fixed){
+  if(fixed){ /* set oficial */
+    return {src:fixed.s,pairs:fixed.pairs.map(function(p){var q=qByKey(p[0]);return {q:q,u:unitObj(q,p[1])}}),extra:{ro:fixed.extra[0],ru:fixed.extra[1]}};
+  }
+  var used={},qs=[];
+  shuffle(Q).forEach(function(q){if(qs.length<5&&!used[q.dim]){used[q.dim]=1;qs.push(q)}});
+  var pairs=qs.map(function(q){var x=q.u[Math.floor(Math.random()*q.u.length)];return {q:q,u:{ro:x[0],ru:x[1]}}});
+  var others=shuffle(Q.filter(function(q){return !used[q.dim]}))[0];
+  var ex=others.u[Math.floor(Math.random()*others.u.length)];
+  return {src:'nou',pairs:pairs,extra:{ro:ex[0],ru:ex[1]}};
+}
+function qByKey(k){for(var i=0;i<Q.length;i++)if(Q[i].k===k)return Q[i]}
+var RU_UNIT={'kT':'кТл'};
+function unitObj(q,ro){for(var i=0;i<q.u.length;i++)if(q.u[i][0]===ro)return{ro:ro,ru:q.u[i][1]};return{ro:ro,ru:RU_UNIT[ro]||ro}}
+function uText(x){return lang==='ru'?x.ru:x.ro}
+
+/* ======================= STAREA ======================= */
+var S={}; /* S.ex, S.test, S.real: seturile active */
+function newEx(){
+  if(ITEM.type==='match')S.ex={set:pickMatch(),links:{},done:false,shown:false};
+  else S.ex={set:pickSet(ITEM.per),ans:{},done:false,shown:false};
+}
+function newTest(){
+  if(ITEM.type==='match')S.test={sets:[pickMatch(),pickMatch()],links:[{},{}],done:false,t0:Date.now()};
+  else S.test={set:pickSet(10),ans:{},done:false,t0:Date.now()};
+}
+function newReal(src){
+  src=src||(S.real&&S.real.src)||SRC_ORDER[0];
+  if(ITEM.type==='match'){var f=OFFICIAL.filter(function(o){return o.s===src})[0];S.real={src:src,set:pickMatch(f),links:{},done:false,shown:false}}
+  else S.real={src:src,set:BANK.filter(function(b){return b.s===src}),ans:{},done:false,shown:false};
+}
+
+/* ======================= DESENAREA ======================= */
+function draw(){
+  document.documentElement.lang=lang;
+  var map={uBrand:'brand',uBrandSub:'brandSub',uN1:'n1',uN2:'n2',uN3:'n3',uBack:'back',uProg:'prog',resetBtn:'reset',uT1:'t1',uT2:'t2',uT3:'t3',uT4:'t4',uPrint:'print',uTeach:'teach',uAut:'aut',uLic:'lic'};
+  for(var id in map)$(id).textContent=u(map[id]);
+  document.title=u('item')+' '+ITEM.n+' · '+ITEM.title[lang]+' · BAC';
+  $('uTitle').textContent=ITEM.title[lang];
+  $('uMeta').innerHTML='<span>'+u('part1')+'</span><span>'+ITEM.points+' '+u('pts')+'</span><span>'+ITEM.per+' × 2 '+u('pts')+'</span>';
+  var lg=$('langs');lg.innerHTML='';
+  LANGS.forEach(function(l){var b=document.createElement('button');b.type='button';b.textContent=l.toUpperCase();b.className=l===lang?'on':'';
+    b.onclick=function(){lang=l;try{localStorage.setItem('bacf-lang',l)}catch(e){}draw()};lg.appendChild(b)});
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.dataset.t===tab);t.setAttribute('aria-selected',t.dataset.t===tab)});
+  $('teachBtn').classList.toggle('on',teach);
+  document.querySelectorAll('[data-l]').forEach(function(a){a.querySelector('b').textContent=a.dataset[lang]||a.dataset.ro;a.querySelector('small').textContent=u('item')+' '+a.dataset.l});
+  drawTheme();drawRing();render();
+}
+function render(){
+  var v=$('view');
+  if(tab==='ex')v.innerHTML=sheetHTML(S.ex,'ex');
+  else if(tab==='test')v.innerHTML=testHTML();
+  else if(tab==='real')v.innerHTML=realHTML();
+  else v.innerHTML=theoryHTML();
+  bind();
+  if(ITEM.type==='match')setTimeout(drawLines,0);
+}
+
+/* foaia unui set (exersare sau din examene) */
+function sheetHTML(st,mode){
+  var srcTag=mode==='real'?SRC[st.src][lang]:'';
+  var h='<div class="sheet" data-mode="'+mode+'"><div class="sheet-h"><span class="task">'+ITEM.task[lang]+'</span>'+(srcTag?'<span class="src">'+srcTag+'</span>':'')+'</div>';
+  if(ITEM.type==='match')h+='<div class="sheet-b">'+matchHTML(st,mode,0)+'</div>';
+  else{h+='<div class="sheet-b">';st.set.forEach(function(b,i){h+=qHTML(b,i,st,mode)});h+='</div>'}
+  if(st.shown&&!st.done)h+='<p class="note">'+u('locked')+'</p>';
+  h+='<div class="actions">';
+  h+='<button class="btn solid" data-act="check" '+(st.done||st.shown?'disabled':'')+'>'+u('check')+'</button>';
+  h+='<button class="btn" data-act="show" '+(st.done||st.shown?'disabled':'')+'>'+u('show')+'</button>';
+  h+='<button class="btn" data-act="new">'+u('next')+'</button>';
+  if(mode==='real'){h+='<select class="sess" data-act="sess" style="margin:0" aria-label="'+u('sess')+'">'+SRC_ORDER.map(function(s){return '<option value="'+s+'"'+(s===st.src?' selected':'')+'>'+SRC[s][lang]+'</option>'}).join('')+'</select>'}
+  h+=scoreHTML(st)+'</div></div>';
+  return h;
+}
+function scoreHTML(st){
+  if(!st.done)return '';
+  var c=st.correct||0,n=ITEM.type==='match'?5:st.set.length;
+  return '<span class="score">'+(c*2)+' <small>/ '+(n*2)+' '+u('pts')+'</small></span>';
+}
+function qHTML(b,i,st,mode){
+  var L=b[lang],key='q'+i,val=st.ans[key];
+  var rev=st.done||st.shown, state=st.res?st.res[key]:null;
+  var h='<div class="q"><span class="l">'+LETTERS.charAt(i%5)+')</span><div>';
+  if(ITEM.type==='fill'){
+    var parts=L[0].split('___');
+    h+='<div class="txt">'+esc(parts[0])+'<input class="blank'+(state===true?' ok':state===false?' no':'')+'" data-k="'+key+'" value="'+esc(val||'')+'" '+(rev?'disabled':'')+' autocomplete="off" spellcheck="false" aria-label="'+LETTERS.charAt(i%5)+'">'+esc(parts[1]||'')+'</div>';
+    if(teach&&!rev)h+='<div class="expl"><span class="key">'+esc(mainAns(L[1]))+'</span></div>';
+    if(rev){var acc=forms(L[1]);
+      h+='<div class="expl">'+(state===true?'':'<b>'+u('correct')+'</b> <span class="key">'+esc(acc[0])+'</span><br>')+esc(L[2])+
+        (acc.length>1?'<span class="alt">'+u('also')+' '+esc(acc.slice(1,5).join(', '))+'</span>':'')+
+        (state===false&&st.done&&!st.shown&&mode!=='test'?'<button data-act="syn" data-k="'+key+'">'+u('syn')+'</button>':'')+'</div>';}
+    h+='</div><span class="mk">'+(state===true?'<span class="key">+2</span>':state===false?'<span style="color:var(--bad)">0</span>':'')+'</span>';
+  }else{ /* tf */
+    h+='<div class="txt">'+esc(L[0])+'</div>';
+    if(rev)h+='<div class="expl"><b>'+(b.a?u('A'):u('F'))+'.</b> '+esc(L[1])+'</div>';
+    h+='</div><div class="tf">';
+    ['A','F'].forEach(function(x){var isA=x==='A',cls='';
+      if(val===isA)cls='sel';
+      if(st.done&&!st.shown&&val===isA)cls=(state?'ok':'no');
+      if(rev&&b.a===isA&&!(st.done&&!st.shown&&val===isA&&state))cls+=' key2';
+      if(teach&&!rev&&b.a===isA)cls+=' key2';
+      h+='<button data-k="'+key+'" data-v="'+(isA?1:0)+'" class="'+cls+'" '+(rev?'disabled':'')+'>'+u(x)+'</button>'});
+    h+='</div>';
+  }
+  return h+'</div>';
+}
+
+/* corespondențe: coloana stângă = mărimi (ordinea setului), dreapta = 6 unități amestecate */
+var PAL=['#2f6fdb','#e2562b','#7a4fd6','#0b93b3','#c23aa8'];
+function matchHTML(st,mode,si){
+  var set=st.sets?st.sets[si]:st.set, links=st.sets?st.links[si]:st.links;
+  if(!set._right)set._right=shuffle(set.pairs.map(function(p,i){return{t:p.u,i:i}}).concat([{t:set.extra,i:-1}]));
+  var rev=st.done||st.shown;
+  var h='<p class="match-hint">'+u('matchHint')+' '+u('extra')+'</p><div class="match" data-si="'+si+'"><svg class="lines"></svg><div class="col left">';
+  set.pairs.forEach(function(p,i){var lk=links[i],cls='node';
+    if(lk!=null)cls+=' linked'; if(st.done&&!st.shown&&lk!=null)cls+=(lk===i?' ok':' no');
+    h+='<button class="'+cls+'" style="--c:'+PAL[i]+'" data-side="L" data-i="'+i+'" '+(rev?'disabled':'')+'>'+esc(p.q[lang])+'<span class="dot"></span></button>'});
+  h+='</div><div></div><div class="col right">';
+  set._right.forEach(function(r,j){var by=null;for(var k in links)if(links[k]===r.i&&r.i>=0)by=+k;
+    if(r.i===-1)for(var k2 in links)if(links[k2]===-1)by=+k2;
+    h+='<button class="node'+(by!=null?' linked':'')+'" style="--c:'+(by!=null?PAL[by]:'var(--muted)')+'" data-side="R" data-j="'+j+'" '+(rev?'disabled':'')+'><span class="dot"></span>'+esc(uText(r.t))+'</button>'});
+  h+='</div></div>';
+  if(rev||teach){h+='<div class="expl" style="margin:0 0 12px">'+set.pairs.map(function(p){
+    var e=p.q.e==='SI'?u('si'):p.q.e; return '<b>'+esc(p.q[lang])+'</b> — <span class="key">'+esc(uText(p.u))+'</span> <span class="mono" style="font-size:12.5px">('+esc(e)+')</span>'}).join('<br>')+'</div>'}
+  return h;
+}
+function drawLines(){
+  document.querySelectorAll('.match').forEach(function(m){
+    var si=+m.dataset.si,mode=m.closest('[data-mode]').dataset.mode,st=stateOf(mode),
+        set=st.sets?st.sets[si]:st.set,links=st.sets?st.links[si]:st.links,rev=st.done||st.shown;
+    var svg=m.querySelector('svg'),R=m.getBoundingClientRect(),h='';
+    function pt(el,side){var r=el.querySelector('.dot').getBoundingClientRect();return[r.left+r.width/2-R.left,r.top+r.height/2-R.top]}
+    var lefts=m.querySelectorAll('[data-side=L]'),rights=m.querySelectorAll('[data-side=R]');
+    function line(i,ri,color,dash){var a=pt(lefts[i]),b=pt(rights[ri]);
+      h+='<path d="M'+a[0]+' '+a[1]+' C '+(a[0]+40)+' '+a[1]+', '+(b[0]-40)+' '+b[1]+', '+b[0]+' '+b[1]+'" fill="none" stroke="'+color+'" stroke-width="2.5" '+(dash?'stroke-dasharray="6 5"':'')+' marker-end="url(#ah'+i+')"/>'+
+         '<defs><marker id="ah'+i+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="'+color+'"/></marker></defs>'}
+    for(var k in links){var target=links[k];var ri=-1;set._right.forEach(function(r,j){if(r.i===target)ri=j});
+      if(ri>-1){var col=PAL[k];if(st.done&&!st.shown)col=target===+k?'var(--good)':'var(--bad)';line(+k,ri,col,false)}}
+    if(rev||teach)set.pairs.forEach(function(p,i){if(links[i]===i&&st.done&&!st.shown)return;var ri=-1;set._right.forEach(function(r,j){if(r.i===i)ri=j});line(i,ri,'var(--good)',true)});
+    svg.innerHTML=h;
+  });
+}
+
+/* testul de 10 */
+function testHTML(){
+  var st=S.test,h='<p class="note" style="padding:0 0 12px">'+u('testIntro')+' <span class="timer" id="timer"></span></p><div class="sheet" data-mode="test"><div class="sheet-h"><span class="task">'+ITEM.task[lang]+'</span></div><div class="sheet-b">';
+  if(ITEM.type==='match'){h+=matchHTML(st,'test',0)+'<hr style="border:0;border-top:1px dashed var(--line)">'+matchHTML(st,'test',1)}
+  else st.set.forEach(function(b,i){h=h+qHTML(b,i,st,'test').replace('<span class="l">'+LETTERS.charAt(i%5)+')','<span class="l">'+(i+1)+'.')});
+  h+='</div><div class="actions"><button class="btn solid" data-act="finish" '+(st.done?'disabled':'')+'>'+u('finish')+'</button><button class="btn" data-act="newtest">'+u('again')+'</button>';
+  if(st.done){var n=ITEM.type==='match'?10:st.set.length;h+='<span class="score">'+u('result')+': '+st.correct+' <small>/ '+n+' · '+Math.round(st.correct/n*100)+'%</small></span>'}
+  return h+'</div></div>';
+}
+function realHTML(){return sheetHTML(S.real,'real')}
+
+/* teoria: sfaturi + recapitulare generată din bancă */
+function theoryHTML(){
+  var h='<div class="theory"><div class="card">'+(THEORY[lang]||THEORY.ro)+'</div>';
+  if(ITEM.type==='match'){
+    h+='<div class="card"><h2>'+u('qty')+' · '+u('unit')+'</h2><table class="t"><thead><tr><th>'+u('qty')+'</th><th>'+u('unit')+'</th><th>'+u('rel')+'</th></tr></thead><tbody>';
+    Object.keys(DOM).forEach(function(d){Q.filter(function(q){return q.d===d}).forEach(function(q){
+      h+='<tr><td><span class="dchip" style="--c:var('+DOM[d].c+')">'+DOM[d][lang].split(/[ ,]/)[0]+'</span>'+esc(q[lang])+'</td><td class="m">'+q.u.map(function(x){return esc(lang==='ru'?x[1]:x[0])}).join(', ')+'</td><td class="m">'+esc(q.e==='SI'?u('si'):q.e)+'</td></tr>'})});
+    h+='</tbody></table></div>';
+  }else{
+    Object.keys(DOM).forEach(function(d){var list=BANK.filter(function(b){return b.d===d});if(!list.length)return;
+      h+='<div class="card"><h2><span class="dchip" style="--c:var('+DOM[d].c+');font-size:13px">'+list.length+'</span>'+DOM[d][lang]+'</h2>';
+      list.forEach(function(b){var L=b[lang];
+        if(ITEM.type==='fill'){var p=L[0].split('___');h+='<div class="fact">'+esc(p[0])+'<mark>'+esc(mainAns(L[1]))+'</mark>'+esc(p[1]||'')+' <span style="color:var(--muted);font-size:13px">— '+esc(L[2])+'</span></div>'}
+        else h+='<div class="fact"><b style="color:'+(b.a?'var(--good)':'var(--bad)')+'">'+(b.a?u('A'):u('F'))+'</b> · '+esc(L[0])+' <span style="color:var(--muted);font-size:13px">— '+esc(L[1])+'</span></div>'});
+      h+='</div>'});
+  }
+  return h+'</div>';
+}
+
+/* ======================= ACȚIUNI ======================= */
+function stateOf(mode){return mode==='ex'?S.ex:mode==='test'?S.test:S.real}
+function grade(st){
+  var c=0; st.res={};
+  if(ITEM.type==='match'){
+    if(st.sets){st.sets.forEach(function(set,si){for(var i=0;i<5;i++)if(st.links[si][i]===i)c++})}
+    else for(var i=0;i<5;i++){var ok=st.links[i]===i;st.res['q'+i]=ok;if(ok)c++}
+  }else st.set.forEach(function(b,i){var k='q'+i,v=st.ans[k],ok;
+    ok=ITEM.type==='fill'?isRight(v||'',b[lang][1].split('|').concat(b.ro[1].split('|'))):(v===b.a);
+    st.res[k]=ok;if(ok)c++});
+  st.correct=c;return c;
+}
+function complete(st){
+  if(ITEM.type==='match'){var L=st.sets?st.links:[st.links];return L.every(function(l){return Object.keys(l).length===5})}
+  return st.set.every(function(b,i){var v=st.ans['q'+i];return ITEM.type==='fill'?(v&&v.trim()):(v===true||v===false)});
+}
+var selL=null;
+function bind(){
+  var v=$('view');
+  v.querySelectorAll('input.blank').forEach(function(inp){
+    inp.oninput=function(){var st=stateOf(inp.closest('[data-mode]').dataset.mode);st.ans[inp.dataset.k]=inp.value};
+    inp.onkeydown=function(e){if(e.key==='Enter'){var all=[].slice.call(v.querySelectorAll('input.blank:not(:disabled)')),i=all.indexOf(inp);if(all[i+1])all[i+1].focus();else{var b=v.querySelector('[data-act=check],[data-act=finish]');if(b&&!b.disabled)b.click()}}};
+  });
+  v.querySelectorAll('.tf button').forEach(function(b){b.onclick=function(){var st=stateOf(b.closest('[data-mode]').dataset.mode);st.ans[b.dataset.k]=b.dataset.v==='1';render()}});
+  v.querySelectorAll('.node').forEach(function(n){n.onclick=function(){
+    var m=n.closest('.match'),si=+m.dataset.si,st=stateOf(n.closest('[data-mode]').dataset.mode),links=st.sets?st.links[si]:st.links,set=st.sets?st.sets[si]:st.set;
+    if(n.dataset.side==='L'){var i=+n.dataset.i;if(links[i]!=null){delete links[i];selL=null}else selL={si:si,i:i,mode:m.closest('[data-mode]').dataset.mode};render();
+      if(selL){var el=$('view').querySelectorAll('.match')[si].querySelector('[data-side=L][data-i="'+selL.i+'"]');if(el)el.classList.add('sel')}}
+    else if(selL&&selL.si===si){var r=set._right[+n.dataset.j];for(var k in links)if(links[k]===r.i)delete links[k];links[selL.i]=r.i;selL=null;render()}
+  }});
+  v.querySelectorAll('[data-act]').forEach(function(b){
+    var act=b.dataset.act,host=b.closest('[data-mode]'),mode=host?host.dataset.mode:tab,st=stateOf(mode);
+    if(act==='sess'){b.onchange=function(){newReal(b.value);render()};return}
+    b.onclick=function(){
+      if(act==='check'){if(!complete(st)){toast(u('fillAll'));return}var c=grade(st);st.done=true;addProg(c);render()}
+      else if(act==='show'){st.shown=true;grade(st);render()}
+      else if(act==='new'){if(mode==='ex')newEx();else{var i=SRC_ORDER.indexOf(st.src);newReal(SRC_ORDER[(i+1)%SRC_ORDER.length])}render()}
+      else if(act==='finish'){if(!complete(st)){toast(u('fillAll'));return}grade(st);st.done=true;addProg(st.correct);render()}
+      else if(act==='newtest'){newTest();render()}
+      else if(act==='syn'){var k=b.dataset.k;if(st.res[k]===false){st.res[k]=true;st.correct++;addProg(1);render()}}
+    }});
+}
+/* cronometrul testului */
+setInterval(function(){var t=$('timer');if(!t||!S.test)return;if(S.test.done&&S.test.t1==null)S.test.t1=Date.now();
+  var s=Math.floor(((S.test.t1||Date.now())-S.test.t0)/1000);t.textContent='⏱ '+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500);
+addEventListener('resize',function(){if(ITEM.type==='match')drawLines()});
+
+/* ======================= FIȘA DE TIPAR ======================= */
+function buildPrint(){
+  /* fișa umple 2 pagini A4; enunțurile nu se repetă pe aceeași fișă */
+  var nSets=ITEM.type==='match'?8:(ITEM.type==='fill'?6:7), sets=[], h='', pool=ITEM.type==='match'?[]:shuffle(BANK);
+  for(var i=0;i<nSets;i++)sets.push(ITEM.type==='match'?pickMatch():pool.slice(i*ITEM.per,(i+1)*ITEM.per));
+  h+='<div class="ph"><span>BAC Fizică · '+u('item')+' '+ITEM.n+' · '+ITEM.title[lang]+'</span><span>'+ITEM.points+' '+u('pts')+'</span></div>';
+  h+='<h2>'+u('sheetT')+' — '+ITEM.title[lang]+'</h2><div class="who"><span>'+u('name')+':</span><span style="flex:.4">'+u('cls')+':</span><span style="flex:.5">'+u('date')+':</span></div>';
+  h+='<p style="margin:0 0 6pt;font-weight:600">'+ITEM.task[lang]+'</p>';
+  sets.forEach(function(s,si){
+    h+='<div class="set"><div class="h">'+u('setW')+' '+(si+1)+'</div>';
+    if(ITEM.type==='match'){s._right=shuffle(s.pairs.map(function(p,i){return{t:p.u,i:i}}).concat([{t:s.extra,i:-1}]));
+      h+='<div class="pm">';for(var r=0;r<6;r++){var p=s.pairs[r];h+='<div>'+(p?esc(p.q[lang]):'')+'</div><div class="c">'+(p?'•':'')+'&nbsp;&nbsp;&nbsp;&nbsp;•</div><div class="r">'+esc(uText(s._right[r].t))+'</div>'}h+='</div>'}
+    else s.forEach(function(b,i){var L=b[lang];h+='<div class="pq"><span>'+LETTERS[i]+')</span><span>'+(ITEM.type==='fill'?esc(L[0]).replace('___','<span style="display:inline-block;min-width:90pt;border-bottom:.6pt solid #000">&nbsp;</span>'):esc(L[0]))+'</span><span class="af">'+(ITEM.type==='tf'?u('A')+' '+u('F'):'')+'</span></div>'});
+    h+='</div>'});
+  h+='<div class="keyp"><h2>'+u('keyT')+'</h2><div class="k">';
+  sets.forEach(function(s,si){h+='<div><b>'+u('setW')+' '+(si+1)+':</b> ';
+    if(ITEM.type==='match')h+=s.pairs.map(function(p){return esc(p.q[lang])+' — '+esc(uText(p.u))}).join('; ');
+    else h+=s.map(function(b,i){return LETTERS[i]+') '+(ITEM.type==='fill'?esc(mainAns(b[lang][1])):(b.a?u('A'):u('F')))}).join('; ');
+    h+='</div>'});
+  h+='</div><div class="foot">BAC Fizică · '+u('aut')+' Godovaniuc Sergiu, Godovaniuc Ana · CC BY-NC-SA 4.0</div></div>';
+  $('print').innerHTML=h;
+}
+$('printBtn').onclick=function(){buildPrint();toast(u('withKey'));setTimeout(function(){window.print()},300)};
+$('teachBtn').onclick=function(){teach=!teach;try{sessionStorage.setItem('bacf-teach',teach?'1':'0')}catch(e){}$('teachBtn').classList.toggle('on',teach);if(teach)toast(u('teachOn'));render()};
+$('resetBtn').onclick=function(){if(confirm(u('resetQ'))){try{localStorage.removeItem(PKEY)}catch(e){}drawRing()}};
+document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){tab=t.dataset.t;selL=null;draw()}});
+
+function drawTheme(){var d=document.documentElement.classList.contains('dark');
+  $('themeBtn').innerHTML=d?'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>':'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'}
+$('themeBtn').onclick=function(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('bacf-theme',d?'dark':'light')}catch(e){}drawTheme();if(ITEM.type==='match')drawLines()};
+
+/* pornire: ?tab=test|real|th deschide direct fila */
+try{var tq=new URLSearchParams(location.search).get('tab');if(['ex','test','real','th'].indexOf(tq)>-1)tab=tq}catch(e){}
+newEx();newTest();newReal();draw();
+</script>
+</body>
+</html>
