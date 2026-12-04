@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test complet · BAC Fizică</title>
+<meta name="theme-color" content="#1c2536" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<!-- FAVICON: undă + particulă -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314161a'/%3E%3Cpath d='M8 36 C 16 14, 24 14, 32 32 S 48 50, 56 28' fill='none' stroke='%23ffffff' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='21' r='7' fill='%2322c39a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+{{STYLE}}
+/* ======== Pagina testului complet ======== */
+.thead2{margin:26px 0 18px}
+.thead2 h1{font-family:Fraunces,Georgia,serif;font-size:clamp(30px,4.4vw,46px);margin:6px 0 8px;letter-spacing:-.02em}
+.thead2 p{margin:0;color:var(--muted)}
+.setup{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.setup .card h2{font-size:21px}
+.setup .card p{color:var(--muted);font-size:14.5px;margin:0 0 14px}
+.rules{margin-top:16px}
+.rules li{margin:4px 0}
+.tbar{position:sticky;top:64px;z-index:15;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;margin:0 0 18px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);box-shadow:var(--shadow)}
+.clock{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:18px;padding:4px 10px;border-radius:8px;background:var(--soft)}
+.clock.low{background:var(--bad);color:#fff}
+.chips2{display:flex;flex-wrap:wrap;gap:5px;flex:1}
+.chips2 a{width:32px;height:32px;border-radius:9px;border:1.5px solid var(--line);display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;text-decoration:none;color:var(--muted)}
+.chips2 a.done{background:var(--acc);border-color:var(--acc);color:#fff}
+.chips2 a.part{border-color:var(--acc);color:var(--acc-ink)}
+.chips2 a.ok{background:var(--good);border-color:var(--good);color:#fff}
+.chips2 a.mid{background:var(--mark);border-color:var(--mark);color:var(--ink)}
+.chips2 a.zero{background:var(--bad);border-color:var(--bad);color:#fff}
+.titem{scroll-margin-top:140px;margin-bottom:18px}
+.titem .sheet-h .task{font-size:15px}
+.ipts{font-family:"JetBrains Mono",monospace;font-weight:700}
+.result{margin:0 0 20px}
+.result .big{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.result .stamp2{width:110px;height:110px;border-radius:50%;border:4px solid var(--acc);color:var(--acc-ink);display:grid;place-items:center;text-align:center;transform:rotate(-8deg)}
+.result .stamp2 b{font-family:Fraunces,Georgia,serif;font-size:52px;line-height:.9;display:block}
+.result .stamp2 small{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.result .stamp2.low{border-color:var(--bad);color:var(--bad)}
+.result .tot{font-family:"JetBrains Mono",monospace;font-size:40px;font-weight:700}
+.result table{margin-top:14px}
+.result td.n{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:18px;color:var(--acc)}
+.note2{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+@media (max-width:760px){.setup{grid-template-columns:1fr}.tbar{top:64px}.chips2{order:3;flex-basis:100%}.chips2 a{width:28px;height:28px}.tbar .btn{margin-left:auto}}
+</style>
+<script>try{var th=localStorage.getItem('bacf-theme');if(th==='dark'||(!th&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html">
+      <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--ink)"/><path d="M8 36 C 16 14, 24 14, 32 32 S 48 50, 56 28" fill="none" stroke="var(--bg)" stroke-width="5.5" stroke-linecap="round"/><circle cx="20" cy="21" r="6.5" fill="var(--acc)"/></svg>
+      <div><b id="uBrand"></b><span id="uBrandSub"></span></div>
+    </a>
+    <nav class="links">
+      <!-- LINK-uri din antet -->
+      <a href="test-complet.html" id="uN1"></a><a href="din-examene.html" id="uN2"></a><a href="formule.html" id="uN3"></a>
+    </nav>
+    <div class="langs" id="langs" role="group" aria-label="Language"></div>
+    <button class="icon-btn" id="themeBtn" aria-label="Tema"></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- LINK: înapoi la pagina de start -->
+  <a class="crumb" href="index.html">← <span id="uHome"></span></a>
+  <div class="thead2"><span class="src" id="uSrcTag"></span><h1 id="uH"></h1><p id="uSub"></p></div>
+  <section id="app"></section>
+  <footer>
+    <span>© 2026 · <span id="uAut"></span> <b>Godovaniuc Sergiu, Godovaniuc Ana</b></span>
+    <span><span id="uLic"></span> <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></span>
+  </footer>
+</main>
+<div id="print"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{{CALC}}
+</script>
+<script>
+/* ======================= DATELE CELOR 12 ITEMI (fiecare în propriul spațiu de nume) ======================= */
+var ITEMS={};
+{{ITEMSDATA}}
+</script>
+<script>
+/* ======================= PĂRȚI COMUNE CU PAGINILE DE ITEM ======================= */
+var ITEM={n:0},BANK=null,Q=null,GENS=null,OFFICIAL=null,THEORY=null;
+function use(n){var x=ITEMS[n];ITEM=x.ITEM;BANK=x.BANK;Q=x.Q;GENS=x.GENS;OFFICIAL=x.OFFICIAL;THEORY=x.THEORY}
+{{CORE}}
+</script>
+<script>
+/* ======================= TESTUL COMPLET ======================= */
+var UT={
+  home:{ro:'Pagina de start',ru:'Главная',en:'Home'},
+  h:{ro:'Test complet',ru:'Полный тест',en:'Full test'},
+  sub:{ro:'12 itemi în ordinea examenului · 180 de minute · 100 de puncte · nota după schema oficială',ru:'12 заданий в порядке экзамена · 180 минут · 100 баллов · оценка по официальной шкале',en:'12 items in exam order · 180 minutes · 100 points · grade by the official scale'},
+  genH:{ro:'Test nou, generat',ru:'Новый сгенерированный тест',en:'New generated test'},
+  genP:{ro:'Fiecare item primește o variantă nouă: enunțuri din bancă și probleme cu date noi.',ru:'Каждое задание получает новый вариант: утверждения из банка и задачи с новыми данными.',en:'Every item gets a fresh variant: statements from the bank and problems with new data.'},
+  realH:{ro:'Test din examenele anterioare',ru:'Тест из прошлых экзаменов',en:'Past-exam paper'},
+  realP:{ro:'Itemii din testul ales; unde testul nu e disponibil integral, itemul se completează cu o variantă de același tip.',ru:'Задания выбранного теста; если задание недоступно, оно заменяется вариантом того же типа.',en:'The items of the chosen paper; where an item is unavailable, a variant of the same type is used.'},
+  start:{ro:'Începe testul',ru:'Начать тест',en:'Start the test'},
+  rules:{ro:'<li>Cronometrul pornește la început și se oprește la 180:00; atunci testul se încheie singur.</li><li>Itemii 1–11 se notează automat. Desenele (itemii 4, 10, 11 a) și experimentul (itemul 12) le apreciezi la final, bifând punctele după barem.</li><li>Nu reîncărca pagina în timpul testului: răspunsurile nu se păstrează.</li>',
+         ru:'<li>Таймер запускается в начале и останавливается на 180:00 — тест завершается сам.</li><li>Задания 1–11 проверяются автоматически. Рисунки (4, 10, 11 a) и эксперимент (12) вы оцениваете в конце, отмечая баллы по критериям.</li><li>Не перезагружайте страницу во время теста: ответы не сохраняются.</li>',
+         en:'<li>The timer starts at the beginning and stops at 180:00, when the test ends by itself.</li><li>Items 1–11 are marked automatically. You assess the drawings (items 4, 10, 11 a) and the experiment (item 12) at the end by ticking points against the scheme.</li><li>Do not reload the page during the test: answers are not kept.</li>'},
+  finish:{ro:'Termină testul',ru:'Завершить тест',en:'Finish the test'},
+  confirm:{ro:'Termini testul? Răspunsurile nu mai pot fi schimbate.',ru:'Завершить тест? Ответы нельзя будет изменить.',en:'Finish the test? Answers can no longer be changed.'},
+  result:{ro:'Rezultatul tău',ru:'Ваш результат',en:'Your result'},
+  pts100:{ro:'puncte din 100',ru:'баллов из 100',en:'points out of 100'},
+  time:{ro:'Timp folosit',ru:'Затрачено времени',en:'Time used'},
+  best:{ro:'Cel mai bun rezultat pe acest dispozitiv',ru:'Лучший результат на этом устройстве',en:'Best result on this device'},
+  selfNote:{ro:'Mai jos, la itemii cu desen și la experiment, bifează punctele obținute după barem: punctajul și nota se actualizează imediat.',ru:'Ниже, в заданиях с рисунком и в эксперименте, отметьте полученные баллы по критериям — сумма и оценка обновятся сразу.',en:'Below, for the drawing items and the experiment, tick the points you earned by the scheme — the total and grade update at once.'},
+  again:{ro:'Test nou',ru:'Новый тест',en:'New test'},
+  item:{ro:'Itemul',ru:'Задание',en:'Item'},
+  ofs:{ro:'Punctaj',ru:'Баллы',en:'Points'},
+  gen:{ro:'variantă generată',ru:'сгенерированный вариант',en:'generated variant'},
+  leave:{ro:'Testul este în desfășurare. Sigur pleci?',ru:'Тест ещё идёт. Уйти?',en:'The test is running. Leave anyway?'},
+  srcLab:{ro:'Testul:',ru:'Тест:',en:'Paper:'},
+  nota:{ro:'nota',ru:'оценка',en:'grade'}
+};
+function ut(k){return UT[k][lang]}
+var SCALE=[[0,1],[1,2],[9,3],[17,4],[25,5],[42,6],[58,7],[74,8],[90,9],[96,10]];
+function gradeOf(p){var g=1;SCALE.forEach(function(s){if(p>=s[0])g=s[1]});return g}
+var NUMS=[1,2,3,4,5,6,7,8,9,10,11,12],T=null,DUR=180*60;
+
+/* ---------- construirea testului ---------- */
+function build(src){
+  T={src:src||null,items:{},t0:Date.now(),done:false};
+  NUMS.forEach(function(n){use(n);var st,t=ITEM.type;
+    if(t==='fill'||t==='tf'){var pool=src?BANK.filter(function(b){return b.s===src}):null;st={set:pool&&pool.length===5?pool:pickSet(5),ans:{},done:false,gen:!(pool&&pool.length===5)}}
+    else if(t==='match'){var f=src?OFFICIAL.filter(function(o){return o.s===src})[0]:null;st={set:pickMatch(f||null),links:{},done:false,gen:!f}}
+    else{var o=src?OFFICIAL.filter(function(x){return x.s===src})[0]:null;st=o?newProb(o.g,o.p?JSON.parse(JSON.stringify(o.p)):null):newProb(randGen());st.gen=!o}
+    T.items[n]=st});
+  try{history.replaceState(null,'',location.pathname+(src?'?src='+src:''))}catch(e){}
+}
+function stateOf(mode){return T.items[+String(mode).slice(1)]}
+
+/* ---------- punctajul ---------- */
+function itemPts(n){use(n);var st=T.items[n];
+  if(!st.done)return 0;
+  if(ITEM.type==='fill'||ITEM.type==='tf'||ITEM.type==='match')return (st.correct||0)*2;
+  return calcScore(st)}
+function total(){return NUMS.reduce(function(a,n){return a+itemPts(n)},0)}
+function answered(n){use(n);var st=T.items[n],t=ITEM.type;
+  if(t==='fill'||t==='tf'||t==='match')return complete(st)?2:(Object.keys(st.ans||st.links||{}).length?1:0);
+  if(st.pb.noAns)return 0;
+  if(st.pb.vec)return Object.keys(st.sel).length>=st.pb.vec.items.filter(function(i){return i.ans}).length?2:Object.keys(st.sel).length?1:0;
+  return st.val?(st.pb.ans2&&!st.val2?1:2):0}
+
+/* ---------- afișarea ---------- */
+function itemHTML(n){use(n);var st=T.items[n],t=ITEM.type,mode='t'+n;
+  var pts=ITEM.points,got=T.done?itemPts(n):null;
+  var h='<div class="sheet titem" id="ti-'+n+'" data-mode="'+mode+'"><div class="sheet-h"><span class="task">'+ut('item')+' '+n+' · '+ITEM.title[lang]+'</span><span>'+(st.gen&&T.src?'<span class="src">'+ut('gen')+'</span> ':'')+'<span class="ipts">'+(got!=null?got+' / ':'')+pts+' '+u('pts')+'</span></span></div><div class="sheet-b">';
+  if(t==='fill'||t==='tf'){h+='<p class="note" style="padding:8px 0 0">'+ITEM.task[lang]+'</p>';st.set.forEach(function(b,i){h+=qHTML(b,i,st,mode)})}
+  else if(t==='match'){h+='<p class="note" style="padding:8px 0 0">'+ITEM.task[lang]+'</p>'+matchHTML(st,mode,0)}
+  else h+=probHTML(st,mode,0);
+  return h+'</div></div>'}
+function chipsHTML(){return NUMS.map(function(n){var c='';
+  if(T.done){var p=itemPts(n),mx=ITEMS[n].ITEM.points;c=p===mx?'ok':p>0?'mid':'zero'}else{var a=answered(n);c=a===2?'done':a===1?'part':''}
+  return '<a href="#ti-'+n+'" class="'+c+'">'+n+'</a>'}).join('')}
+function resultHTML(){
+  var tot=total(),g=gradeOf(tot),used=Math.min(DUR,Math.round((T.t1-T.t0)/1000)),best=0;
+  try{best=Math.max(+localStorage.getItem('bacf-best')||0,tot);localStorage.setItem('bacf-best',best)}catch(e){}
+  var h='<div class="card result"><h2>'+ut('result')+'</h2><div class="big"><div><div class="tot">'+tot+'</div><div class="note2" style="margin:0">'+ut('pts100')+'</div></div><div class="stamp2'+(g<5?' low':'')+'"><div><b>'+g+'</b><small>'+ut('nota')+'</small></div></div>'+
+    '<div class="note2">'+ut('time')+': <b class="mono">'+mmss(used)+'</b><br>'+ut('best')+': <b class="mono">'+best+'</b></div></div>';
+  h+='<table class="t"><thead><tr><th>'+ut('item')+'</th><th></th><th>'+ut('ofs')+'</th></tr></thead><tbody>'+NUMS.map(function(n){return '<tr><td class="n">'+n+'</td><td><a href="#ti-'+n+'">'+ITEMS[n].ITEM.title[lang]+'</a></td><td class="m">'+itemPts(n)+' / '+ITEMS[n].ITEM.points+'</td></tr>'}).join('')+'</tbody></table>';
+  return h+'<p class="note2">'+ut('selfNote')+'</p><div class="actions" style="margin:14px -22px -20px;border-radius:0 0 16px 16px"><button class="btn solid" data-t="again">'+ut('again')+'</button></div></div>'}
+function setupHTML(){
+  var srcs=SRC_ORDER.filter(function(s){return s!=='es25-2'||true});
+  return '<div class="setup"><div class="card"><h2>'+ut('genH')+'</h2><p>'+ut('genP')+'</p><button class="btn solid" data-t="gen">'+ut('start')+'</button></div>'+
+    '<div class="card"><h2>'+ut('realH')+'</h2><p>'+ut('realP')+'</p><select class="sess" id="srcSel" style="margin:0 8px 10px 0">'+srcs.map(function(s){return '<option value="'+s+'">'+SRC[s][lang]+'</option>'}).join('')+'</select><button class="btn" data-t="real">'+ut('start')+'</button></div></div>'+
+    '<div class="card rules"><ul>'+ut('rules')+'</ul></div>'}
+function mmss(s){s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function render(){
+  var app=$('app');$('uSrcTag').textContent=T&&T.src?SRC[T.src][lang]:'180:00 · 100 '+u('pts');
+  if(!T){app.innerHTML=setupHTML();bindAll();return}
+  var h='';
+  if(T.done)h+=resultHTML();
+  h+='<div class="tbar"><span class="clock" id="clock"></span><div class="chips2" id="chips">'+chipsHTML()+'</div>'+(T.done?'':'<button class="btn solid" data-t="finish">'+ut('finish')+'</button>')+'</div>';
+  NUMS.forEach(function(n){h+=itemHTML(n)});
+  app.innerHTML=h;
+  tick();bindAll();setTimeout(function(){use(2);drawLines()},0);
+}
+function refreshChips(){var c=$('chips');if(c)c.innerHTML=chipsHTML()}
+function rerenderItem(n){var el=$('ti-'+n);if(!el)return;var y=scrollY;el.outerHTML=itemHTML(n);bindAll();if(n===2)setTimeout(function(){use(2);drawLines()},0);scrollTo(0,y);refreshChips()}
+
+/* ---------- evenimente ---------- */
+var selL=null;
+function bindAll(){
+  var app=$('app');
+  app.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){var a=b.dataset.t;
+    if(a==='gen'){build(null);render();scrollTo(0,0)}
+    else if(a==='real'){build($('srcSel').value);render();scrollTo(0,0)}
+    else if(a==='finish'){if(confirm(ut('confirm')))finish()}
+    else if(a==='again'){T=null;try{history.replaceState(null,'',location.pathname)}catch(e){}render();scrollTo(0,0)}}});
+  NUMS.forEach(function(n){var el=$('ti-'+n);if(!el)return;use(n);var st=T.items[n];
+    if(ITEMS[n].ITEM.type==='calc'){calcBind(el);el.querySelectorAll('input,select').forEach(function(x){x.addEventListener('change',refreshChips);x.addEventListener('input',refreshChips)});return}
+    el.querySelectorAll('input.blank').forEach(function(inp){inp.oninput=function(){st.ans[inp.dataset.k]=inp.value;refreshChips()}});
+    el.querySelectorAll('.tf button').forEach(function(b){b.onclick=function(){st.ans[b.dataset.k]=b.dataset.v==='1';rerenderItem(n)}});
+    el.querySelectorAll('[data-act=syn]').forEach(function(b){b.onclick=function(){var k=b.dataset.k;if(st.res[k]===false){st.res[k]=true;st.correct++;rerenderItem(n);renderResultOnly()}}});
+    el.querySelectorAll('.node').forEach(function(nd){nd.onclick=function(){use(2);var links=st.links,set=st.set;
+      if(nd.dataset.side==='L'){var i=+nd.dataset.i;if(links[i]!=null){delete links[i];selL=null}else selL={i:i};rerenderItem(2);if(selL){var e2=$('ti-2').querySelector('[data-side=L][data-i="'+selL.i+'"]');if(e2)e2.classList.add('sel')}}
+      else if(selL){var r=set._right[+nd.dataset.j];for(var k in links)if(links[k]===r.i)delete links[k];links[selL.i]=r.i;selL=null;rerenderItem(2)}}});
+  });
+}
+/* pașii bifați după încheiere: punctajul și nota se recalculează */
+function renderResultOnly(){if(!T||!T.done)return;var r=document.querySelector('.result');if(r){r.outerHTML=resultHTML();bindAll()}refreshChips()}
+function finish(){
+  if(!T||T.done)return;T.done=true;T.t1=Date.now();
+  NUMS.forEach(function(n){use(n);var st=T.items[n],t=ITEM.type;
+    if(t==='fill'||t==='tf'||t==='match'){grade(st);st.done=true}
+    else if(st.pb.noAns){st.shown=true;st.done=true}
+    else if(!calcCheck(st)){st.done=true;st.ok=false;st.ok2=false;st.cok=false;st.vs=0}});
+  render();scrollTo(0,0);
+}
+function tick(){var c=$('clock');if(!c||!T)return;var s=Math.floor(((T.done?T.t1:Date.now())-T.t0)/1000),left=DUR-s;
+  c.textContent='⏱ '+mmss(T.done?s:left);c.classList.toggle('low',!T.done&&left<600);if(!T.done&&left<=0)finish()}
+setInterval(tick,1000);
+addEventListener('resize',function(){if(T){use(2);drawLines()}});
+addEventListener('beforeunload',function(e){if(T&&!T.done){e.preventDefault();e.returnValue=ut('leave')}});
+
+/* ---------- limba, tema, texte ---------- */
+function draw(){
+  document.documentElement.lang=lang;
+  var map={uBrand:'brand',uBrandSub:'brandSub',uN1:'n1',uN2:'n2',uN3:'n3',uAut:'aut',uLic:'lic'};for(var id in map)$(id).textContent=u(map[id]);
+  $('uHome').textContent=ut('home');$('uH').textContent=ut('h');$('uSub').textContent=ut('sub');
+  $('uSrcTag').textContent=T&&T.src?SRC[T.src][lang]:'180:00 · 100 '+u('pts');
+  document.title=ut('h')+' · BAC';
+  var lg=$('langs');lg.innerHTML='';LANGS.forEach(function(l){var b=document.createElement('button');b.type='button';b.textContent=l.toUpperCase();b.className=l===lang?'on':'';
+    b.onclick=function(){lang=l;try{localStorage.setItem('bacf-lang',l)}catch(e){}draw()};lg.appendChild(b)});
+  drawTheme();render();
+}
+function drawTheme(){var d=document.documentElement.classList.contains('dark');
+  $('themeBtn').innerHTML=d?'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>':'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'}
+$('themeBtn').onclick=function(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('bacf-theme',d?'dark':'light')}catch(e){}drawTheme();if(T){use(2);drawLines()}};
+/* ?src=sb26 pornește direct testul din sesiunea respectivă */
+try{var sq=new URLSearchParams(location.search).get('src');if(sq&&SRC[sq])build(sq)}catch(e){}
+draw();
+</script>
+</body>
+</html>

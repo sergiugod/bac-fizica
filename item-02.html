@@ -1007,7 +1007,9 @@ $('themeBtn').onclick=function(){var d=document.documentElement.classList.toggle
 
 /* pornire: ?tab=test|real|th deschide direct fila */
 try{var tq=new URLSearchParams(location.search).get('tab');if(['ex','test','real','th'].indexOf(tq)>-1)tab=tq}catch(e){}
-newEx();newTest();newReal();draw();
+newEx();newTest();newReal();
+try{var srq=new URLSearchParams(location.search).get('src');if(srq&&SRC[srq])newReal(srq)}catch(e){}
+draw();
 </script>
 </body>
 </html>

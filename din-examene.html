@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examene anterioare · BAC Fizică</title>
+<meta name="theme-color" content="#1c2536" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<!-- FAVICON: undă + particulă -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314161a'/%3E%3Cpath d='M8 36 C 16 14, 24 14, 32 32 S 48 50, 56 28' fill='none' stroke='%23ffffff' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='21' r='7' fill='%2322c39a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+
+/* ======== Tema (identică cu pagina de start) ======== */
+:root{
+  --bg:#f6f3ec; --paper:#fffdf8; --ink:#14161a; --muted:#646a73; --line:#e4ded2; --soft:#efe9dd;
+  --acc:#0e9f7e; --acc-ink:#0a6f58; --mark:#ffe36e; --warn:#e8590c; --bad:#d9480f; --good:#0e9f7e;
+  --shadow:0 1px 0 rgba(20,22,26,.04),0 12px 30px -18px rgba(20,22,26,.25);
+  --d-mec:#2f6fdb; --d-term:#e2562b; --d-el:#7a4fd6; --d-opt:#0b93b3; --d-cua:#c23aa8; --d-exp:#0e9f7e; --d-all:#7b818a;
+}
+html.dark{
+  --bg:#1c2536; --paper:rgba(39,50,71,.82); --ink:#edf1f7; --muted:#a3afc2; --line:#36435c; --soft:#2c3850;
+  --acc:#34d3a6; --acc-ink:#6ee7c5; --mark:#6b5a1a; --bad:#ff8a65; --good:#34d3a6;
+  --shadow:0 1px 0 rgba(0,0,0,.2),0 14px 34px -18px rgba(5,10,25,.7);
+  --d-mec:#7aa8f7; --d-term:#ff9370; --d-el:#b39af3; --d-opt:#4fd0ec; --d-cua:#ea86d6; --d-exp:#34d3a6; --d-all:#a3afc2;
+}
+/* zi: foaie de caiet în pătrățele + pete de culoare în degrade */
+html:not(.dark) body{
+  background-color:#f7f5ef;
+  background-image:
+    linear-gradient(rgba(64,120,200,.14) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(64,120,200,.14) 1px,transparent 1px),
+    radial-gradient(900px 600px at 0% 0%,rgba(14,159,126,.16),transparent 60%),
+    radial-gradient(800px 600px at 100% 15%,rgba(122,108,240,.15),transparent 60%),
+    radial-gradient(900px 700px at 30% 100%,rgba(255,170,90,.18),transparent 60%),
+    radial-gradient(700px 500px at 100% 90%,rgba(56,130,220,.14),transparent 60%);
+  background-size:24px 24px,24px 24px,auto,auto,auto,auto;
+  background-attachment:fixed;
+}
+html:not(.dark){--paper:rgba(255,253,248,.93)}
+html.dark body{
+  /* noapte: caiet în pătrățele (linii deschise, discrete) peste degradeul albastru-violet */
+  background-color:#1c2536;
+  background-image:
+    linear-gradient(rgba(160,190,240,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(160,190,240,.08) 1px,transparent 1px),
+    radial-gradient(900px 600px at 0% 0%,rgba(52,211,166,.16),transparent 60%),
+    radial-gradient(800px 600px at 100% 20%,rgba(122,108,240,.20),transparent 60%),
+    radial-gradient(900px 700px at 50% 100%,rgba(56,130,220,.18),transparent 60%),
+    linear-gradient(160deg,#1d2a3f 0%,#1c2536 45%,#241f3d 100%);
+  background-size:24px 24px,24px 24px,auto,auto,auto,auto;
+  background-attachment:fixed;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
+
+/* Antet */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto}
+.brand b{display:block;font-family:Fraunces,Georgia,serif;font-size:18px;line-height:1.1}
+.brand span{display:block;font-size:12px;color:var(--muted)}
+html.dark .brand rect{fill:#2c3850} html.dark .brand path{stroke:#edf1f7}
+nav.links{display:flex;gap:4px}
+nav.links a{font-size:14px;font-weight:600;text-decoration:none;padding:8px 12px;border-radius:8px;color:var(--muted)}
+nav.links a:hover{background:var(--soft);color:var(--ink)}
+.langs{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.langs button{border:0;background:transparent;font-size:12.5px;font-weight:700;padding:7px 11px;color:var(--muted)}
+.langs button+button{border-left:1px solid var(--line)}
+.langs button.on{background:var(--ink);color:var(--bg)}
+html.dark .langs button.on{background:var(--acc);color:#0d2a22}
+.icon-btn{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:transparent;display:grid;place-items:center}
+
+/* Capul itemului */
+.crumb{display:inline-flex;align-items:center;gap:6px;margin:26px 0 14px;font-size:14px;font-weight:600;color:var(--muted);text-decoration:none}
+.crumb:hover{color:var(--ink)}
+.ihead{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.inum{font-family:Fraunces,Georgia,serif;font-size:72px;font-weight:700;line-height:.9;color:var(--acc)}
+.ihead h1{font-family:Fraunces,Georgia,serif;font-size:clamp(28px,4vw,40px);letter-spacing:-.02em;margin:0;line-height:1.1}
+.imeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--muted)}
+.imeta span{border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--paper)}
+.ring{margin-left:auto;display:flex;align-items:center;gap:12px}
+.ring svg{transform:rotate(-90deg)}
+.ring b{font-family:"JetBrains Mono",monospace;font-size:15px;display:block}
+.ring small{font-size:12px;color:var(--muted)}
+.ring button{border:0;background:none;color:var(--muted);font-size:12px;text-decoration:underline;padding:0}
+
+/* File (tab-uri) */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line);margin-bottom:22px}
+.tab{border:0;background:none;padding:11px 14px;font-weight:700;font-size:14.5px;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab.on{color:var(--ink);border-bottom-color:var(--acc)}
+.tools{margin-left:auto;display:flex;gap:8px;padding-bottom:6px}
+.pill{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:7px 12px;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:7px}
+.pill.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+html.dark .pill.on{background:var(--acc);color:#0d2a22;border-color:var(--acc)}
+
+/* Foaia de lucru */
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.sheet-h{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.sheet-h .task{font-weight:700;font-size:15.5px}
+.src{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);border:1px dashed var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.sheet-b{padding:8px 22px 4px}
+.q{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:start;padding:14px 0;border-bottom:1px dashed var(--line)}
+.q:last-child{border-bottom:0}
+.q .l{font-weight:700;color:var(--muted);padding-top:3px}
+.q .txt{font-size:16.5px;line-height:1.9}
+.q .mk{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;min-width:44px;text-align:right;padding-top:5px}
+.blank{display:inline-block;min-width:150px;max-width:100%;border:0;border-bottom:2px solid var(--ink);background:color-mix(in srgb,var(--mark) 25%,transparent);padding:1px 8px;font-weight:600;font-size:16px;border-radius:4px 4px 0 0}
+.blank:focus{outline:none;background:color-mix(in srgb,var(--mark) 60%,transparent)}
+.blank.ok{border-bottom-color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}
+.blank.no{border-bottom-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.blank:disabled{opacity:1;-webkit-text-fill-color:var(--ink)}
+.expl{margin-top:6px;font-size:14px;color:var(--muted);border-left:3px solid var(--acc);padding:4px 0 4px 12px;line-height:1.55}
+.expl b{color:var(--ink)}
+.expl .alt{display:block;margin-top:4px;font-size:13px}
+.expl button{margin-top:6px;border:1px solid var(--line);background:transparent;border-radius:8px;padding:3px 10px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.key{color:var(--good);font-weight:700}
+.tf{display:flex;gap:6px}
+.tf button{width:44px;height:38px;border-radius:10px;border:1.5px solid var(--line);background:transparent;font-weight:800}
+.tf button.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tf button.ok{background:var(--good);border-color:var(--good);color:#fff}
+.tf button.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.tf button.key2{box-shadow:0 0 0 3px color-mix(in srgb,var(--good) 45%,transparent)}
+.tf button:disabled{cursor:default}
+
+/* Corespondențe (itemul 2) */
+.match{position:relative;display:grid;grid-template-columns:1fr minmax(40px,140px) 1fr;padding:18px 0}
+.match svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.col{display:flex;flex-direction:column;gap:10px}
+.node{position:relative;display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;min-height:46px;font-weight:600;text-align:left;width:100%}
+.col.right .node{justify-content:flex-start;font-family:"JetBrains Mono",monospace}
+.node .dot{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2.5px solid var(--muted);top:50%;margin-top:-6px}
+.col.left .dot{right:-7px}.col.right .dot{left:-7px}
+.node.sel{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+.node.linked .dot{background:var(--c);border-color:var(--c)}
+.node.ok{border-color:var(--good)} .node.no{border-color:var(--bad)}
+.node:disabled{cursor:default}
+.match-hint{font-size:13px;color:var(--muted);padding:0 0 4px}
+
+/* Acțiuni + rezultat */
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 22px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--soft) 50%,transparent)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:11px;font-weight:700;font-size:14.5px;border:1.5px solid var(--ink);background:transparent;text-decoration:none}
+.btn.solid{background:var(--ink);color:var(--bg)}
+html.dark .btn.solid{background:var(--acc);color:#0d2a22;border-color:var(--acc)}
+.btn:disabled{opacity:.4;cursor:default}
+.score{margin-left:auto;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:18px}
+.score small{font-size:13px;color:var(--muted);font-weight:500}
+.note{font-size:13px;color:var(--muted);padding:10px 22px 0}
+.timer{font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--muted)}
+select.sess{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 12px;font-weight:600;margin-bottom:14px}
+
+/* Teorie */
+.theory{display:grid;gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow)}
+.card h2{font-family:Fraunces,Georgia,serif;font-size:22px;margin:0 0 10px}
+.card h3{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+.card ul{margin:0;padding-left:20px}.card li{margin:5px 0}
+table.t{width:100%;border-collapse:collapse;font-size:14.5px}
+table.t th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding:8px 8px}
+table.t td{border-bottom:1px solid var(--line);padding:8px 8px;vertical-align:top}
+table.t td.m{font-family:"JetBrains Mono",monospace;white-space:nowrap}
+.dchip{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:6px;color:var(--c);background:color-mix(in srgb,var(--c) 11%,transparent);margin-right:6px}
+.fact{padding:7px 0;border-bottom:1px dashed var(--line)}
+.fact:last-child{border:0}
+.fact mark{background:color-mix(in srgb,var(--mark) 70%,transparent);color:inherit;padding:0 4px;border-radius:3px;font-weight:700}
+
+/* Probleme numerice */
+.prob{padding:18px 0;border-bottom:1px dashed var(--line);position:relative}
+.prob:last-child{border-bottom:0}
+.prob .pn{position:absolute;left:-4px;top:16px;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:20px;color:var(--acc)}
+[data-mode=test] .prob{padding-left:28px}
+.ptext{font-size:16.5px;line-height:1.75}
+.ptext i,.steps i{font-family:"Times New Roman",Georgia,serif;font-size:1.08em}
+.fig{margin:12px 0 4px;color:var(--ink);overflow-x:auto}
+.figsvg{max-width:100%;height:auto;font-family:"Times New Roman",Georgia,serif}
+.ansrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.ansrow label{font-weight:700;font-size:14px}
+.numin{width:170px;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--bg);font-family:"JetBrains Mono",monospace;font-size:15px}
+.numin.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,transparent)}
+.numin.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.unitsel{border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--bg);font-weight:600}
+.mk2{font-size:14px}
+.vc{position:relative;display:inline-block}
+.vc::after{content:'→';position:absolute;left:50%;transform:translateX(-45%);top:-.78em;font-size:.62em;font-style:normal;line-height:1}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.25}
+.fr>span:first-child{border-bottom:1.2px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+.steps{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.steps-h{background:var(--soft);padding:9px 14px;font-weight:700;font-size:14px}
+.steps-h span{font-weight:500;color:var(--muted)}
+.steps ol{margin:0;padding:0;list-style:none;counter-reset:st}
+.steps li{border-top:1px solid var(--line)}
+.sc{display:grid;grid-template-columns:22px 1fr minmax(120px,34%) 46px;gap:10px;align-items:center;padding:8px 14px;cursor:default}
+label.sc{cursor:pointer}
+.sc input{width:17px;height:17px;accent-color:var(--acc)}
+span.sc::before{counter-increment:st;content:counter(st);font-size:12px;color:var(--muted);font-weight:700}
+.sc .f{font-size:16px;line-height:1.8}
+.sc .d{font-size:13px;color:var(--muted)}
+.sc .sp{font-family:"JetBrains Mono",monospace;font-size:12.5px;text-align:right;color:var(--muted)}
+.sc .sp b{color:var(--good)}
+.selfsum{padding:10px 14px;border-top:1px solid var(--line);font-size:14px;background:color-mix(in srgb,var(--mark) 22%,transparent)}
+@media (max-width:640px){.sc{grid-template-columns:22px 1fr 40px}.sc .d{grid-column:2}.sc .sp{grid-row:1;grid-column:3}}
+
+.vwrap{display:grid;grid-template-columns:minmax(260px,1fr) 1fr;gap:18px;align-items:start;margin-top:10px}
+.vlist{display:flex;flex-direction:column;gap:10px}
+.vrow{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--bg)}
+.vlab{font-weight:700;font-size:14.5px}
+.vsel{border:1.5px solid var(--line);border-radius:9px;padding:7px 8px;background:var(--paper);font-weight:600;max-width:230px}
+.vsel.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,transparent)}
+.vsel.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.vk{grid-column:1/-1;font-size:13px}
+@media (max-width:700px){.vwrap{grid-template-columns:1fr}}
+/* Navigare între itemi */
+.inav{display:flex;justify-content:space-between;gap:12px;margin:36px 0 0}
+.inav a{flex:1;max-width:48%;border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:14px 18px;text-decoration:none}
+.inav a small{display:block;font-size:12px;color:var(--muted)}
+.inav a b{font-size:15px}
+.inav a.next{text-align:right;margin-left:auto}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:48px 0 0;padding:22px 0 34px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer b{color:var(--ink);font-weight:600}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+/* Fișa de tipar */
+#print{display:none}
+@media print{
+  @page{size:A4;margin:14mm 14mm 14mm 16mm}
+  body{background:#fff!important;color:#000}
+  header,main,footer,.toast{display:none!important}
+  #print{display:block;font-family:Inter,Arial,sans-serif;font-size:11pt;color:#000;line-height:1.45}
+  #print .ph{display:flex;justify-content:space-between;border-bottom:1.5pt solid #000;padding-bottom:4pt;margin-bottom:6pt;font-size:10pt}
+  #print h2{font-family:Fraunces,Georgia,serif;font-size:15pt;margin:2pt 0 4pt}
+  #print .who{display:flex;gap:18pt;margin:2pt 0 8pt;font-size:10pt}
+  #print .who span{flex:1;border-bottom:.6pt solid #000;padding-bottom:2pt}
+  #print .set{break-inside:avoid;border:.8pt solid #999;border-radius:5pt;padding:5pt 8pt;margin-bottom:6pt}
+  #print .set .h{font-weight:700;font-size:10pt;margin-bottom:2pt}
+  #print .pq{display:grid;grid-template-columns:14pt 1fr 40pt;gap:4pt;padding:2.5pt 0}
+  #print .pq .af{font-weight:700;text-align:right;letter-spacing:6pt}
+  #print .pm{display:grid;grid-template-columns:1fr 40pt 1fr;gap:2pt 0;font-size:10.5pt}
+  #print .pm div{padding:1.5pt 0}
+  #print .pm .r{font-family:"JetBrains Mono",monospace}
+  #print .pm .c{text-align:center}
+  #print .keyp{break-before:page}
+  #print .keyp .k{columns:2;font-size:10pt}
+  #print .keyp .k div{break-inside:avoid;margin-bottom:3pt}
+  #print .pprob .pt{font-size:10.5pt}
+  #print .pprob{display:grid;grid-template-columns:1fr auto;column-gap:12pt;align-items:start;padding:4pt 8pt}
+  #print .pprob .h,#print .pprob .lines,#print .pprob .pans{grid-column:1/-1}
+  #print .pprob .pt{grid-column:1}
+  #print .pfig{grid-column:2;grid-row:2}
+  #print .pfig svg{max-height:84pt;max-width:190pt;width:auto;height:auto}
+  #print .lines div{height:15pt;border-bottom:.5pt solid #aaa}
+  #print .pans{font-size:10pt;margin-top:3pt}
+  #print .kk{margin:3pt 0;font-size:10pt}
+  #print .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center}
+  #print .fr>span:first-child{border-bottom:.6pt solid #000}
+  #print .foot{margin-top:6pt;font-size:8.5pt;color:#555;text-align:right}
+}
+
+@media (max-width:820px){
+  nav.links{display:none}
+  .ring{margin-left:0}
+  .tools{margin-left:0;width:100%;padding-bottom:10px}
+  .q{grid-template-columns:22px 1fr}
+  .q .mk{grid-column:2;text-align:left;padding:0}
+  .q .tf{grid-column:2}
+  .match{grid-template-columns:1fr 52px 1fr}
+  .tab{white-space:nowrap;padding:11px 8px;font-size:14px}
+  .tools{order:-1;width:100%;justify-content:flex-start;padding-bottom:8px}
+  .ihead{gap:14px}.ring{width:100%}
+  .node{padding:9px 10px;font-size:14px}
+  .score{margin-left:0;width:100%}
+}
+@media (max-width:560px){.wrap{padding:0 14px}.brand span{display:none}.inum{font-size:54px}.blank{min-width:120px}}
+
+.thead2{margin:26px 0 18px}
+.thead2 h1{font-family:Fraunces,Georgia,serif;font-size:clamp(30px,4.4vw,46px);margin:6px 0 8px;letter-spacing:-.02em}
+.thead2 p{margin:0;color:var(--muted);max-width:720px}
+.sess-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.sess-card h3{font-family:Fraunces,Georgia,serif;font-size:21px;margin:2px 0 4px;text-transform:none;letter-spacing:-.01em;color:var(--ink)}
+.sess-card .k{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted)}
+.ilinks{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 14px}
+.ilinks a{width:32px;height:32px;border-radius:9px;border:1.5px solid var(--line);display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:13px;text-decoration:none}
+.ilinks a:hover{border-color:var(--acc);color:var(--acc-ink)}
+.ilinks span{width:32px;height:32px;border-radius:9px;border:1.5px dashed var(--line);display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted);opacity:.5}
+.ftoc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.ftoc a{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;text-decoration:none}
+.fsec{margin-bottom:18px;scroll-margin-top:80px}
+.fsec h2{display:flex;align-items:center;gap:10px}
+.fsec h2 i{width:10px;height:10px;border-radius:3px;background:var(--c);display:inline-block}
+table.ft{width:100%;border-collapse:collapse}
+table.ft td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:middle}
+table.ft td.fx{font-family:"Times New Roman",Georgia,serif;font-size:18px;white-space:nowrap}
+table.ft td.fx i{font-size:1.04em}
+table.ft td.nm{font-size:14.5px}
+table.ft td.nt{font-size:13px;color:var(--muted)}
+table.ft tr:last-child td{border-bottom:0}
+@media (max-width:760px){.sess-grid{grid-template-columns:1fr}table.ft td.nt{display:none}table.ft td.fx{white-space:normal}}
+@media print{@page{size:A4;margin:12mm}header,.ftoc,.crumb,.noprint{display:none!important}main.wrap{display:block!important;max-width:none;padding:0}footer{display:flex!important;margin-top:12px;padding:8px 0 0}body,body::before,body::after{background:#fff!important}.card{box-shadow:none;background:#fff;padding:10px 14px;margin-bottom:10px}table.ft tr{break-inside:avoid}.thead2{margin:0 0 10px}.thead2 h1{font-size:24pt}table.ft td{padding:5px 6px}table.ft td.fx{font-size:13pt}table.ft td.nm{font-size:10pt}table.ft td.nt{font-size:9pt}.sess-grid{grid-template-columns:1fr 1fr}}
+</style>
+<script>try{var th=localStorage.getItem('bacf-theme');if(th==='dark'||(!th&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html">
+      <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--ink)"/><path d="M8 36 C 16 14, 24 14, 32 32 S 48 50, 56 28" fill="none" stroke="var(--bg)" stroke-width="5.5" stroke-linecap="round"/><circle cx="20" cy="21" r="6.5" fill="var(--acc)"/></svg>
+      <div><b id="uBrand"></b><span id="uBrandSub"></span></div>
+    </a>
+    <nav class="links">
+      <!-- LINK-uri din antet -->
+      <a href="test-complet.html" id="uN1"></a><a href="din-examene.html" id="uN2"></a><a href="formule.html" id="uN3"></a>
+    </nav>
+    <div class="langs" id="langs" role="group" aria-label="Language"></div>
+    <button class="icon-btn" id="themeBtn" aria-label="Tema"></button>
+  </div>
+</header>
+<main class="wrap">
+  <!-- LINK: înapoi la pagina de start -->
+  <a class="crumb" href="index.html">← <span id="uHome"></span></a>
+  <div class="thead2"><h1 id="uH"></h1><p id="uSub"></p></div>
+  <section id="app"></section>
+  <footer>
+    <span>© 2026 · <span id="uAut"></span> <b>Godovaniuc Sergiu, Godovaniuc Ana</b></span>
+    <span><span id="uLic"></span> <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></span>
+  </footer>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+var ITEM={n:0};
+var U={
+  brand:{ro:'BAC Fizică',ru:'БАК Физика',en:'BAC Physics'}, brandSub:{ro:'profil real',ru:'реальный профиль',en:'science track'},
+  n1:{ro:'Test complet',ru:'Полный тест',en:'Full test'}, n2:{ro:'Examene anterioare',ru:'Прошлые экзамены',en:'Past exams'}, n3:{ro:'Formule',ru:'Формулы',en:'Formulas'},
+  back:{ro:'Toți itemii',ru:'Все задания',en:'All items'},
+  item:{ro:'Itemul',ru:'Задание',en:'Item'}, part1:{ro:'Partea I',ru:'Часть I',en:'Part I'},
+  pts:{ro:'p',ru:'б',en:'pts'},
+  prog:{ro:'răspunsuri corecte',ru:'верных ответов',en:'correct answers'}, reset:{ro:'resetează',ru:'сбросить',en:'reset'},
+  resetQ:{ro:'Ștergi progresul la acest item?',ru:'Сбросить прогресс по этому заданию?',en:'Reset your progress on this item?'},
+  t1:{ro:'Exersare',ru:'Тренировка',en:'Practice'}, t2:{ro:'Test · 10',ru:'Тест · 10',en:'Test · 10'}, t3:{ro:'Din examene',ru:'Из экзаменов',en:'From exams'}, t4:{ro:'Teorie',ru:'Теория',en:'Theory'},
+  print:{ro:'Fișă PDF',ru:'Лист PDF',en:'PDF sheet'}, teach:{ro:'Mod profesor',ru:'Режим учителя',en:'Teacher mode'},
+  check:{ro:'Verifică',ru:'Проверить',en:'Check'}, show:{ro:'Arată rezolvarea',ru:'Показать решение',en:'Show solution'},
+  next:{ro:'Variantă nouă →',ru:'Новый вариант →',en:'New variant →'},
+  finish:{ro:'Termină testul',ru:'Завершить тест',en:'Finish test'}, again:{ro:'Test nou',ru:'Новый тест',en:'New test'},
+  correct:{ro:'Răspuns așteptat:',ru:'Ожидаемый ответ:',en:'Expected answer:'}, also:{ro:'Se acceptă și:',ru:'Принимается также:',en:'Also accepted:'},
+  syn:{ro:'Am scris un sinonim corect',ru:'Я написал(а) верный синоним',en:'I wrote a correct synonym'},
+  locked:{ro:'Ai văzut rezolvarea: aceste răspunsuri nu se mai punctează. Treci la o variantă nouă.',ru:'Решение показано: эти ответы уже не засчитываются. Перейдите к новому варианту.',en:'You viewed the solution, so these answers no longer count. Move on to a new variant.'},
+  fillAll:{ro:'Completează toate răspunsurile.',ru:'Заполните все ответы.',en:'Answer every question first.'},
+  matchHint:{ro:'Apasă pe o mărime, apoi pe unitatea ei. Apasă din nou pe mărime ca să ștergi săgeata.',ru:'Нажмите на величину, затем на её единицу. Повторное нажатие на величину удаляет стрелку.',en:'Tap a quantity, then its unit. Tap the quantity again to remove the arrow.'},
+  extra:{ro:'O unitate este în plus.',ru:'Одна единица лишняя.',en:'One unit is left over.'},
+  sess:{ro:'Alege testul:',ru:'Выберите тест:',en:'Choose the paper:'},
+  testIntro:{ro:'10 întrebări alese la întâmplare. Răspunde la toate, apoi apasă „Termină testul”.',ru:'10 случайных вопросов. Ответьте на все и нажмите «Завершить тест».',en:'10 random questions. Answer them all, then press “Finish test”.'},
+  result:{ro:'Rezultat',ru:'Результат',en:'Result'},
+  saved:{ro:'+1 la progres',ru:'+1 к прогрессу',en:'+1 progress'},
+  teachOn:{ro:'Mod profesor: răspunsurile corecte sunt afișate',ru:'Режим учителя: правильные ответы показаны',en:'Teacher mode: correct answers are shown'},
+  A:{ro:'A',ru:'И',en:'T'}, F:{ro:'F',ru:'Л',en:'F'},
+  aut:{ro:'Autori:',ru:'Авторы:',en:'Authors:'}, lic:{ro:'Licență',ru:'Лицензия',en:'License'},
+  sheetT:{ro:'Fișă de lucru',ru:'Рабочий лист',en:'Worksheet'}, name:{ro:'Numele, prenumele',ru:'Фамилия, имя',en:'Name'}, cls:{ro:'Clasa',ru:'Класс',en:'Class'}, date:{ro:'Data',ru:'Дата',en:'Date'},
+  keyT:{ro:'Răspunsuri',ru:'Ответы',en:'Answer key'}, setW:{ro:'Varianta',ru:'Вариант',en:'Variant'},
+  withKey:{ro:'Fișa se tipărește cu pagina de răspunsuri la final.',ru:'Лист печатается с ответами в конце.',en:'The sheet prints with an answer key at the end.'},
+  si:{ro:'unitate fundamentală SI',ru:'основная единица СИ',en:'SI base unit'},
+  qty:{ro:'Mărimea',ru:'Величина',en:'Quantity'}, unit:{ro:'Unități',ru:'Единицы',en:'Units'}, rel:{ro:'Relația',ru:'Формула',en:'Relation'},
+  dom:{ro:'Domeniu',ru:'Раздел',en:'Topic'},
+  answer:{ro:'Răspuns:',ru:'Ответ:',en:'Answer:'}, numPh:{ro:'ex. 2,5 sau 1,6e15',ru:'напр. 2,5 или 1,6e15',en:'e.g. 2.5 or 1.6e15'},
+  solution:{ro:'Rezolvarea după barem',ru:'Решение по критериям',en:'Solution, marked step by step'},
+  selfHint:{ro:'bifează pașii pe care i-ai scris corect',ru:'отметьте шаги, которые вы записали верно',en:'tick the steps you wrote correctly'},
+  selfScore:{ro:'Punctajul tău după barem',ru:'Ваш балл по критериям',en:'Your score by the marking scheme'},
+  testIntroC:{ro:'5 probleme la întâmplare. Scrie răspunsul numeric și alege unitatea, apoi apasă „Termină testul”.',ru:'5 случайных задач. Запишите числовой ответ и выберите единицу, затем нажмите «Завершить тест».',en:'5 random problems. Enter each numerical answer and choose the unit, then press “Finish test”.'},
+  numBad:{ro:'Scrie un număr (ex. 2,5 sau 1,6e15).',ru:'Введите число (напр. 2,5 или 1,6e15).',en:'Enter a number (e.g. 2.5 or 1.6e15).'},
+  example:{ro:'Exemplu rezolvat din examen',ru:'Решённый пример из экзамена',en:'Worked example from an exam'},
+  probs:{ro:'1 problemă',ru:'1 задача',en:'1 problem'},
+  noAnsHint:{ro:'Rezolvă pe foaie (descriere, desen, deducerea formulei), apoi apasă „Arată rezolvarea” și bifează ce ai scris corect.',ru:'Решите на листе (описание, рисунок, вывод формулы), затем нажмите «Показать решение» и отметьте, что вы записали верно.',en:'Solve it on paper (description, sketch, derivation), then press “Show solution” and tick what you got right.'},
+  vecRule:{ro:'Fiecare răspuns corect = 1 p; o forță care nu acționează, dar a fost desenată, scade 1 p.',ru:'Каждый верный ответ — 1 б; лишняя (несуществующая) сила снимает 1 б.',en:'Each correct answer = 1 pt; a force drawn that does not act costs 1 pt.'}
+};
+var SRC={'es25-1':{ro:'Test de exersare 2025, nr. 1',ru:'Тренировочный тест 2025, № 1',en:'Practice test 2025, no. 1'},
+ 'es25-2':{ro:'Test de exersare 2025, nr. 2',ru:'Тренировочный тест 2025, № 2',en:'Practice test 2025, no. 2'},
+ 'es26-1':{ro:'Test de exersare 2026, nr. 1',ru:'Тренировочный тест 2026, № 1',en:'Practice test 2026, no. 1'},
+ 'es26-2':{ro:'Test de exersare 2026, nr. 2',ru:'Тренировочный тест 2026, № 2',en:'Practice test 2026, no. 2'},
+ 'pr25':{ro:'Pretestare 2025',ru:'Претестирование 2025',en:'Pilot test 2025'}, 'pr26':{ro:'Pretestare 2026',ru:'Претестирование 2026',en:'Pilot test 2026'},
+ 'sb25':{ro:'Sesiunea de bază 2025',ru:'Основная сессия 2025',en:'Main session 2025'}, 'sb26':{ro:'Sesiunea de bază 2026',ru:'Основная сессия 2026',en:'Main session 2026'},
+ 'ss25':{ro:'Sesiunea suplimentară 2025',ru:'Дополнительная сессия 2025',en:'Resit session 2025'}, 'ss26':{ro:'Sesiunea suplimentară 2026',ru:'Дополнительная сессия 2026',en:'Resit session 2026'},
+ 'nou':{ro:'Enunț nou',ru:'Новое задание',en:'New item'}};
+var SRC_ORDER=['sb26','ss26','pr26','es26-1','es26-2','sb25','ss25','pr25','es25-1','es25-2'];
+var DOM={mec:{c:'--d-mec',ro:'Mecanică',ru:'Механика',en:'Mechanics'},term:{c:'--d-term',ro:'Fizică moleculară și termodinamică',ru:'Молекулярная физика и термодинамика',en:'Molecular physics & thermodynamics'},
+ el:{c:'--d-el',ro:'Electrodinamică',ru:'Электродинамика',en:'Electrodynamics'},opt:{c:'--d-opt',ro:'Oscilații, unde, optică',ru:'Колебания, волны, оптика',en:'Waves & optics'},
+ cua:{c:'--d-cua',ro:'Relativitate, fizică cuantică și nucleară',ru:'Относительность, квантовая и ядерная физика',en:'Relativity, quantum & nuclear physics'}};
+var LETTERS='abcde';
+
+/* ---------- utilitare ---------- */
+var LANGS=['ro','ru','en'],lang='ro',tab='ex',teach=false;
+try{var sl=localStorage.getItem('bacf-lang');if(LANGS.indexOf(sl)>-1)lang=sl}catch(e){}
+try{var qp=new URLSearchParams(location.search).get('lang');if(LANGS.indexOf(qp)>-1)lang=qp}catch(e){}
+try{teach=sessionStorage.getItem('bacf-teach')==='1'}catch(e){}
+function $(id){return document.getElementById(id)}
+function u(k){return U[k][lang]}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},1400)}
+var PKEY='bacf-progress-'+ITEM.n;
+function getProg(){var v=0;try{v=parseInt(localStorage.getItem(PKEY))||0}catch(e){}return Math.min(v,50)}
+function addProg(k){var v=Math.min(getProg()+k,50);try{localStorage.setItem(PKEY,v)}catch(e){}drawRing();if(k>0)toast('+'+k+' · '+v+'/50')}
+function drawRing(){var v=getProg();$('ringVal').textContent=v+'/50';$('ringArc').style.strokeDashoffset=138.2*(1-v/50)}
+
+/* normalizarea răspunsurilor scrise */
+function norm(s){
+  s=String(s).toLowerCase().replace(/ё/g,'е');
+  s=s.normalize('NFD').replace(/[̀-ͯ]/g,'');           /* ă→a, ș→s, ț→t, î→i */
+  s=s.replace(/[.,;:!?"'«»„”“()\[\]…]/g,' ').replace(/\s+/g,' ').trim();
+  s=s.replace(/^(se |va |vor |mai |este |e |sa |the |is |are |a |an |it |will |будет |станет )+/,'');
+  return s;
+}
+function nonAscii(x){return (x.match(/[^\x00-\x7F]/g)||[]).length}
+/* grupează variantele care diferă doar prin diacritice; din fiecare grup păstrează forma cu diacritice */
+function forms(str){var g={},order=[];str.split('|').forEach(function(a){var k=norm(a);if(!(k in g)){g[k]=a;order.push(k)}else if(nonAscii(a)>nonAscii(g[k]))g[k]=a});return order.map(function(k){return g[k]})}
+function mainAns(str){return forms(str)[0]}
+function isRight(input,list){
+  var x=norm(input); if(!x)return false;
+  for(var i=0;i<list.length;i++){var a=norm(list[i]); if(!a)continue;
+    if(x===a)return true;
+    var xw=x.split(' '),aw=a.split(' ');
+    if(xw.length<=aw.length+2 && (' '+x+' ').indexOf(' '+a+' ')>-1)return true;}
+  return false;
+}
+
+/* ---------- generarea seturilor ---------- */
+function pickSet(n,pool){return shuffle(pool||BANK).slice(0,n)}
+function pickMatch(fixed){
+  if(fixed){ /* set oficial */
+    return {src:fixed.s,pairs:fixed.pairs.map(function(p){var q=qByKey(p[0]);return {q:q,u:unitObj(q,p[1])}}),extra:{ro:fixed.extra[0],ru:fixed.extra[1]}};
+  }
+  var used={},qs=[];
+  shuffle(Q).forEach(function(q){if(qs.length<5&&!used[q.dim]){used[q.dim]=1;qs.push(q)}});
+  var pairs=qs.map(function(q){var x=q.u[Math.floor(Math.random()*q.u.length)];return {q:q,u:{ro:x[0],ru:x[1]}}});
+  var others=shuffle(Q.filter(function(q){return !used[q.dim]}))[0];
+  var ex=others.u[Math.floor(Math.random()*others.u.length)];
+  return {src:'nou',pairs:pairs,extra:{ro:ex[0],ru:ex[1]}};
+}
+function qByKey(k){for(var i=0;i<Q.length;i++)if(Q[i].k===k)return Q[i]}
+var RU_UNIT={'kT':'кТл'};
+function unitObj(q,ro){for(var i=0;i<q.u.length;i++)if(q.u[i][0]===ro)return{ro:ro,ru:q.u[i][1]};return{ro:ro,ru:RU_UNIT[ro]||ro}}
+function uText(x){return lang==='ru'?x.ru:x.ro}
+
+
+</script>
+<script>
+/* Pagina „Examene anterioare”: fiecare test ANCE cu link spre testul complet și spre fiecare item.
+   AVAIL e generat de build.py: AVAIL[sesiune] = itemii care au datele reale ale testului. */
+var AVAIL={"es25-2": [1, 2, 3, 11, 12], "es26-1": [1, 2, 3, 4, 5, 7, 8, 10, 11, 12], "ss26": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "pr26": [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12], "es26-2": [1, 2, 3, 4, 5, 7, 8, 11, 12], "es25-1": [1, 2, 3, 5, 6, 10, 12], "sb26": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "sb25": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ss25": [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12], "pr25": [1, 2, 3, 4, 5, 6, 10, 11, 12]};
+var INFO={'sb26':{d:'iunie 2026'},'ss26':{d:'iulie 2026'},'pr26':{d:'martie 2026'},'es26-1':{d:'februarie 2026'},'es26-2':{d:'februarie 2026'},
+  'sb25':{d:'iunie 2025'},'ss25':{d:'iulie 2025'},'pr25':{d:'martie 2025'},'es25-1':{d:'februarie 2025'},'es25-2':{d:'februarie 2025'}};
+var MON={'iunie':{ru:'июнь',en:'June'},'iulie':{ru:'июль',en:'July'},'martie':{ru:'март',en:'March'},'februarie':{ru:'февраль',en:'February'}};
+var PAGE={
+  h:{ro:'Examene anterioare',ru:'Прошлые экзамены',en:'Past exams'},
+  sub:{ro:'Testele ANCE la fizică, profil real, din 2025 și 2026: rezolvă un test întreg cu cronometru sau deschide un singur item din testul ales.',
+       ru:'Тесты ANCE по физике (реальный профиль) 2025 и 2026 годов: решайте весь тест с таймером или откройте отдельное задание.',
+       en:'ANCE physics papers (science track) from 2025 and 2026: take a whole paper against the clock or open a single item from it.'},
+  render:function(){
+    var T={full:{ro:'Rezolvă testul complet',ru:'Решить весь тест',en:'Take the full paper'},items:{ro:'Itemii disponibili:',ru:'Доступные задания:',en:'Items available:'},
+      note:{ro:'Itemii marcați punctat nu au putut fi preluați integral din test (desenul nu permite citirea datelor); în testul complet sunt înlocuiți cu o variantă de același tip.',ru:'Задания, отмеченные пунктиром, не удалось перенести полностью; в полном тесте они заменяются вариантом того же типа.',en:'Items shown dashed could not be taken over in full; in the full paper they are replaced by a variant of the same type.'},
+      src:{ro:'Sursa: testele și baremele publicate de Agenția Națională pentru Curriculum și Evaluare (ANCE).',ru:'Источник: тесты и критерии оценивания, опубликованные ANCE.',en:'Source: papers and marking schemes published by the National Agency for Curriculum and Evaluation (ANCE).'}};
+    var h='<div class="sess-grid">';
+    SRC_ORDER.forEach(function(s){var av=AVAIL[s]||[],d=INFO[s].d,parts=d.split(' '),dd=lang==='ro'?d:MON[parts[0]][lang]+' '+parts[1];
+      h+='<div class="card sess-card"><span class="k">'+dd+' · '+av.length+'/12</span><h3>'+SRC[s][lang]+'</h3>';
+      h+='<div class="ilinks" aria-label="'+T.items[lang]+'">';
+      for(var n=1;n<=12;n++){h+=av.indexOf(n)>-1?'<a href="item-'+(n<10?'0':'')+n+'.html?tab=real&src='+s+'" title="'+u('item')+' '+n+'">'+n+'</a>':'<span title="'+u('item')+' '+n+'">'+n+'</span>'}
+      h+='</div><a class="btn solid" href="test-complet.html?src='+s+'">'+T.full[lang]+' →</a></div>'});
+    return h+'</div><p class="note2" style="margin-top:16px;color:var(--muted);font-size:13.5px">'+T.note[lang]+'<br>'+T.src[lang]+'</p>';
+  }
+};
+
+function draw(){
+  document.documentElement.lang=lang;
+  var map={uBrand:'brand',uBrandSub:'brandSub',uN1:'n1',uN2:'n2',uN3:'n3',uAut:'aut',uLic:'lic'};for(var id in map)$(id).textContent=u(map[id]);
+  $('uHome').textContent={ro:'Pagina de start',ru:'Главная',en:'Home'}[lang];
+  $('uH').textContent=PAGE.h[lang];$('uSub').textContent=PAGE.sub[lang];document.title=PAGE.h[lang]+' · BAC';
+  var lg=$('langs');lg.innerHTML='';LANGS.forEach(function(l){var b=document.createElement('button');b.type='button';b.textContent=l.toUpperCase();b.className=l===lang?'on':'';
+    b.onclick=function(){lang=l;try{localStorage.setItem('bacf-lang',l)}catch(e){}draw()};lg.appendChild(b)});
+  drawTheme();$('app').innerHTML=PAGE.render();
+}
+function drawTheme(){var d=document.documentElement.classList.contains('dark');
+  $('themeBtn').innerHTML=d?'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>':'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'}
+$('themeBtn').onclick=function(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('bacf-theme',d?'dark':'light')}catch(e){}drawTheme()};
+var wasDark=false;addEventListener('beforeprint',function(){wasDark=document.documentElement.classList.contains('dark');document.documentElement.classList.remove('dark')});
+addEventListener('afterprint',function(){if(wasDark)document.documentElement.classList.add('dark')});
+draw();
+</script>
+</body>
+</html>
