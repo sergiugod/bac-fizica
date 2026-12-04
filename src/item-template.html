@@ -209,6 +209,15 @@ span.sc::before{counter-increment:st;content:counter(st);font-size:12px;color:va
 .selfsum{padding:10px 14px;border-top:1px solid var(--line);font-size:14px;background:color-mix(in srgb,var(--mark) 22%,transparent)}
 @media (max-width:640px){.sc{grid-template-columns:22px 1fr 40px}.sc .d{grid-column:2}.sc .sp{grid-row:1;grid-column:3}}
 
+.vwrap{display:grid;grid-template-columns:minmax(260px,1fr) 1fr;gap:18px;align-items:start;margin-top:10px}
+.vlist{display:flex;flex-direction:column;gap:10px}
+.vrow{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--bg)}
+.vlab{font-weight:700;font-size:14.5px}
+.vsel{border:1.5px solid var(--line);border-radius:9px;padding:7px 8px;background:var(--paper);font-weight:600;max-width:230px}
+.vsel.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,transparent)}
+.vsel.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.vk{grid-column:1/-1;font-size:13px}
+@media (max-width:700px){.vwrap{grid-template-columns:1fr}}
 /* Navigare între itemi */
 .inav{display:flex;justify-content:space-between;gap:12px;margin:36px 0 0}
 .inav a{flex:1;max-width:48%;border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:14px 18px;text-decoration:none}
@@ -379,7 +388,9 @@ var U={
   testIntroC:{ro:'5 probleme la întâmplare. Scrie răspunsul numeric și alege unitatea, apoi apasă „Termină testul”.',ru:'5 случайных задач. Запишите числовой ответ и выберите единицу, затем нажмите «Завершить тест».',en:'5 random problems. Enter each numerical answer and choose the unit, then press “Finish test”.'},
   numBad:{ro:'Scrie un număr (ex. 2,5 sau 1,6e15).',ru:'Введите число (напр. 2,5 или 1,6e15).',en:'Enter a number (e.g. 2.5 or 1.6e15).'},
   example:{ro:'Exemplu rezolvat din examen',ru:'Решённый пример из экзамена',en:'Worked example from an exam'},
-  probs:{ro:'1 problemă',ru:'1 задача',en:'1 problem'}
+  probs:{ro:'1 problemă',ru:'1 задача',en:'1 problem'},
+  noAnsHint:{ro:'Rezolvă pe foaie (descriere, desen, deducerea formulei), apoi apasă „Arată rezolvarea” și bifează ce ai scris corect.',ru:'Решите на листе (описание, рисунок, вывод формулы), затем нажмите «Показать решение» и отметьте, что вы записали верно.',en:'Solve it on paper (description, sketch, derivation), then press “Show solution” and tick what you got right.'},
+  vecRule:{ro:'Fiecare răspuns corect = 1 p; o forță care nu acționează, dar a fost desenată, scade 1 p.',ru:'Каждый верный ответ — 1 б; лишняя (несуществующая) сила снимает 1 б.',en:'Each correct answer = 1 pt; a force drawn that does not act costs 1 pt.'}
 };
 var SRC={'es25-1':{ro:'Test de exersare 2025, nr. 1',ru:'Тренировочный тест 2025, № 1',en:'Practice test 2025, no. 1'},
  'es25-2':{ro:'Test de exersare 2025, nr. 2',ru:'Тренировочный тест 2025, № 2',en:'Practice test 2025, no. 2'},
@@ -478,6 +489,7 @@ function draw(){
   $('uMeta').innerHTML=ITEM.type==='calc'?'<span>'+ITEM.part[lang]+'</span><span>'+ITEM.points+' '+u('pts')+'</span><span>'+u('probs')+'</span>'
     :'<span>'+u('part1')+'</span><span>'+ITEM.points+' '+u('pts')+'</span><span>'+ITEM.per+' × 2 '+u('pts')+'</span>';
   if(ITEM.type==='calc')$('uT2').textContent=u('t2').replace('10','5');
+  $('uT2').style.display=ITEM.noTest?'none':'';
   var lg=$('langs');lg.innerHTML='';
   LANGS.forEach(function(l){var b=document.createElement('button');b.type='button';b.textContent=l.toUpperCase();b.className=l===lang?'on':'';
     b.onclick=function(){lang=l;try{localStorage.setItem('bacf-lang',l)}catch(e){}draw()};lg.appendChild(b)});
