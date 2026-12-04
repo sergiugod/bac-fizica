@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itemul 11 · Problemă: câmpuri, optică, gaze · BAC Fizică</title>
+<meta name="theme-color" content="#1c2536" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<!-- FAVICON: undă + particulă (același ca pe pagina de start) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314161a'/%3E%3Cpath d='M8 36 C 16 14, 24 14, 32 32 S 48 50, 56 28' fill='none' stroke='%23ffffff' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='21' r='7' fill='%2322c39a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ======== Tema (identică cu pagina de start) ======== */
+:root{
+  --bg:#f6f3ec; --paper:#fffdf8; --ink:#14161a; --muted:#646a73; --line:#e4ded2; --soft:#efe9dd;
+  --acc:#0e9f7e; --acc-ink:#0a6f58; --mark:#ffe36e; --warn:#e8590c; --bad:#d9480f; --good:#0e9f7e;
+  --shadow:0 1px 0 rgba(20,22,26,.04),0 12px 30px -18px rgba(20,22,26,.25);
+  --d-mec:#2f6fdb; --d-term:#e2562b; --d-el:#7a4fd6; --d-opt:#0b93b3; --d-cua:#c23aa8; --d-exp:#0e9f7e; --d-all:#7b818a;
+}
+html.dark{
+  --bg:#1c2536; --paper:rgba(39,50,71,.82); --ink:#edf1f7; --muted:#a3afc2; --line:#36435c; --soft:#2c3850;
+  --acc:#34d3a6; --acc-ink:#6ee7c5; --mark:#6b5a1a; --bad:#ff8a65; --good:#34d3a6;
+  --shadow:0 1px 0 rgba(0,0,0,.2),0 14px 34px -18px rgba(5,10,25,.7);
+  --d-mec:#7aa8f7; --d-term:#ff9370; --d-el:#b39af3; --d-opt:#4fd0ec; --d-cua:#ea86d6; --d-exp:#34d3a6; --d-all:#a3afc2;
+}
+/* zi: foaie de caiet în pătrățele + pete de culoare în degrade */
+html:not(.dark) body{
+  background-color:#f7f5ef;
+  background-image:
+    linear-gradient(rgba(64,120,200,.14) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(64,120,200,.14) 1px,transparent 1px),
+    radial-gradient(900px 600px at 0% 0%,rgba(14,159,126,.16),transparent 60%),
+    radial-gradient(800px 600px at 100% 15%,rgba(122,108,240,.15),transparent 60%),
+    radial-gradient(900px 700px at 30% 100%,rgba(255,170,90,.18),transparent 60%),
+    radial-gradient(700px 500px at 100% 90%,rgba(56,130,220,.14),transparent 60%);
+  background-size:24px 24px,24px 24px,auto,auto,auto,auto;
+  background-attachment:fixed;
+}
+html:not(.dark){--paper:rgba(255,253,248,.93)}
+html.dark body{
+  /* noapte: caiet în pătrățele (linii deschise, discrete) peste degradeul albastru-violet */
+  background-color:#1c2536;
+  background-image:
+    linear-gradient(rgba(160,190,240,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(160,190,240,.08) 1px,transparent 1px),
+    radial-gradient(900px 600px at 0% 0%,rgba(52,211,166,.16),transparent 60%),
+    radial-gradient(800px 600px at 100% 20%,rgba(122,108,240,.20),transparent 60%),
+    radial-gradient(900px 700px at 50% 100%,rgba(56,130,220,.18),transparent 60%),
+    linear-gradient(160deg,#1d2a3f 0%,#1c2536 45%,#241f3d 100%);
+  background-size:24px 24px,24px 24px,auto,auto,auto,auto;
+  background-attachment:fixed;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
+
+/* Antet */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto}
+.brand b{display:block;font-family:Fraunces,Georgia,serif;font-size:18px;line-height:1.1}
+.brand span{display:block;font-size:12px;color:var(--muted)}
+html.dark .brand rect{fill:#2c3850} html.dark .brand path{stroke:#edf1f7}
+nav.links{display:flex;gap:4px}
+nav.links a{font-size:14px;font-weight:600;text-decoration:none;padding:8px 12px;border-radius:8px;color:var(--muted)}
+nav.links a:hover{background:var(--soft);color:var(--ink)}
+.langs{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.langs button{border:0;background:transparent;font-size:12.5px;font-weight:700;padding:7px 11px;color:var(--muted)}
+.langs button+button{border-left:1px solid var(--line)}
+.langs button.on{background:var(--ink);color:var(--bg)}
+html.dark .langs button.on{background:var(--acc);color:#0d2a22}
+.icon-btn{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:transparent;display:grid;place-items:center}
+
+/* Capul itemului */
+.crumb{display:inline-flex;align-items:center;gap:6px;margin:26px 0 14px;font-size:14px;font-weight:600;color:var(--muted);text-decoration:none}
+.crumb:hover{color:var(--ink)}
+.ihead{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.inum{font-family:Fraunces,Georgia,serif;font-size:72px;font-weight:700;line-height:.9;color:var(--acc)}
+.ihead h1{font-family:Fraunces,Georgia,serif;font-size:clamp(28px,4vw,40px);letter-spacing:-.02em;margin:0;line-height:1.1}
+.imeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--muted)}
+.imeta span{border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--paper)}
+.ring{margin-left:auto;display:flex;align-items:center;gap:12px}
+.ring svg{transform:rotate(-90deg)}
+.ring b{font-family:"JetBrains Mono",monospace;font-size:15px;display:block}
+.ring small{font-size:12px;color:var(--muted)}
+.ring button{border:0;background:none;color:var(--muted);font-size:12px;text-decoration:underline;padding:0}
+
+/* File (tab-uri) */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line);margin-bottom:22px}
+.tab{border:0;background:none;padding:11px 14px;font-weight:700;font-size:14.5px;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab.on{color:var(--ink);border-bottom-color:var(--acc)}
+.tools{margin-left:auto;display:flex;gap:8px;padding-bottom:6px}
+.pill{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:7px 12px;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:7px}
+.pill.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+html.dark .pill.on{background:var(--acc);color:#0d2a22;border-color:var(--acc)}
+
+/* Foaia de lucru */
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.sheet-h{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.sheet-h .task{font-weight:700;font-size:15.5px}
+.src{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);border:1px dashed var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.sheet-b{padding:8px 22px 4px}
+.q{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:start;padding:14px 0;border-bottom:1px dashed var(--line)}
+.q:last-child{border-bottom:0}
+.q .l{font-weight:700;color:var(--muted);padding-top:3px}
+.q .txt{font-size:16.5px;line-height:1.9}
+.q .mk{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;min-width:44px;text-align:right;padding-top:5px}
+.blank{display:inline-block;min-width:150px;max-width:100%;border:0;border-bottom:2px solid var(--ink);background:color-mix(in srgb,var(--mark) 25%,transparent);padding:1px 8px;font-weight:600;font-size:16px;border-radius:4px 4px 0 0}
+.blank:focus{outline:none;background:color-mix(in srgb,var(--mark) 60%,transparent)}
+.blank.ok{border-bottom-color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}
+.blank.no{border-bottom-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.blank:disabled{opacity:1;-webkit-text-fill-color:var(--ink)}
+.expl{margin-top:6px;font-size:14px;color:var(--muted);border-left:3px solid var(--acc);padding:4px 0 4px 12px;line-height:1.55}
+.expl b{color:var(--ink)}
+.expl .alt{display:block;margin-top:4px;font-size:13px}
+.expl button{margin-top:6px;border:1px solid var(--line);background:transparent;border-radius:8px;padding:3px 10px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.key{color:var(--good);font-weight:700}
+.tf{display:flex;gap:6px}
+.tf button{width:44px;height:38px;border-radius:10px;border:1.5px solid var(--line);background:transparent;font-weight:800}
+.tf button.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tf button.ok{background:var(--good);border-color:var(--good);color:#fff}
+.tf button.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.tf button.key2{box-shadow:0 0 0 3px color-mix(in srgb,var(--good) 45%,transparent)}
+.tf button:disabled{cursor:default}
+
+/* Corespondențe (itemul 2) */
+.match{position:relative;display:grid;grid-template-columns:1fr minmax(40px,140px) 1fr;padding:18px 0}
+.match svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.col{display:flex;flex-direction:column;gap:10px}
+.node{position:relative;display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;min-height:46px;font-weight:600;text-align:left;width:100%}
+.col.right .node{justify-content:flex-start;font-family:"JetBrains Mono",monospace}
+.node .dot{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2.5px solid var(--muted);top:50%;margin-top:-6px}
+.col.left .dot{right:-7px}.col.right .dot{left:-7px}
+.node.sel{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+.node.linked .dot{background:var(--c);border-color:var(--c)}
+.node.ok{border-color:var(--good)} .node.no{border-color:var(--bad)}
+.node:disabled{cursor:default}
+.match-hint{font-size:13px;color:var(--muted);padding:0 0 4px}
+
+/* Acțiuni + rezultat */
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 22px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--soft) 50%,transparent)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:11px;font-weight:700;font-size:14.5px;border:1.5px solid var(--ink);background:transparent;text-decoration:none}
+.btn.solid{background:var(--ink);color:var(--bg)}
+html.dark .btn.solid{background:var(--acc);color:#0d2a22;border-color:var(--acc)}
+.btn:disabled{opacity:.4;cursor:default}
+.score{margin-left:auto;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:18px}
+.score small{font-size:13px;color:var(--muted);font-weight:500}
+.note{font-size:13px;color:var(--muted);padding:10px 22px 0}
+.timer{font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--muted)}
+select.sess{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 12px;font-weight:600;margin-bottom:14px}
+
+/* Teorie */
+.theory{display:grid;gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow)}
+.card h2{font-family:Fraunces,Georgia,serif;font-size:22px;margin:0 0 10px}
+.card h3{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+.card ul{margin:0;padding-left:20px}.card li{margin:5px 0}
+table.t{width:100%;border-collapse:collapse;font-size:14.5px}
+table.t th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding:8px 8px}
+table.t td{border-bottom:1px solid var(--line);padding:8px 8px;vertical-align:top}
+table.t td.m{font-family:"JetBrains Mono",monospace;white-space:nowrap}
+.dchip{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:6px;color:var(--c);background:color-mix(in srgb,var(--c) 11%,transparent);margin-right:6px}
+.fact{padding:7px 0;border-bottom:1px dashed var(--line)}
+.fact:last-child{border:0}
+.fact mark{background:color-mix(in srgb,var(--mark) 70%,transparent);color:inherit;padding:0 4px;border-radius:3px;font-weight:700}
+
+/* Probleme numerice */
+.prob{padding:18px 0;border-bottom:1px dashed var(--line);position:relative}
+.prob:last-child{border-bottom:0}
+.prob .pn{position:absolute;left:-4px;top:16px;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:20px;color:var(--acc)}
+[data-mode=test] .prob{padding-left:28px}
+.ptext{font-size:16.5px;line-height:1.75}
+.ptext i,.steps i{font-family:"Times New Roman",Georgia,serif;font-size:1.08em}
+.fig{margin:12px 0 4px;color:var(--ink);overflow-x:auto}
+.figsvg{max-width:100%;height:auto;font-family:"Times New Roman",Georgia,serif}
+.ansrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.ansrow label{font-weight:700;font-size:14px}
+.numin{width:170px;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--bg);font-family:"JetBrains Mono",monospace;font-size:15px}
+.numin.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,transparent)}
+.numin.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.unitsel{border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--bg);font-weight:600}
+.mk2{font-size:14px}
+.vc{position:relative;display:inline-block}
+.vc::after{content:'→';position:absolute;left:50%;transform:translateX(-45%);top:-.78em;font-size:.62em;font-style:normal;line-height:1}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.25}
+.fr>span:first-child{border-bottom:1.2px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+.steps{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.steps-h{background:var(--soft);padding:9px 14px;font-weight:700;font-size:14px}
+.steps-h span{font-weight:500;color:var(--muted)}
+.steps ol{margin:0;padding:0;list-style:none;counter-reset:st}
+.steps li{border-top:1px solid var(--line)}
+.sc{display:grid;grid-template-columns:22px 1fr minmax(120px,34%) 46px;gap:10px;align-items:center;padding:8px 14px;cursor:default}
+label.sc{cursor:pointer}
+.sc input{width:17px;height:17px;accent-color:var(--acc)}
+span.sc::before{counter-increment:st;content:counter(st);font-size:12px;color:var(--muted);font-weight:700}
+.sc .f{font-size:16px;line-height:1.8}
+.sc .d{font-size:13px;color:var(--muted)}
+.sc .sp{font-family:"JetBrains Mono",monospace;font-size:12.5px;text-align:right;color:var(--muted)}
+.sc .sp b{color:var(--good)}
+.selfsum{padding:10px 14px;border-top:1px solid var(--line);font-size:14px;background:color-mix(in srgb,var(--mark) 22%,transparent)}
+@media (max-width:640px){.sc{grid-template-columns:22px 1fr 40px}.sc .d{grid-column:2}.sc .sp{grid-row:1;grid-column:3}}
+
+/* Navigare între itemi */
+.inav{display:flex;justify-content:space-between;gap:12px;margin:36px 0 0}
+.inav a{flex:1;max-width:48%;border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:14px 18px;text-decoration:none}
+.inav a small{display:block;font-size:12px;color:var(--muted)}
+.inav a b{font-size:15px}
+.inav a.next{text-align:right;margin-left:auto}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:48px 0 0;padding:22px 0 34px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer b{color:var(--ink);font-weight:600}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+/* Fișa de tipar */
+#print{display:none}
+@media print{
+  @page{size:A4;margin:14mm 14mm 14mm 16mm}
+  body{background:#fff!important;color:#000}
+  header,main,footer,.toast{display:none!important}
+  #print{display:block;font-family:Inter,Arial,sans-serif;font-size:11pt;color:#000;line-height:1.45}
+  #print .ph{display:flex;justify-content:space-between;border-bottom:1.5pt solid #000;padding-bottom:4pt;margin-bottom:6pt;font-size:10pt}
+  #print h2{font-family:Fraunces,Georgia,serif;font-size:15pt;margin:2pt 0 4pt}
+  #print .who{display:flex;gap:18pt;margin:2pt 0 8pt;font-size:10pt}
+  #print .who span{flex:1;border-bottom:.6pt solid #000;padding-bottom:2pt}
+  #print .set{break-inside:avoid;border:.8pt solid #999;border-radius:5pt;padding:5pt 8pt;margin-bottom:6pt}
+  #print .set .h{font-weight:700;font-size:10pt;margin-bottom:2pt}
+  #print .pq{display:grid;grid-template-columns:14pt 1fr 40pt;gap:4pt;padding:2.5pt 0}
+  #print .pq .af{font-weight:700;text-align:right;letter-spacing:6pt}
+  #print .pm{display:grid;grid-template-columns:1fr 40pt 1fr;gap:2pt 0;font-size:10.5pt}
+  #print .pm div{padding:1.5pt 0}
+  #print .pm .r{font-family:"JetBrains Mono",monospace}
+  #print .pm .c{text-align:center}
+  #print .keyp{break-before:page}
+  #print .keyp .k{columns:2;font-size:10pt}
+  #print .keyp .k div{break-inside:avoid;margin-bottom:3pt}
+  #print .pprob .pt{font-size:10.5pt}
+  #print .pprob{display:grid;grid-template-columns:1fr auto;column-gap:12pt;align-items:start;padding:4pt 8pt}
+  #print .pprob .h,#print .pprob .lines,#print .pprob .pans{grid-column:1/-1}
+  #print .pprob .pt{grid-column:1}
+  #print .pfig{grid-column:2;grid-row:2}
+  #print .pfig svg{max-height:84pt;max-width:190pt;width:auto;height:auto}
+  #print .lines div{height:15pt;border-bottom:.5pt solid #aaa}
+  #print .pans{font-size:10pt;margin-top:3pt}
+  #print .kk{margin:3pt 0;font-size:10pt}
+  #print .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center}
+  #print .fr>span:first-child{border-bottom:.6pt solid #000}
+  #print .foot{margin-top:6pt;font-size:8.5pt;color:#555;text-align:right}
+}
+
+@media (max-width:820px){
+  nav.links{display:none}
+  .ring{margin-left:0}
+  .tools{margin-left:0;width:100%;padding-bottom:10px}
+  .q{grid-template-columns:22px 1fr}
+  .q .mk{grid-column:2;text-align:left;padding:0}
+  .q .tf{grid-column:2}
+  .match{grid-template-columns:1fr 52px 1fr}
+  .tab{white-space:nowrap;padding:11px 8px;font-size:14px}
+  .tools{order:-1;width:100%;justify-content:flex-start;padding-bottom:8px}
+  .ihead{gap:14px}.ring{width:100%}
+  .node{padding:9px 10px;font-size:14px}
+  .score{margin-left:0;width:100%}
+}
+@media (max-width:560px){.wrap{padding:0 14px}.brand span{display:none}.inum{font-size:54px}.blank{min-width:120px}}
+</style>
+<script>try{var th=localStorage.getItem('bacf-theme');if(th==='dark'||(!th&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html">
+      <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--ink)"/><path d="M8 36 C 16 14, 24 14, 32 32 S 48 50, 56 28" fill="none" stroke="var(--bg)" stroke-width="5.5" stroke-linecap="round"/><circle cx="20" cy="21" r="6.5" fill="var(--acc)"/></svg>
+      <div><b id="uBrand"></b><span id="uBrandSub"></span></div>
+    </a>
+    <nav class="links">
+      <!-- LINK-uri din antet -->
+      <a href="test-complet.html" id="uN1"></a><a href="din-examene.html" id="uN2"></a><a href="formule.html" id="uN3"></a>
+    </nav>
+    <div class="langs" id="langs" role="group" aria-label="Language"></div>
+    <button class="icon-btn" id="themeBtn" aria-label="Tema"></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- LINK: înapoi la lista itemilor de pe pagina de start -->
+  <a class="crumb" href="index.html#itemi">← <span id="uBack"></span></a>
+  <div class="ihead">
+    <div class="inum">11</div>
+    <div><h1 id="uTitle"></h1><div class="imeta" id="uMeta"></div></div>
+    <div class="ring" title="">
+      <svg width="54" height="54" viewBox="0 0 54 54"><circle cx="27" cy="27" r="22" fill="none" stroke="var(--soft)" stroke-width="6"/><circle id="ringArc" cx="27" cy="27" r="22" fill="none" stroke="var(--acc)" stroke-width="6" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="138.2"/></svg>
+      <div><b id="ringVal">0/50</b><small id="uProg"></small><br><button id="resetBtn"></button></div>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" data-t="ex" id="uT1"></button>
+    <button class="tab" data-t="test" id="uT2"></button>
+    <button class="tab" data-t="real" id="uT3"></button>
+    <button class="tab" data-t="th" id="uT4"></button>
+    <div class="tools">
+      <button class="pill" id="printBtn">⎙ <span id="uPrint"></span></button>
+      <button class="pill" id="teachBtn">👁 <span id="uTeach"></span></button>
+    </div>
+  </div>
+
+  <section id="view"></section>
+
+  <div class="inav">
+    <!-- LINK: itemul anterior / următor -->
+    <a class="prev" href="item-10.html" data-l="10" data-ro="Problemă: legi de conservare" data-ru="Задача: законы сохранения" data-en="Problem: conservation laws"><small></small><b></b></a>
+    <span></span>
+  </div>
+
+  <footer>
+    <span>© 2026 · <span id="uAut"></span> <b>Godovaniuc Sergiu, Godovaniuc Ana</b></span>
+    <span><span id="uLic"></span> <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></span>
+  </footer>
+</main>
+<div id="print"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   MOTOR „calc” — probleme numerice (itemii 5–11)
+   Fiecare item definește GENS = {cheie: function(p){…}} și OFFICIAL = [{s, g, p}].
+   Un generator primește parametri (p) sau îi alege singur și întoarce:
+   {pts, text:{ro,ru,en}, fig:function(){svg}, ans:{v, u:[[eticheta, multiplicator]…], k:indexul unității corecte},
+    steps:[{f:'formulă HTML', p:puncte, d:{ro,ru,en}}]}
+   ========================================================= */
+var C={h:6.63e-34,e:1.6e-19,c:3e8,me:9.11e-31,ke:9e9,R:8.31,g:10,e0:8.85e-12};
+function L3(ro,ru,en){return {ro:ro,ru:ru,en:en||ro}}
+function rint(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function rpick(a){return a[Math.floor(Math.random()*a.length)]}
+function rstep(a,b,s){var n=Math.round((b-a)/s);return +(a+s*rint(0,n)).toFixed(6)}
+function dsep(s){s=String(s);return (typeof lang!=='undefined'&&lang==='en')?s:s.replace('.',',')}
+/* număr pentru afișare: s cifre semnificative; notație științifică pentru valori foarte mari/mici */
+function fmt(x,s){
+  s=s||3; if(x===0)return '0'; var a=Math.abs(x);
+  if(a>=1e5||a<1e-3){var e=Math.floor(Math.log10(a)),m=+(x/Math.pow(10,e)).toPrecision(s);if(Math.abs(m)>=10){m=+(m/10).toPrecision(s);e++}
+    return dsep(m)+'·10<sup>'+(e<0?'−'+(-e):e)+'</sup>'}
+  return dsep(+x.toPrecision(s)).replace('-','−');
+}
+/* vectori: litera urmată de U+20D7 → săgeată deasupra (afișare corectă în orice font) */
+function vecfix(h){return String(h).replace(/([A-Za-zα-ω])\u20D7/g,'<span class="vc">$1</span>')}
+function fr(a,b){return '<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>'}
+function v_(x,sub){return '<i>'+x+'</i>'+(sub!=null?'<sub>'+sub+'</sub>':'')}
+/* textul răspunsului: „2,5 V” */
+function ansText(pb){var u=pb.ans.u[pb.ans.k];return fmt(pb.ans.v/u[1],pb.ans.sig||3)+' '+uLab(u[0])}
+function uLab(u){return typeof u==='string'?u:u[lang]||u.ro}
+/* citește răspunsul elevului: „2,5”, „1,6e15”, „1,6·10^15”, „1.6*10^-19” */
+function parseNum(s){
+  s=String(s||'').trim().replace(/\s/g,'').replace(/−/g,'-').replace(/,/g,'.');
+  s=s.replace(/(\d)(?:·|\*|x|×)10\^?\(?([+-]?\d+)\)?/i,'$1e$2');
+  if(!/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(s))return NaN;
+  return parseFloat(s);
+}
+function near(a,b,tol){if(b===0)return Math.abs(a)<1e-9;return Math.abs(a-b)<=Math.abs(b)*(tol||0.03)}
+
+/* ---------- desene SVG ---------- */
+var SV={ink:'currentColor'};
+function svgWrap(w,h,body,label,sc){return '<svg class="figsvg" viewBox="0 0 '+w+' '+h+'" width="'+Math.round(w*(sc||1))+'" role="img" aria-label="'+(label||'')+'">'+body+'</svg>'}
+function arrowDefs(id){return '<defs><marker id="'+id+'" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>'}
+/* grafic: axe + polilinie; opt={W,H,xmax,ymin,ymax,xl,yl,pts:[[x,y]..],xt:[..],yt:[..],dash:[[x,y]..]} */
+function plot(o){
+  var W=o.W||300,H=o.H||190,L=46,B=30,T=18,Rr=20,pw=W-L-Rr,ph=H-T-B,
+      ymin=Math.min(0,o.ymin),ymax=Math.max(0,o.ymax),
+      X=function(x){return L+pw*x/o.xmax},Y=function(y){return T+ph*(ymax-y)/(ymax-ymin)};
+  var id='ar'+Math.random().toString(36).slice(2,7),s=arrowDefs(id);
+  s+='<line x1="'+L+'" y1="'+Y(0)+'" x2="'+(W-6)+'" y2="'+Y(0)+'" stroke="currentColor" stroke-width="1.4" marker-end="url(#'+id+')"/>';
+  s+='<line x1="'+L+'" y1="'+(H-B+8)+'" x2="'+L+'" y2="6" stroke="currentColor" stroke-width="1.4" marker-end="url(#'+id+')"/>';
+  s+='<text x="'+(W-8)+'" y="'+(Y(0)+16)+'" font-size="12" text-anchor="end" font-style="italic">'+o.xl+'</text>';
+  s+='<text x="'+(L+8)+'" y="14" font-size="12" font-style="italic">'+o.yl+'</text>';
+  s+='<text x="'+(L-6)+'" y="'+(Y(0)+14)+'" font-size="11" text-anchor="end">0</text>';
+  (o.xt||[]).forEach(function(x){s+='<line x1="'+X(x)+'" y1="'+(Y(0)-3)+'" x2="'+X(x)+'" y2="'+(Y(0)+3)+'" stroke="currentColor"/><text x="'+X(x)+'" y="'+(Y(0)+15)+'" font-size="11" text-anchor="middle">'+dsep(x)+'</text>'});
+  (o.yt||[]).forEach(function(y){s+='<line x1="'+(L-3)+'" y1="'+Y(y)+'" x2="'+(L+3)+'" y2="'+Y(y)+'" stroke="currentColor"/><text x="'+(L-6)+'" y="'+(Y(y)+4)+'" font-size="11" text-anchor="end">'+dsep(y).replace('-','−')+'</text>'});
+  (o.dash||[]).forEach(function(p){s+='<path d="M'+L+' '+Y(p[1])+' H'+X(p[0])+' V'+Y(0)+'" fill="none" stroke="currentColor" stroke-dasharray="3 3" opacity=".6"/>'});
+  s+='<polyline points="'+o.pts.map(function(p){return X(p[0])+','+Y(p[1])}).join(' ')+'" fill="none" stroke="var(--acc)" stroke-width="2.6" stroke-linejoin="round"/>';
+  (o.labels||[]).forEach(function(l){s+='<text x="'+X(l[0])+'" y="'+(Y(0)+(l[2]||-6))+'" font-size="12" font-style="italic" text-anchor="middle">'+l[1]+'</text>'});
+  return svgWrap(W,H,s,'graph',1.2);
+}
+/* rezistor orizontal centrat în (x,y) */
+function res(x,y,lab,w){w=w||46;return '<line x1="'+(x-w/2-14)+'" y1="'+y+'" x2="'+(x-w/2)+'" y2="'+y+'" stroke="currentColor" stroke-width="1.6"/><rect x="'+(x-w/2)+'" y="'+(y-8)+'" width="'+w+'" height="16" fill="var(--paper)" stroke="currentColor" stroke-width="1.6"/><line x1="'+(x+w/2)+'" y1="'+y+'" x2="'+(x+w/2+14)+'" y2="'+y+'" stroke="currentColor" stroke-width="1.6"/><text x="'+x+'" y="'+(y-13)+'" font-size="13" text-anchor="middle" font-style="italic">'+lab+'</text>'}
+function cell(x,y,lab){return '<line x1="'+(x-6)+'" y1="'+(y-14)+'" x2="'+(x-6)+'" y2="'+(y+14)+'" stroke="currentColor" stroke-width="1.6"/><line x1="'+(x+4)+'" y1="'+(y-7)+'" x2="'+(x+4)+'" y2="'+(y+7)+'" stroke="currentColor" stroke-width="3"/><text x="'+x+'" y="'+(y+30)+'" font-size="13" text-anchor="middle" font-style="italic">'+lab+'</text>'}
+function meter(x,y,l){return '<circle cx="'+x+'" cy="'+y+'" r="13" fill="var(--paper)" stroke="currentColor" stroke-width="1.6"/><text x="'+x+'" y="'+(y+5)+'" font-size="13" text-anchor="middle" font-style="italic" font-weight="700">'+l+'</text>'}
+function wire(d){return '<path d="'+d+'" fill="none" stroke="currentColor" stroke-width="1.6"/>'}
+function dot(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="3" fill="currentColor"/>'}
+
+/* ---------- starea unei probleme ---------- */
+function newProb(g,p){var pb=GENS[g](p||null);pb.g=g;return {pb:pb,val:'',unit:pb.ans.k,val2:'',unit2:pb.ans2?pb.ans2.k:0,ch:-1,done:false,shown:false,ok:null,ok2:null,cok:null,self:{}}}
+function ansText2(pb){var u=pb.ans2.u[pb.ans2.k];return fmt(pb.ans2.v/u[1],pb.ans2.sig||3)+' '+uLab(u[0])}
+/* punctajul după barem: pașii „principali” se acordă dacă răspunsul principal e corect;
+   k:'a2' — dacă al doilea răspuns e corect; k:'ch' — dacă alegerea e corectă; man:true — doar prin bifă (desene) */
+function calcScore(st){var pb=st.pb,sum=0;pb.steps.forEach(function(s,j){
+  if(s.k==='a2'){if(st.ok2)sum+=s.p}else if(s.k==='ch'){if(st.cok)sum+=s.p}
+  else if(s.man){if(st.self[j])sum+=s.p}else if(st.ok||st.self[j])sum+=s.p});return sum}
+function autoMax(pb){return pb.steps.reduce(function(a,s){return a+(s.man?0:s.p)},0)}
+function randGen(){var keys=Object.keys(GENS);var w=keys.map(function(k){return GENS[k].w||1});var t=w.reduce(function(a,b){return a+b},0),r=Math.random()*t;
+  for(var i=0;i<keys.length;i++){r-=w[i];if(r<=0)return keys[i]}return keys[0]}
+function calcNewEx(){S.ex=newProb(randGen())}
+function calcNewTest(){S.test={list:[0,1,2,3,4].map(function(){return newProb(randGen())}),done:false,t0:Date.now()}}
+function calcNewReal(src){
+  var avail=OFFICIAL.map(function(o){return o.s});
+  src=src||(S.real&&S.real.src)||avail[0];
+  var o=OFFICIAL.filter(function(x){return x.s===src})[0]||OFFICIAL[0];
+  S.real=newProb(o.g,o.p);S.real.src=o.s;
+}
+
+/* ---------- afișarea unei probleme ---------- */
+function probHTML(st,mode,idx){
+  var pb=st.pb,rev=st.done||st.shown,pre=mode==='test'?'<span class="pn">'+(idx+1)+'</span>':'';
+  var h='<div class="prob" data-i="'+(idx||0)+'">'+pre+'<div class="ptext">'+vecfix(pb.text[lang])+'</div>';
+  if(pb.fig)h+='<div class="fig">'+pb.fig()+'</div>';
+  if(pb.ans2){h+='<div class="ansrow"><label>'+pb.ans2.lab[lang]+'</label><input class="numin numin2'+(st.ok2===true?' ok':st.ok2===false?' no':'')+'" data-i="'+(idx||0)+'" inputmode="decimal" value="'+esc(st.val2)+'" '+(rev?'disabled':'')+' placeholder="'+u('numPh')+'" autocomplete="off">';
+    h+='<select class="unitsel unitsel2" data-i="'+(idx||0)+'" '+(rev?'disabled':'')+'>'+pb.ans2.u.map(function(x,i){return '<option value="'+i+'"'+(i===st.unit2?' selected':'')+'>'+uLab(x[0])+'</option>'}).join('')+'</select>';
+    if(teach&&!rev)h+='<span class="key">= '+ansText2(pb)+'</span>';
+    if(st.done&&!st.shown)h+='<span class="mk2">'+(st.ok2?'<span class="key">✓</span>':'<span style="color:var(--bad)">✗ '+u('correct')+' <b>'+ansText2(pb)+'</b></span>')+'</span>';
+    h+='</div>'}
+  h+='<div class="ansrow"><label>'+(pb.ans.lab?pb.ans.lab[lang]:u('answer'))+'</label><input class="numin numin1'+(st.ok===true?' ok':st.ok===false?' no':'')+'" data-i="'+(idx||0)+'" inputmode="decimal" value="'+esc(st.val)+'" '+(rev?'disabled':'')+' placeholder="'+u('numPh')+'" autocomplete="off">';
+  h+='<select class="unitsel unitsel1" data-i="'+(idx||0)+'" '+(rev?'disabled':'')+'>'+pb.ans.u.map(function(x,i){return '<option value="'+i+'"'+(i===st.unit?' selected':'')+'>'+uLab(x[0])+'</option>'}).join('')+'</select>';
+  if(teach&&!rev)h+='<span class="key">= '+ansText(pb)+'</span>';
+  if(st.done&&!st.shown)h+='<span class="mk2">'+(st.ok?'<span class="key">✓</span>':'<span style="color:var(--bad)">✗ '+u('correct')+' <b>'+ansText(pb)+'</b></span>')+'</span>';
+  h+='</div>';
+  if(pb.choice){h+='<div class="ansrow"><label>'+pb.choice.q[lang]+'</label><select class="chsel" data-i="'+(idx||0)+'" '+(rev?'disabled':'')+'><option value="-1">—</option>'+pb.choice.o.map(function(o,i){return '<option value="'+i+'"'+(i===st.ch?' selected':'')+'>'+o[lang]+'</option>'}).join('')+'</select>';
+    if(teach&&!rev)h+='<span class="key">'+pb.choice.o[pb.choice.k][lang]+'</span>';
+    if(st.done&&!st.shown)h+='<span class="mk2">'+(st.cok?'<span class="key">✓</span>':'<span style="color:var(--bad)">✗ '+u('correct')+' <b>'+pb.choice.o[pb.choice.k][lang]+'</b></span>')+'</span>';
+    h+='</div>'}
+  if(pb.partA)h+='<p class="note" style="padding:8px 0 0">'+pb.partA[lang]+'</p>';
+  if(rev)h+=stepsHTML(st,mode,idx||0);
+  return h+'</div>';
+}
+function stepsHTML(st,mode,idx){
+  var pb=st.pb,self=mode!=='test'&&mode!=='th'&&pb.steps.some(function(s){return s.man||(!st.ok&&!s.k)});
+  var h='<div class="steps"><div class="steps-h">'+u('solution')+(self?' · <span>'+u('selfHint')+'</span>':'')+'</div><ol>';
+  pb.steps.forEach(function(s,j){
+    var box=mode!=='test'&&mode!=='th'&&(s.man||(!st.ok&&!s.k)),
+        chk=mode==='th'?true:s.k==='a2'?st.ok2:s.k==='ch'?st.cok:s.man?st.self[j]:(st.ok||st.self[j]);
+    h+='<li>'+(box?'<label class="sc"><input type="checkbox" data-step="'+j+'" data-i="'+idx+'"'+(st.self[j]?' checked':'')+'>':'<span class="sc">')+
+      '<span class="f">'+(/<svg/.test(typeof s.f==='function'?s.f():s.f)?(typeof s.f==='function'?s.f():s.f):vecfix(typeof s.f==='function'?s.f():s.f))+'</span><span class="d">'+(s.d?s.d[lang]:'')+'</span><span class="sp">'+(chk?'<b>'+s.p+'</b>':s.p)+' '+u('pts')+'</span>'+(box?'</label>':'</span>')+'</li>'});
+  h+='</ol>';
+  if(self)h+='<div class="selfsum">'+u('selfScore')+': <b>'+calcScore(st)+'</b> / '+pb.pts+' '+u('pts')+'</div>';
+  return h+'</div>';
+}
+function calcSheet(st,mode){
+  var h='<div class="sheet" data-mode="'+mode+'"><div class="sheet-h"><span class="task">'+u('item')+' '+ITEM.n+' · '+st.pb.pts+' '+u('pts')+'</span>'+(mode==='real'?'<span class="src">'+SRC[st.src][lang]+'</span>':'')+'</div>';
+  h+='<div class="sheet-b">'+probHTML(st,mode,0)+'</div>';
+  if(st.shown&&!st.done)h+='<p class="note">'+u('locked')+'</p>';
+  h+='<div class="actions"><button class="btn solid" data-act="ccheck" '+(st.done||st.shown?'disabled':'')+'>'+u('check')+'</button>';
+  h+='<button class="btn" data-act="cshow" '+(st.done||st.shown?'disabled':'')+'>'+u('show')+'</button>';
+  h+='<button class="btn" data-act="cnew">'+u('next')+'</button>';
+  if(mode==='real')h+='<select class="sess" data-act="csess" style="margin:0">'+OFFICIAL.map(function(o){return '<option value="'+o.s+'"'+(o.s===st.src?' selected':'')+'>'+SRC[o.s][lang]+'</option>'}).join('')+'</select>';
+  if(st.done&&!st.shown)h+='<span class="score">'+calcScore(st)+' <small>/ '+st.pb.pts+' '+u('pts')+'</small></span>';
+  return h+'</div></div>';
+}
+function calcTest(){
+  var T=S.test,h='<p class="note" style="padding:0 0 12px">'+u('testIntroC')+' <span class="timer" id="timer"></span></p><div class="sheet" data-mode="test"><div class="sheet-b">';
+  T.list.forEach(function(st,i){h+=probHTML(st,'test',i)});
+  h+='</div><div class="actions"><button class="btn solid" data-act="cfinish" '+(T.done?'disabled':'')+'>'+u('finish')+'</button><button class="btn" data-act="cnewtest">'+u('again')+'</button>';
+  if(T.done){var got=0,max=0;T.list.forEach(function(s){max+=autoMax(s.pb);got+=calcScore(s)});h+='<span class="score">'+u('result')+': '+got+' <small>/ '+max+' '+u('pts')+'</small></span>'}
+  return h+'</div></div>';
+}
+function calcCheck(st){
+  var x=parseNum(st.val);if(isNaN(x))return false;
+  var pb=st.pb,mult=pb.ans.u[st.unit][1];
+  if(pb.ans2){var y=parseNum(st.val2);if(isNaN(y))return false;st.ok2=near(y*pb.ans2.u[st.unit2][1],pb.ans2.v,pb.ans2.tol||0.03)}
+  if(pb.choice){if(st.ch<0)return false;st.cok=st.ch===pb.choice.k}
+  var got=x*mult;st.ok=pb.ans.abs?near(Math.abs(got),Math.abs(pb.ans.v),pb.ans.tol||0.03):near(got,pb.ans.v,pb.ans.tol||0.03);st.done=true;return true;
+}
+function calcBind(v){
+  v.querySelectorAll('.numin').forEach(function(inp){inp.oninput=function(){var st=calcState(inp);if(inp.classList.contains('numin2'))st.val2=inp.value;else st.val=inp.value};
+    inp.onkeydown=function(e){if(e.key==='Enter'){var b=v.querySelector('[data-act=ccheck],[data-act=cfinish]');if(b&&!b.disabled)b.click()}}});
+  v.querySelectorAll('.unitsel').forEach(function(s){s.onchange=function(){var st=calcState(s);if(s.classList.contains('unitsel2'))st.unit2=+s.value;else st.unit=+s.value}});
+  v.querySelectorAll('.chsel').forEach(function(s){s.onchange=function(){calcState(s).ch=+s.value}});
+  v.querySelectorAll('input[data-step]').forEach(function(c){c.onchange=function(){calcState(c).self[+c.dataset.step]=c.checked;render()}});
+}
+function calcState(el){var mode=el.closest('[data-mode]').dataset.mode;return mode==='test'?S.test.list[+el.dataset.i]:stateOf(mode)}
+function calcAct(act,mode,b){
+  var st=stateOf(mode);
+  if(act==='ccheck'){if(!calcCheck(st)){toast(u('numBad'));return}if(st.ok)addProg(1);render()}
+  else if(act==='cshow'){st.shown=true;render()}
+  else if(act==='cnew'){if(mode==='ex')calcNewEx();else{var l=OFFICIAL.map(function(o){return o.s}),i=l.indexOf(st.src);calcNewReal(l[(i+1)%l.length])}render()}
+  else if(act==='cfinish'){var bad=S.test.list.some(function(s){return isNaN(parseNum(s.val))||(s.pb.ans2&&isNaN(parseNum(s.val2)))||(s.pb.choice&&s.ch<0)});if(bad){toast(u('numBad'));return}
+    var c=0;S.test.list.forEach(function(s){calcCheck(s);if(s.ok)c++});S.test.done=true;addProg(c);render()}
+  else if(act==='cnewtest'){calcNewTest();render()}
+}
+/* fișa de tipar: 6 probleme + spațiu de rezolvare, apoi răspunsurile */
+function calcPrint(){
+  var list=[];for(var i=0;i<(ITEM.printN||6);i++)list.push(GENS[randGen()](null));
+  var h='<div class="ph"><span>BAC Fizică · '+u('item')+' '+ITEM.n+' · '+ITEM.title[lang]+'</span><span>'+list[0].pts+' '+u('pts')+'</span></div>';
+  h+='<h2>'+u('sheetT')+' — '+ITEM.title[lang]+'</h2><div class="who"><span>'+u('name')+':</span><span style="flex:.4">'+u('cls')+':</span><span style="flex:.5">'+u('date')+':</span></div>';
+  list.forEach(function(pb,i){h+='<div class="set pprob"><div class="h">'+(i+1)+'.</div><div class="pt">'+pb.text[lang]+'</div>'+(pb.fig?'<div class="pfig">'+pb.fig()+'</div>':'')+'<div class="lines"><div></div><div></div><div></div></div><div class="pans">'+u('answer')+' ____________________</div></div>'});
+  h+='<div class="keyp"><h2>'+u('keyT')+'</h2>';
+  list.forEach(function(pb,i){var fin=pb.steps.filter(function(s){return s.d&&s.d.ro==='formula finală'})[0]||pb.steps[pb.steps.length-2];
+    h+='<div class="kk"><b>'+(i+1)+'.</b> '+(pb.ans2?pb.ans2.lab[lang]+' '+ansText2(pb)+'; ':'')+(typeof fin.f==='function'?fin.f():fin.f)+' <b>= '+ansText(pb)+'</b>'+(pb.choice?'; '+pb.choice.o[pb.choice.k][lang]:'')+'</div>'});
+  h+='<div class="foot">BAC Fizică · '+u('aut')+' Godovaniuc Sergiu, Godovaniuc Ana · CC BY-NC-SA 4.0</div></div>';
+  $('print').innerHTML=h;
+}
+/* teorie pentru itemii de calcul: text + formulele folosite de generatoare */
+function calcTheory(){
+  var h='<div class="theory"><div class="card">'+(THEORY[lang]||THEORY.ro)+'</div>';
+  h+='<div class="card"><h2>'+u('example')+'</h2>';
+  var st=newProb(OFFICIAL[0].g,OFFICIAL[0].p);st.shown=true;st.ok=true;
+  h+='<div class="sheet-b" style="padding:0">'+probHTML(st,'th',0).replace('class="prob"','class="prob" style="border:0"')+'</div><p class="note" style="padding:6px 0 0">'+SRC[OFFICIAL[0].s][lang]+'</p></div>';
+  return h+'</div>';
+}
+
+</script>
+<script>
+/* ======================= DATELE ITEMULUI ======================= */
+/* ITEMUL 11 · Problemă: câmpuri, optică, gaze (11 p) */
+var ITEM={n:11,type:'calc',printN:6,points:11,
+title:{ro:'Problemă: câmpuri, optică, gaze',ru:'Задача: поля, оптика, газы',en:'Problem: fields, optics, gases'},
+part:{ro:'Partea a III-a',ru:'Часть III',en:'Part III'},domains:['opt','el','term']};
+function A11(pb){return {f:function(){return ansText(pb)},p:2,d:L3('valoarea numerică 1 p, unitatea 1 p','числовое значение 1 б, единица 1 б','value 1 pt, unit 1 pt')}}
+var FIN=L3('formula finală','итоговая формула','final formula');
+function Ulam(){return [[L3('nm','нм'),1e-9],[L3('μm','мкм'),1e-6],[L3('m','м'),1]]}
+function Ur(){return [[L3('mm','мм'),1e-3],[L3('cm','см'),1e-2],[L3('m','м'),1]]}
+function gratingFig(mover){
+  var s='',id='gr'+Math.random().toString(36).slice(2,6);s+=arrowDefs(id);
+  s+='<line x1="10" y1="80" x2="70" y2="80" stroke="var(--d-term)" stroke-width="2.4"/><text x="12" y="70" font-size="12">laser</text>';
+  s+='<line x1="80" y1="30" x2="80" y2="130" stroke="currentColor" stroke-width="2" stroke-dasharray="2 3"/>';
+  s+='<line x1="250" y1="20" x2="250" y2="140" stroke="currentColor" stroke-width="3"/>';
+  s+='<path d="M80 80 L250 80 M80 80 L250 45 M80 80 L250 115" stroke="var(--d-term)" stroke-width="1.2" opacity=".7" fill="none"/>';
+  s+='<circle cx="250" cy="45" r="3" fill="var(--d-term)"/><circle cx="250" cy="80" r="3" fill="var(--d-term)"/><circle cx="250" cy="115" r="3" fill="var(--d-term)"/>';
+  s+='<line x1="80" y1="150" x2="250" y2="150" stroke="currentColor" marker-end="url(#'+id+')" marker-start="url(#'+id+')"/><text x="165" y="146" font-size="13" text-anchor="middle" font-style="italic">x</text>';
+  var mx=mover==='screen'?250:80;
+  s+='<line x1="'+(mx-18)+'" y1="18" x2="'+(mx+18)+'" y2="18" stroke="var(--acc)" stroke-width="2" marker-end="url(#'+id+')" marker-start="url(#'+id+')" style="color:var(--acc)"/><text x="'+mx+'" y="12" font-size="12" text-anchor="middle" font-style="italic" fill="var(--acc)">v⃗ ?</text>';
+  return svgWrap(280,165,s,'grating',1.2)}
+var GENS={
+/* rețeaua (sau ecranul) se deplasează; maximul de ordinul 1 revine în același loc */
+grating:function(p){
+  if(!p){var l1=rpick([0.40,0.45,0.50,0.55,0.60,0.65,0.70]),x=rpick([2,2.4,3,4,5]),v=rpick([10,20,25,40,50]),t=rpick([5,10,15,20,30]),dx=v*1e-3*t,sg=rpick([1,-1]);
+    if(x+sg*dx<0.5)sg=1;p={l1:l1,x:x,v:v,t:t,sg:sg,mover:rpick(['grating','screen']),ask:rpick(['l2','l2','t'])};p.l2=+(l1*x/(x+sg*dx)).toFixed(3)}
+  var x2=p.ask==='t'?p.x*p.l1/p.l2:p.x+p.sg*p.v*1e-3*p.t,l2=p.ask==='t'?p.l2:p.l1*p.x/x2,away=x2>p.x,t=Math.abs(x2-p.x)/(p.v*1e-3);
+  var who=p.mover==='screen'?L3('ecranul','экран','the screen'):L3('rețeaua','решётка','the grating');
+  var rel=p.ask==='t'?'':(away?' (λ₂ < λ₁)':' (λ₂ > λ₁)');
+  var pb={pts:11,fig:function(){return gratingFig(p.mover)},
+    text:{ro:'Pe o rețea de difracție este incidentă normal o rază laser cu lungimea de undă '+v_('λ','1')+' = '+fmt(p.l1,3)+' μm, astfel că pe un ecran plasat la distanța '+v_('x')+' = '+fmt(p.x,3)+' m se obțin maxime de difracție. '+(p.ask==='t'?'Lungimea de undă a fost schimbată la '+v_('λ','2')+' = '+fmt(p.l2*1000,3)+' nm':'Lungimea de undă a radiației a fost schimbată la '+v_('λ','2')+rel)+', iar '+who.ro+' a fost deplasat'+(p.mover==='screen'?'':'ă')+' uniform cu viteza '+v_('v')+' = '+fmt(p.v,3)+' mm/s de-a lungul razei incidente'+(p.ask==='t'?', astfel că maximul de ordinul 1 a revenit la poziția inițială. Cât timp s-a deplasat '+who.ro+'?':'. După '+v_('t')+' = '+fmt(p.t,3)+' s maximul de ordinul 1 a revenit la poziția inițială. Determinați lungimea de undă '+v_('λ','2')+'.')+' Identificați dacă '+who.ro+' s-a apropiat sau s-a îndepărtat de '+(p.mover==='screen'?'rețea':'ecran')+'. Se consideră aproximația unghiurilor mici.',
+          ru:'На дифракционную решётку нормально падает луч лазера с длиной волны '+v_('λ','1')+' = '+fmt(p.l1,3)+' мкм, и на экране на расстоянии '+v_('x')+' = '+fmt(p.x,3)+' м наблюдаются дифракционные максимумы. '+(p.ask==='t'?'Длину волны изменили на '+v_('λ','2')+' = '+fmt(p.l2*1000,3)+' нм':'Длину волны изменили на '+v_('λ','2')+rel)+', а '+who.ru+' равномерно перемещали со скоростью '+v_('v')+' = '+fmt(p.v,3)+' мм/с вдоль падающего луча'+(p.ask==='t'?', так что максимум первого порядка вернулся на прежнее место. Сколько времени перемещали '+(p.mover==='screen'?'экран':'решётку')+'?':'. Через '+v_('t')+' = '+fmt(p.t,3)+' с максимум первого порядка вернулся на прежнее место. Определите длину волны '+v_('λ','2')+'.')+' Укажите, приблизился или удалился '+who.ru+'. Углы считать малыми.',
+          en:'A laser beam of wavelength '+v_('λ','1')+' = '+fmt(p.l1,3)+' μm falls normally on a diffraction grating, giving maxima on a screen '+v_('x')+' = '+fmt(p.x,3)+' m away. '+(p.ask==='t'?'The wavelength is changed to '+v_('λ','2')+' = '+fmt(p.l2*1000,3)+' nm':'The wavelength is changed to '+v_('λ','2')+rel)+' and '+who.en+' is moved uniformly along the beam at '+v_('v')+' = '+fmt(p.v,3)+' mm/s'+(p.ask==='t'?', until the first-order maximum is back in its original place. For how long did '+who.en+' move?':'. After '+v_('t')+' = '+fmt(p.t,3)+' s the first-order maximum is back in its original place. Find '+v_('λ','2')+'.')+' State whether '+who.en+' moved closer or farther. Use the small-angle approximation.'},
+    ans:p.ask==='t'?{v:t,u:[[L3('s','с'),1],[L3('min','мин'),60]],k:0,sig:3}:{v:l2*1e-6,u:Ulam(),k:1,sig:2},
+    choice:{q:L3(who.ro.charAt(0).toUpperCase()+who.ro.slice(1)+':',who.ru.charAt(0).toUpperCase()+who.ru.slice(1)+':',who.en.charAt(0).toUpperCase()+who.en.slice(1)+':'),
+      o:[L3('s-a apropiat','приблизился','moved closer'),L3('s-a îndepărtat','удалился','moved farther')],k:away?1:0}};
+  pb.steps=[{f:'<i>d</i> sin <i>α</i><sub>1</sub> = <i>kλ</i><sub>1</sub>; <i>d</i> sin <i>α</i><sub>2</sub> = <i>kλ</i><sub>2</sub>',p:2,d:L3('formula rețelei pentru fiecare caz (câte 1 p)','формула решётки для каждого случая (по 1 б)','grating equation for each case (1 pt each)')},
+    {f:'sin <i>α</i> ≈ tg <i>α</i>',p:1,d:L3('unghiuri mici','малые углы','small angles')},
+    {f:'tg <i>α</i> = '+fr('<i>y</i>','<i>x</i>'),p:1,d:L3('expresia tangentei','выражение тангенса','tangent')},
+    {f:'<i>y</i><sub>1</sub> = <i>y</i><sub>2</sub> ⇒ <i>λ</i><sub>1</sub><i>x</i> = <i>λ</i><sub>2</sub><i>x</i><sub>2</sub>',p:1,d:L3('poziția maximului nu se schimbă','положение максимума не меняется','the maximum stays in place')},
+    {f:'<i>x</i><sub>2</sub> = <i>x</i> '+(away?'+':'−')+' Δ<i>x</i>',p:1,d:L3('noua distanță rețea–ecran','новое расстояние решётка–экран','new grating–screen distance')},
+    {f:'<i>v</i> = '+fr('Δ<i>x</i>','Δ<i>t</i>'),p:1,d:L3('viteza','скорость','speed')},
+    {f:p.ask==='t'?'Δ<i>t</i> = '+fr('<i>x</i>|<i>λ</i><sub>1</sub> − <i>λ</i><sub>2</sub>|','<i>λ</i><sub>2</sub><i>v</i>'):'<i>λ</i><sub>2</sub> = <i>λ</i><sub>1</sub>'+fr('<i>x</i>','<i>x</i> '+(away?'+':'−')+' <i>v</i>Δ<i>t</i>'),p:1,d:FIN},A11(pb),
+    {f:function(){return '<i>'+(away?{ro:'s-a îndepărtat',ru:'удалился',en:'moved farther'}[lang]:{ro:'s-a apropiat',ru:'приблизился',en:'moved closer'}[lang])+'</i>'},p:1,k:'ch',d:L3('sensul deplasării','направление перемещения','direction of motion')}];
+  return pb},
+/* filtru de viteze (câmpuri E ⟂ B), apoi doar câmpul magnetic */
+selector:function(p){
+  p=p||{E:rpick([100,120,160,200,250,400]),B:rpick([5,8,10,20,25]),part:'p'};
+  var m=1.67e-27,q=1.6e-19,v=p.E/(p.B*1e-3),r=m*v/(q*p.B*1e-3);
+  var pb={pts:11,ans:{v:r,u:Ur(),k:r<0.01?0:1,sig:3,lab:L3('b) Raza:','b) Радиус:','b) Radius:')},partA:PAforce,
+    text:{ro:'Un proton intră în câmpurile magnetic și electric omogene, reciproc perpendiculare, cu viteza perpendiculară pe <i>E⃗</i> și <i>B⃗</i>, și continuă să se miște rectiliniu uniform. Intensitatea câmpului electric este '+fmt(p.E,3)+' N/C, iar inducția câmpului magnetic '+fmt(p.B,3)+' mT. Masa protonului este 1,67·10<sup>−27</sup> kg.<br>a) Reprezentați forțele care acționează asupra protonului.<br>b) Determinați raza cercului pe care s-ar fi mișcat protonul în câmpul magnetic în lipsa câmpului electric, dacă ar intra cu aceeași viteză, perpendicular pe liniile de câmp.',
+          ru:'Протон влетает в однородные взаимно перпендикулярные электрическое и магнитное поля со скоростью, перпендикулярной <i>E⃗</i> и <i>B⃗</i>, и продолжает двигаться прямолинейно равномерно. Напряжённость электрического поля '+fmt(p.E,3)+' Н/Кл, индукция магнитного поля '+fmt(p.B,3)+' мТл. Масса протона 1,67·10<sup>−27</sup> кг.<br>a) Изобразите силы, действующие на протон.<br>b) Определите радиус окружности, по которой двигался бы протон в магнитном поле без электрического, влетев с той же скоростью перпендикулярно линиям индукции.',
+          en:'A proton enters uniform, mutually perpendicular electric and magnetic fields with a velocity perpendicular to <i>E⃗</i> and <i>B⃗</i>, and keeps moving in a straight line at constant speed. The electric field is '+fmt(p.E,3)+' N/C and the magnetic induction '+fmt(p.B,3)+' mT. The proton mass is 1.67·10<sup>−27</sup> kg.<br>a) Draw the forces acting on the proton.<br>b) Find the radius of the circle the proton would follow in the magnetic field alone, entering with the same velocity perpendicular to the field lines.'}};
+  pb.steps=[{f:'<span style="display:inline-block;width:200px">'+selFig()+'</span>',p:3,man:true,d:L3('a) forța electrică și forța Lorentz: egale și opuse (3 p)','a) электрическая сила и сила Лоренца: равны и противоположны (3 б)','a) electric force and Lorentz force: equal and opposite (3 pts)')},
+    {f:'<i>qE</i> = <i>qvB</i>',p:1,d:L3('mișcare uniformă: forțele se compensează','равномерное движение: силы скомпенсированы','uniform motion: the forces balance')},
+    {f:'<i>v</i> = '+fr('<i>E</i>','<i>B</i>'),p:1,d:L3('viteza protonului','скорость протона','proton speed')},
+    {f:'<i>F</i><sub>L</sub> = <i>qvB</i>',p:1,d:L3('forța Lorentz','сила Лоренца','Lorentz force')},
+    {f:'<i>ma</i><sub>c</sub> = <i>qvB</i>, <i>a</i><sub>c</sub> = '+fr('<i>v</i><sup>2</sup>','<i>r</i>'),p:2,d:L3('legea a II-a și accelerația centripetă (câte 1 p)','второй закон и центростремительное ускорение (по 1 б)','Newton’s 2nd law and centripetal acceleration (1 pt each)')},
+    {f:'<i>r</i> = '+fr('<i>mE</i>','<i>qB</i><sup>2</sup>'),p:1,d:FIN},A11(pb)];
+  return pb},
+/* particulă accelerată de tensiunea U, apoi în câmp magnetic */
+accel:function(p){
+  p=p||(Math.random()<.5?{part:'e',U:rpick([500,1000,2000,4000]),B:rpick([0.1,0.2,0.5,1])}:{part:'x',q:rpick([10,20,40]),m:rpick([0.01,0.02,0.04]),U:rpick([10,20,40,80]),B:rpick([0.2,0.5,1])});
+  var q=p.part==='e'?1.6e-19:p.q*1e-6,m=p.part==='e'?9.0e-31:p.m*1e-6,B=p.part==='e'?p.B*1e-3:p.B,v=Math.sqrt(2*q*p.U/m),r=m*v/(q*B);
+  var tx=p.part==='e'?{ro:'Un electron accelerat din stare de repaus la o diferență de potențial de '+fmt(p.U/1000,3)+' kV pătrunde într-un câmp magnetic omogen cu inducția '+fmt(p.B,3)+' mT, cu viteza perpendiculară pe liniile acestuia. Considerați masa electronului 9,0·10<sup>−31</sup> kg.<br>a) Indicați accelerația și forța ce acționează asupra electronului în câmpul magnetic.<br>b) Determinați raza traiectoriei descrise de electron.',
+      ru:'Электрон, ускоренный из состояния покоя разностью потенциалов '+fmt(p.U/1000,3)+' кВ, влетает в однородное магнитное поле с индукцией '+fmt(p.B,3)+' мТл перпендикулярно линиям индукции. Масса электрона 9,0·10<sup>−31</sup> кг.<br>a) Укажите ускорение и силу, действующие на электрон в магнитном поле.<br>b) Определите радиус траектории электрона.',
+      en:'An electron accelerated from rest through a potential difference of '+fmt(p.U/1000,3)+' kV enters a uniform magnetic field of '+fmt(p.B,3)+' mT perpendicular to the field lines. Take the electron mass as 9.0·10<sup>−31</sup> kg.<br>a) Show the acceleration and the force acting on the electron in the field.<br>b) Find the radius of its path.'}
+   :{ro:'O particulă încărcată, cu modulul sarcinii '+fmt(p.q,3)+' μC și masa '+fmt(p.m,3)+' mg, este accelerată din repaus de un câmp electric omogen la o diferență de potențial de '+fmt(p.U,3)+' V, apoi pătrunde într-un câmp magnetic omogen cu inducția '+fmt(p.B,3)+' T, unde descrie un semicerc.<br>a) Indicați semnul sarcinii și sensul inducției câmpului magnetic, după desenul din test.<br>b) Determinați raza semicercului descris de particulă.',
+      ru:'Заряженная частица с модулем заряда '+fmt(p.q,3)+' мкКл и массой '+fmt(p.m,3)+' мг ускоряется из покоя однородным электрическим полем, пройдя разность потенциалов '+fmt(p.U,3)+' В, затем влетает в однородное магнитное поле с индукцией '+fmt(p.B,3)+' Тл и описывает полуокружность.<br>a) Укажите знак заряда и направление индукции (по рисунку).<br>b) Определите радиус полуокружности.',
+      en:'A charged particle with charge magnitude '+fmt(p.q,3)+' μC and mass '+fmt(p.m,3)+' mg is accelerated from rest through a potential difference of '+fmt(p.U,3)+' V, then enters a uniform magnetic field of '+fmt(p.B,3)+' T where it describes a semicircle.<br>a) State the sign of the charge and the direction of the field (from the figure).<br>b) Find the radius of the semicircle.'};
+  var pb={pts:11,text:tx,ans:{v:r,u:Ur(),k:r<0.01?0:r<1?1:2,sig:2,lab:L3('b) Raza:','b) Радиус:','b) Radius:')},partA:PAforce};
+  pb.steps=[{f:p.part==='e'?'<i>F⃗</i><sub>L</sub> și <i>a⃗</i> ⟂ <i>v⃗</i>, spre centrul traiectoriei':'semnul sarcinii (regula mâinii stângi) și sensul <i>B⃗</i>',p:3,man:true,d:L3('a) după barem (3 p)','a) по критериям (3 б)','a) per marking scheme (3 pts)')},
+    {f:'<i>qU</i> = '+fr('<i>mv</i><sup>2</sup>','2'),p:1,d:L3('lucrul câmpului electric = energia cinetică','работа поля = кинетическая энергия','work of the field = kinetic energy')},
+    {f:'<i>v</i> = √('+fr('2<i>qU</i>','<i>m</i>')+')',p:1,d:L3('viteza la intrarea în câmpul magnetic','скорость на входе в магнитное поле','speed entering the magnetic field')},
+    {f:'<i>F</i><sub>L</sub> = <i>qvB</i>',p:1,d:L3('forța Lorentz','сила Лоренца','Lorentz force')},
+    {f:'<i>qvB</i> = '+fr('<i>mv</i><sup>2</sup>','<i>r</i>'),p:2,d:L3('forța Lorentz este forță centripetă (2 p)','сила Лоренца — центростремительная (2 б)','the Lorentz force is centripetal (2 pts)')},
+    {f:'<i>r</i> = '+fr('1','<i>B</i>')+'√('+fr('2<i>mU</i>','<i>q</i>')+')',p:1,d:FIN},A11(pb)];
+  return pb},
+/* piston în vid: căldura din condensator ridică pistonul; se cere h sau masa */
+piston:function(p){
+  if(!p){var ask=rpick(['h','m']);p=ask==='h'?{ask:'h',C:rpick([10,20,25,40,50]),U:rpick([100,150,200,300]),m:rpick([50,100,200,250])}:{ask:'m',C:rpick([10,20,30,40]),qm:rpick([2,3,4,5,6]),h:rpick([5,8,10,12,15,20])}}
+  var Q=p.ask==='h'?p.C*1e-6*p.U*p.U/2:Math.pow(p.qm*1e-3,2)/(2*p.C*1e-6),res=p.ask==='h'?2*Q/(5*p.m*1e-3*C.g):2*Q/(5*C.g*p.h*1e-2);
+  var pb={pts:11,
+    text:{ro:'Într-un cilindru vertical aflat în vid, închis la capătul de jos și dotat cu un piston'+(p.ask==='h'?' cu masa '+fmt(p.m,3)+' g':' mobil')+' la capătul de sus, se află un gaz ideal monoatomic. În cilindru se află un rezistor conectat la un condensator cu capacitatea de '+fmt(p.C,3)+' μF, inițial '+(p.ask==='h'?'încărcat până la tensiunea '+fmt(p.U,3)+' V':'încărcat cu sarcina '+fmt(p.qm,3)+' mC')+'. Căldura degajată pe rezistor a cauzat deplasarea pistonului în sus. Neglijând frecarea, pierderile de energie și capacitățile calorice ale vasului și rezistorului, determinați căldura degajată de rezistor și '+(p.ask==='h'?'înălțimea la care va urca pistonul':'masa pistonului, dacă acesta a urcat cu '+fmt(p.h,3)+' cm')+', dacă toată energia condensatorului s-a disipat pe rezistor. '+v_('g')+' = 10 m/s².',
+          ru:'В вертикальном цилиндре, находящемся в вакууме, закрытом снизу и снабжённом сверху '+(p.ask==='h'?'поршнем массой '+fmt(p.m,3)+' г':'подвижным поршнем')+', находится идеальный одноатомный газ. В цилиндре есть резистор, подключённый к конденсатору ёмкостью '+fmt(p.C,3)+' мкФ, '+(p.ask==='h'?'заряженному до напряжения '+fmt(p.U,3)+' В':'имеющему заряд '+fmt(p.qm,3)+' мКл')+'. Теплота, выделившаяся на резисторе, подняла поршень. Пренебрегая трением, потерями и теплоёмкостями, определите количество теплоты и '+(p.ask==='h'?'высоту подъёма поршня':'массу поршня, если он поднялся на '+fmt(p.h,3)+' см')+', если вся энергия конденсатора выделилась на резисторе. '+v_('g')+' = 10 м/с².',
+          en:'A vertical cylinder in a vacuum, closed at the bottom and fitted with '+(p.ask==='h'?'a '+fmt(p.m,3)+' g piston':'a movable piston')+' at the top, contains a monatomic ideal gas. A resistor inside is connected to a '+fmt(p.C,3)+' μF capacitor '+(p.ask==='h'?'charged to '+fmt(p.U,3)+' V':'holding a charge of '+fmt(p.qm,3)+' mC')+'. The heat released in the resistor pushes the piston up. Neglecting friction, losses and heat capacities, find the heat released and '+(p.ask==='h'?'the height the piston rises':'the piston mass, if it rose '+fmt(p.h,3)+' cm')+', assuming all the capacitor’s energy is dissipated. '+v_('g')+' = 10 m/s².'},
+    ans2:{v:Q,u:[[L3('mJ','мДж'),1e-3],[L3('J','Дж'),1]],k:1,sig:3,lab:L3('Căldura:','Теплота:','Heat:')},
+    ans:p.ask==='h'?{v:res,u:Ur(),k:1,sig:3,lab:L3('Înălțimea:','Высота:','Height:')}:{v:res,u:[[L3('g','г'),1e-3],[L3('kg','кг'),1]],k:res<1?0:1,sig:3,lab:L3('Masa:','Масса:','Mass:')}};
+  pb.steps=[{f:'<i>Q</i> = '+(p.ask==='h'?fr('<i>CU</i><sup>2</sup>','2'):fr('<i>q</i><sup>2</sup>','2<i>C</i>')),p:1,d:L3('cantitatea de căldură = energia condensatorului','теплота = энергия конденсатора','heat = capacitor energy')},
+    {f:function(){return '<i>Q</i> = '+ansText2(pb)},p:2,k:'a2',d:L3('răspunsul pentru căldură (valoare 1 p, unitate 1 p)','ответ для теплоты (число 1 б, единица 1 б)','answer for the heat (value 1 pt, unit 1 pt)')},
+    {f:'<i>L</i> = <i>mgh</i>',p:1,d:L3('lucrul gazului','работа газа','work of the gas')},
+    {f:'<i>Q</i> = <i>L</i> + Δ<i>U</i>',p:1,d:L3('principiul I al termodinamicii','первый закон термодинамики','first law')},
+    {f:'<i>L</i> = <i>p</i>Δ<i>V</i>',p:1,d:L3('lucrul gazului la p = const','работа газа при p = const','work at constant p')},
+    {f:'Δ<i>U</i> = '+fr('3','2')+'<i>νR</i>Δ<i>T</i>',p:1,d:L3('variația energiei interne','изменение внутренней энергии','change in internal energy')},
+    {f:'<i>p</i>Δ<i>V</i> = <i>νR</i>Δ<i>T</i> ⇒ <i>Q</i> = '+fr('5','2')+'<i>mgh</i>',p:1,d:L3('variația volumului prin variația temperaturii','изменение объёма через температуру','volume change via temperature')},
+    {f:p.ask==='h'?'<i>h</i> = '+fr('2<i>Q</i>','5<i>mg</i>'):'<i>m</i> = '+fr('2<i>Q</i>','5<i>gh</i>'),p:1,d:FIN},A11(pb)];
+  return pb}
+};
+var PAforce=L3('Partea a) se apreciază prin bifare, după ce vezi rezolvarea.','Часть a) оценивается отметкой после просмотра решения.','Part a) is scored by ticking after you see the solution.');
+function selFig(){var s='',id='sf'+Math.random().toString(36).slice(2,6);s+=arrowDefs(id);
+  [[25,20],[160,20],[25,120],[160,120],[25,70],[195,95]].forEach(function(c){s+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="4" fill="none" stroke="currentColor" opacity=".45"/><circle cx="'+c[0]+'" cy="'+c[1]+'" r="1" fill="currentColor" opacity=".45"/>'});
+  s+='<text x="180" y="18" font-size="12" font-style="italic">B⃗ ⊙</text>';
+  s+='<circle cx="95" cy="70" r="9" fill="var(--paper)" stroke="currentColor" stroke-width="1.6"/><text x="95" y="74" font-size="12" text-anchor="middle">+</text>';
+  s+='<g style="color:var(--acc)"><line x1="105" y1="70" x2="150" y2="70" stroke="currentColor" stroke-width="2" marker-end="url(#'+id+')"/><text x="152" y="66" font-size="13" font-style="italic" fill="currentColor">v⃗</text></g>';
+  s+='<g style="color:var(--d-el)"><line x1="95" y1="61" x2="95" y2="22" stroke="currentColor" stroke-width="2.2" marker-end="url(#'+id+')"/><text x="100" y="30" font-size="13" font-style="italic" fill="currentColor">F⃗<tspan font-size="9" dy="3">L</tspan></text></g>';
+  s+='<g style="color:var(--d-term)"><line x1="95" y1="79" x2="95" y2="118" stroke="currentColor" stroke-width="2.2" marker-end="url(#'+id+')"/><text x="100" y="116" font-size="13" font-style="italic" fill="currentColor">F⃗<tspan font-size="9" dy="3">e</tspan></text></g>';
+  s+='<text x="180" y="125" font-size="12" font-style="italic">E⃗ ↓</text>';
+  return svgWrap(215,140,s,'forces')}
+GENS.grating.w=2.5;
+var OFFICIAL=[
+{s:'sb26',g:'grating',p:{l1:0.70,x:2.4,v:20,t:30,sg:1,mover:'grating',ask:'l2'}},
+{s:'ss26',g:'grating',p:{l1:0.55,x:5.0,v:25,t:20,sg:1,mover:'screen',ask:'l2'}},
+{s:'pr26',g:'grating',p:{l1:0.40,x:2.4,v:40,t:10,sg:-1,mover:'grating',ask:'l2'}},
+{s:'es26-1',g:'grating',p:{l1:0.65,l2:0.50,x:2.0,v:20,sg:1,mover:'grating',ask:'t'}},
+{s:'es26-2',g:'selector',p:{E:160,B:10,part:'p'}},
+{s:'sb25',g:'piston',p:{ask:'h',C:25,U:200,m:100}},
+{s:'ss25',g:'piston',p:{ask:'m',C:30,qm:6,h:12}},
+{s:'pr25',g:'accel',p:{part:'x',q:20,m:0.01,U:40,B:0.5}},
+{s:'es25-2',g:'accel',p:{part:'e',U:2000,B:0.1}}
+];
+var THEORY={
+ro:'<h2>Cum se rezolvă itemul 11</h2><ul><li>11 p. La rețeaua de difracție 1 p e pentru sensul deplasării; la problemele cu desen, partea a) are 3 p.</li><li><b>Rețeaua de difracție:</b> <i>d</i> sin <i>α</i> = <i>kλ</i>; pentru unghiuri mici sin <i>α</i> ≈ tg <i>α</i> = <i>y</i>/<i>x</i>, deci <i>y</i> = <i>kλx</i>/<i>d</i>. Dacă maximul rămâne pe loc, <i>λ</i><sub>1</sub><i>x</i><sub>1</sub> = <i>λ</i><sub>2</sub><i>x</i><sub>2</sub>: la o lungime de undă mai mică distanța trebuie să crească (rețeaua sau ecranul se <b>îndepărtează</b>).</li><li><b>Particule în câmpuri:</b> accelerarea: <i>qU</i> = <i>mv</i><sup>2</sup>/2; în câmp magnetic <i>qvB</i> = <i>mv</i><sup>2</sup>/<i>r</i> ⇒ <i>r</i> = <i>mv</i>/(<i>qB</i>). Filtru de viteze: <i>qE</i> = <i>qvB</i> ⇒ <i>v</i> = <i>E</i>/<i>B</i>.</li><li><b>Piston în vid:</b> căldura = energia condensatorului (<i>CU</i><sup>2</sup>/2 sau <i>q</i><sup>2</sup>/2<i>C</i>), iar pentru gazul monoatomic la <i>p</i> = const <i>Q</i> = (5/2)<i>mgh</i>.</li></ul>',
+ru:'<h2>Как решать задание 11</h2><ul><li>11 б. В задаче с решёткой 1 б — за направление перемещения; в задачах с рисунком часть a) — 3 б.</li><li><b>Дифракционная решётка:</b> <i>d</i> sin <i>α</i> = <i>kλ</i>; при малых углах sin <i>α</i> ≈ tg <i>α</i> = <i>y</i>/<i>x</i>, т.е. <i>y</i> = <i>kλx</i>/<i>d</i>. Если максимум на месте, <i>λ</i><sub>1</sub><i>x</i><sub>1</sub> = <i>λ</i><sub>2</sub><i>x</i><sub>2</sub>: при меньшей длине волны расстояние должно расти (решётка или экран <b>удаляется</b>).</li><li><b>Частицы в полях:</b> разгон: <i>qU</i> = <i>mv</i><sup>2</sup>/2; в магнитном поле <i>qvB</i> = <i>mv</i><sup>2</sup>/<i>r</i> ⇒ <i>r</i> = <i>mv</i>/(<i>qB</i>). Фильтр скоростей: <i>qE</i> = <i>qvB</i> ⇒ <i>v</i> = <i>E</i>/<i>B</i>.</li><li><b>Поршень в вакууме:</b> теплота = энергия конденсатора, а для одноатомного газа при <i>p</i> = const <i>Q</i> = (5/2)<i>mgh</i>.</li></ul>',
+en:'<h2>How to solve item 11</h2><ul><li>11 pts. In the grating problem 1 pt is for the direction of motion; in problems with a drawing, part a) is worth 3 pts.</li><li><b>Diffraction grating:</b> <i>d</i> sin <i>α</i> = <i>kλ</i>; for small angles sin <i>α</i> ≈ tan <i>α</i> = <i>y</i>/<i>x</i>, so <i>y</i> = <i>kλx</i>/<i>d</i>. If the maximum stays put, <i>λ</i><sub>1</sub><i>x</i><sub>1</sub> = <i>λ</i><sub>2</sub><i>x</i><sub>2</sub>: a shorter wavelength needs a larger distance (the grating or screen moves <b>away</b>).</li><li><b>Particles in fields:</b> acceleration: <i>qU</i> = <i>mv</i><sup>2</sup>/2; in a magnetic field <i>qvB</i> = <i>mv</i><sup>2</sup>/<i>r</i> ⇒ <i>r</i> = <i>mv</i>/(<i>qB</i>). Velocity selector: <i>qE</i> = <i>qvB</i> ⇒ <i>v</i> = <i>E</i>/<i>B</i>.</li><li><b>Piston in a vacuum:</b> heat = capacitor energy, and for a monatomic gas at constant <i>p</i>, <i>Q</i> = (5/2)<i>mgh</i>.</li></ul>'
+};
+
+</script>
+<script>
+/* ======================= MOTORUL PAGINII DE ITEM =======================
+   Tipuri: fill (completare), match (corespondență), tf (adevărat/fals).
+   Progres: bacf-progress-<n> = răspunsuri corecte (max 50), citit și de pagina de start. */
+var U={
+  brand:{ro:'BAC Fizică',ru:'БАК Физика',en:'BAC Physics'}, brandSub:{ro:'profil real',ru:'реальный профиль',en:'science track'},
+  n1:{ro:'Test complet',ru:'Полный тест',en:'Full test'}, n2:{ro:'Examene anterioare',ru:'Прошлые экзамены',en:'Past exams'}, n3:{ro:'Formule',ru:'Формулы',en:'Formulas'},
+  back:{ro:'Toți itemii',ru:'Все задания',en:'All items'},
+  item:{ro:'Itemul',ru:'Задание',en:'Item'}, part1:{ro:'Partea I',ru:'Часть I',en:'Part I'},
+  pts:{ro:'p',ru:'б',en:'pts'},
+  prog:{ro:'răspunsuri corecte',ru:'верных ответов',en:'correct answers'}, reset:{ro:'resetează',ru:'сбросить',en:'reset'},
+  resetQ:{ro:'Ștergi progresul la acest item?',ru:'Сбросить прогресс по этому заданию?',en:'Reset your progress on this item?'},
+  t1:{ro:'Exersare',ru:'Тренировка',en:'Practice'}, t2:{ro:'Test · 10',ru:'Тест · 10',en:'Test · 10'}, t3:{ro:'Din examene',ru:'Из экзаменов',en:'From exams'}, t4:{ro:'Teorie',ru:'Теория',en:'Theory'},
+  print:{ro:'Fișă PDF',ru:'Лист PDF',en:'PDF sheet'}, teach:{ro:'Mod profesor',ru:'Режим учителя',en:'Teacher mode'},
+  check:{ro:'Verifică',ru:'Проверить',en:'Check'}, show:{ro:'Arată rezolvarea',ru:'Показать решение',en:'Show solution'},
+  next:{ro:'Variantă nouă →',ru:'Новый вариант →',en:'New variant →'},
+  finish:{ro:'Termină testul',ru:'Завершить тест',en:'Finish test'}, again:{ro:'Test nou',ru:'Новый тест',en:'New test'},
+  correct:{ro:'Răspuns așteptat:',ru:'Ожидаемый ответ:',en:'Expected answer:'}, also:{ro:'Se acceptă și:',ru:'Принимается также:',en:'Also accepted:'},
+  syn:{ro:'Am scris un sinonim corect',ru:'Я написал(а) верный синоним',en:'I wrote a correct synonym'},
+  locked:{ro:'Ai văzut rezolvarea: aceste răspunsuri nu se mai punctează. Treci la o variantă nouă.',ru:'Решение показано: эти ответы уже не засчитываются. Перейдите к новому варианту.',en:'You viewed the solution, so these answers no longer count. Move on to a new variant.'},
+  fillAll:{ro:'Completează toate răspunsurile.',ru:'Заполните все ответы.',en:'Answer every question first.'},
+  matchHint:{ro:'Apasă pe o mărime, apoi pe unitatea ei. Apasă din nou pe mărime ca să ștergi săgeata.',ru:'Нажмите на величину, затем на её единицу. Повторное нажатие на величину удаляет стрелку.',en:'Tap a quantity, then its unit. Tap the quantity again to remove the arrow.'},
+  extra:{ro:'O unitate este în plus.',ru:'Одна единица лишняя.',en:'One unit is left over.'},
+  sess:{ro:'Alege testul:',ru:'Выберите тест:',en:'Choose the paper:'},
+  testIntro:{ro:'10 întrebări alese la întâmplare. Răspunde la toate, apoi apasă „Termină testul”.',ru:'10 случайных вопросов. Ответьте на все и нажмите «Завершить тест».',en:'10 random questions. Answer them all, then press “Finish test”.'},
+  result:{ro:'Rezultat',ru:'Результат',en:'Result'},
+  saved:{ro:'+1 la progres',ru:'+1 к прогрессу',en:'+1 progress'},
+  teachOn:{ro:'Mod profesor: răspunsurile corecte sunt afișate',ru:'Режим учителя: правильные ответы показаны',en:'Teacher mode: correct answers are shown'},
+  A:{ro:'A',ru:'И',en:'T'}, F:{ro:'F',ru:'Л',en:'F'},
+  aut:{ro:'Autori:',ru:'Авторы:',en:'Authors:'}, lic:{ro:'Licență',ru:'Лицензия',en:'License'},
+  sheetT:{ro:'Fișă de lucru',ru:'Рабочий лист',en:'Worksheet'}, name:{ro:'Numele, prenumele',ru:'Фамилия, имя',en:'Name'}, cls:{ro:'Clasa',ru:'Класс',en:'Class'}, date:{ro:'Data',ru:'Дата',en:'Date'},
+  keyT:{ro:'Răspunsuri',ru:'Ответы',en:'Answer key'}, setW:{ro:'Varianta',ru:'Вариант',en:'Variant'},
+  withKey:{ro:'Fișa se tipărește cu pagina de răspunsuri la final.',ru:'Лист печатается с ответами в конце.',en:'The sheet prints with an answer key at the end.'},
+  si:{ro:'unitate fundamentală SI',ru:'основная единица СИ',en:'SI base unit'},
+  qty:{ro:'Mărimea',ru:'Величина',en:'Quantity'}, unit:{ro:'Unități',ru:'Единицы',en:'Units'}, rel:{ro:'Relația',ru:'Формула',en:'Relation'},
+  dom:{ro:'Domeniu',ru:'Раздел',en:'Topic'},
+  answer:{ro:'Răspuns:',ru:'Ответ:',en:'Answer:'}, numPh:{ro:'ex. 2,5 sau 1,6e15',ru:'напр. 2,5 или 1,6e15',en:'e.g. 2.5 or 1.6e15'},
+  solution:{ro:'Rezolvarea după barem',ru:'Решение по критериям',en:'Solution, marked step by step'},
+  selfHint:{ro:'bifează pașii pe care i-ai scris corect',ru:'отметьте шаги, которые вы записали верно',en:'tick the steps you wrote correctly'},
+  selfScore:{ro:'Punctajul tău după barem',ru:'Ваш балл по критериям',en:'Your score by the marking scheme'},
+  testIntroC:{ro:'5 probleme la întâmplare. Scrie răspunsul numeric și alege unitatea, apoi apasă „Termină testul”.',ru:'5 случайных задач. Запишите числовой ответ и выберите единицу, затем нажмите «Завершить тест».',en:'5 random problems. Enter each numerical answer and choose the unit, then press “Finish test”.'},
+  numBad:{ro:'Scrie un număr (ex. 2,5 sau 1,6e15).',ru:'Введите число (напр. 2,5 или 1,6e15).',en:'Enter a number (e.g. 2.5 or 1.6e15).'},
+  example:{ro:'Exemplu rezolvat din examen',ru:'Решённый пример из экзамена',en:'Worked example from an exam'},
+  probs:{ro:'1 problemă',ru:'1 задача',en:'1 problem'}
+};
+var SRC={'es25-1':{ro:'Test de exersare 2025, nr. 1',ru:'Тренировочный тест 2025, № 1',en:'Practice test 2025, no. 1'},
+ 'es25-2':{ro:'Test de exersare 2025, nr. 2',ru:'Тренировочный тест 2025, № 2',en:'Practice test 2025, no. 2'},
+ 'es26-1':{ro:'Test de exersare 2026, nr. 1',ru:'Тренировочный тест 2026, № 1',en:'Practice test 2026, no. 1'},
+ 'es26-2':{ro:'Test de exersare 2026, nr. 2',ru:'Тренировочный тест 2026, № 2',en:'Practice test 2026, no. 2'},
+ 'pr25':{ro:'Pretestare 2025',ru:'Претестирование 2025',en:'Pilot test 2025'}, 'pr26':{ro:'Pretestare 2026',ru:'Претестирование 2026',en:'Pilot test 2026'},
+ 'sb25':{ro:'Sesiunea de bază 2025',ru:'Основная сессия 2025',en:'Main session 2025'}, 'sb26':{ro:'Sesiunea de bază 2026',ru:'Основная сессия 2026',en:'Main session 2026'},
+ 'ss25':{ro:'Sesiunea suplimentară 2025',ru:'Дополнительная сессия 2025',en:'Resit session 2025'}, 'ss26':{ro:'Sesiunea suplimentară 2026',ru:'Дополнительная сессия 2026',en:'Resit session 2026'},
+ 'nou':{ro:'Enunț nou',ru:'Новое задание',en:'New item'}};
+var SRC_ORDER=['sb26','ss26','pr26','es26-1','es26-2','sb25','ss25','pr25','es25-1','es25-2'];
+var DOM={mec:{c:'--d-mec',ro:'Mecanică',ru:'Механика',en:'Mechanics'},term:{c:'--d-term',ro:'Fizică moleculară și termodinamică',ru:'Молекулярная физика и термодинамика',en:'Molecular physics & thermodynamics'},
+ el:{c:'--d-el',ro:'Electrodinamică',ru:'Электродинамика',en:'Electrodynamics'},opt:{c:'--d-opt',ro:'Oscilații, unde, optică',ru:'Колебания, волны, оптика',en:'Waves & optics'},
+ cua:{c:'--d-cua',ro:'Relativitate, fizică cuantică și nucleară',ru:'Относительность, квантовая и ядерная физика',en:'Relativity, quantum & nuclear physics'}};
+var LETTERS='abcde';
+
+/* ---------- utilitare ---------- */
+var LANGS=['ro','ru','en'],lang='ro',tab='ex',teach=false;
+try{var sl=localStorage.getItem('bacf-lang');if(LANGS.indexOf(sl)>-1)lang=sl}catch(e){}
+try{var qp=new URLSearchParams(location.search).get('lang');if(LANGS.indexOf(qp)>-1)lang=qp}catch(e){}
+try{teach=sessionStorage.getItem('bacf-teach')==='1'}catch(e){}
+function $(id){return document.getElementById(id)}
+function u(k){return U[k][lang]}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},1400)}
+var PKEY='bacf-progress-'+ITEM.n;
+function getProg(){var v=0;try{v=parseInt(localStorage.getItem(PKEY))||0}catch(e){}return Math.min(v,50)}
+function addProg(k){var v=Math.min(getProg()+k,50);try{localStorage.setItem(PKEY,v)}catch(e){}drawRing();if(k>0)toast('+'+k+' · '+v+'/50')}
+function drawRing(){var v=getProg();$('ringVal').textContent=v+'/50';$('ringArc').style.strokeDashoffset=138.2*(1-v/50)}
+
+/* normalizarea răspunsurilor scrise */
+function norm(s){
+  s=String(s).toLowerCase().replace(/ё/g,'е');
+  s=s.normalize('NFD').replace(/[̀-ͯ]/g,'');           /* ă→a, ș→s, ț→t, î→i */
+  s=s.replace(/[.,;:!?"'«»„”“()\[\]…]/g,' ').replace(/\s+/g,' ').trim();
+  s=s.replace(/^(se |va |vor |mai |este |e |sa |the |is |are |a |an |it |will |будет |станет )+/,'');
+  return s;
+}
+function nonAscii(x){return (x.match(/[^\x00-\x7F]/g)||[]).length}
+/* grupează variantele care diferă doar prin diacritice; din fiecare grup păstrează forma cu diacritice */
+function forms(str){var g={},order=[];str.split('|').forEach(function(a){var k=norm(a);if(!(k in g)){g[k]=a;order.push(k)}else if(nonAscii(a)>nonAscii(g[k]))g[k]=a});return order.map(function(k){return g[k]})}
+function mainAns(str){return forms(str)[0]}
+function isRight(input,list){
+  var x=norm(input); if(!x)return false;
+  for(var i=0;i<list.length;i++){var a=norm(list[i]); if(!a)continue;
+    if(x===a)return true;
+    var xw=x.split(' '),aw=a.split(' ');
+    if(xw.length<=aw.length+2 && (' '+x+' ').indexOf(' '+a+' ')>-1)return true;}
+  return false;
+}
+
+/* ---------- generarea seturilor ---------- */
+function pickSet(n,pool){return shuffle(pool||BANK).slice(0,n)}
+function pickMatch(fixed){
+  if(fixed){ /* set oficial */
+    return {src:fixed.s,pairs:fixed.pairs.map(function(p){var q=qByKey(p[0]);return {q:q,u:unitObj(q,p[1])}}),extra:{ro:fixed.extra[0],ru:fixed.extra[1]}};
+  }
+  var used={},qs=[];
+  shuffle(Q).forEach(function(q){if(qs.length<5&&!used[q.dim]){used[q.dim]=1;qs.push(q)}});
+  var pairs=qs.map(function(q){var x=q.u[Math.floor(Math.random()*q.u.length)];return {q:q,u:{ro:x[0],ru:x[1]}}});
+  var others=shuffle(Q.filter(function(q){return !used[q.dim]}))[0];
+  var ex=others.u[Math.floor(Math.random()*others.u.length)];
+  return {src:'nou',pairs:pairs,extra:{ro:ex[0],ru:ex[1]}};
+}
+function qByKey(k){for(var i=0;i<Q.length;i++)if(Q[i].k===k)return Q[i]}
+var RU_UNIT={'kT':'кТл'};
+function unitObj(q,ro){for(var i=0;i<q.u.length;i++)if(q.u[i][0]===ro)return{ro:ro,ru:q.u[i][1]};return{ro:ro,ru:RU_UNIT[ro]||ro}}
+function uText(x){return lang==='ru'?x.ru:x.ro}
+
+/* ======================= STAREA ======================= */
+var S={}; /* S.ex, S.test, S.real: seturile active */
+function newEx(){
+  if(ITEM.type==='calc')return calcNewEx();
+  if(ITEM.type==='match')S.ex={set:pickMatch(),links:{},done:false,shown:false};
+  else S.ex={set:pickSet(ITEM.per),ans:{},done:false,shown:false};
+}
+function newTest(){
+  if(ITEM.type==='calc')return calcNewTest();
+  if(ITEM.type==='match')S.test={sets:[pickMatch(),pickMatch()],links:[{},{}],done:false,t0:Date.now()};
+  else S.test={set:pickSet(10),ans:{},done:false,t0:Date.now()};
+}
+function newReal(src){
+  if(ITEM.type==='calc')return calcNewReal(src);
+  src=src||(S.real&&S.real.src)||SRC_ORDER[0];
+  if(ITEM.type==='match'){var f=OFFICIAL.filter(function(o){return o.s===src})[0];S.real={src:src,set:pickMatch(f),links:{},done:false,shown:false}}
+  else S.real={src:src,set:BANK.filter(function(b){return b.s===src}),ans:{},done:false,shown:false};
+}
+
+/* ======================= DESENAREA ======================= */
+function draw(){
+  document.documentElement.lang=lang;
+  var map={uBrand:'brand',uBrandSub:'brandSub',uN1:'n1',uN2:'n2',uN3:'n3',uBack:'back',uProg:'prog',resetBtn:'reset',uT1:'t1',uT2:'t2',uT3:'t3',uT4:'t4',uPrint:'print',uTeach:'teach',uAut:'aut',uLic:'lic'};
+  for(var id in map)$(id).textContent=u(map[id]);
+  document.title=u('item')+' '+ITEM.n+' · '+ITEM.title[lang]+' · BAC';
+  $('uTitle').textContent=ITEM.title[lang];
+  $('uMeta').innerHTML=ITEM.type==='calc'?'<span>'+ITEM.part[lang]+'</span><span>'+ITEM.points+' '+u('pts')+'</span><span>'+u('probs')+'</span>'
+    :'<span>'+u('part1')+'</span><span>'+ITEM.points+' '+u('pts')+'</span><span>'+ITEM.per+' × 2 '+u('pts')+'</span>';
+  if(ITEM.type==='calc')$('uT2').textContent=u('t2').replace('10','5');
+  var lg=$('langs');lg.innerHTML='';
+  LANGS.forEach(function(l){var b=document.createElement('button');b.type='button';b.textContent=l.toUpperCase();b.className=l===lang?'on':'';
+    b.onclick=function(){lang=l;try{localStorage.setItem('bacf-lang',l)}catch(e){}draw()};lg.appendChild(b)});
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.dataset.t===tab);t.setAttribute('aria-selected',t.dataset.t===tab)});
+  $('teachBtn').classList.toggle('on',teach);
+  document.querySelectorAll('[data-l]').forEach(function(a){a.querySelector('b').textContent=a.dataset[lang]||a.dataset.ro;a.querySelector('small').textContent=u('item')+' '+a.dataset.l});
+  drawTheme();drawRing();render();
+}
+function render(){
+  var v=$('view');
+  if(ITEM.type==='calc'){
+    if(tab==='ex')v.innerHTML=calcSheet(S.ex,'ex');else if(tab==='test')v.innerHTML=calcTest();else if(tab==='real')v.innerHTML=calcSheet(S.real,'real');else v.innerHTML=calcTheory();
+  }
+  else if(tab==='ex')v.innerHTML=sheetHTML(S.ex,'ex');
+  else if(tab==='test')v.innerHTML=testHTML();
+  else if(tab==='real')v.innerHTML=realHTML();
+  else v.innerHTML=theoryHTML();
+  bind();
+  if(ITEM.type==='match')setTimeout(drawLines,0);
+}
+
+/* foaia unui set (exersare sau din examene) */
+function sheetHTML(st,mode){
+  var srcTag=mode==='real'?SRC[st.src][lang]:'';
+  var h='<div class="sheet" data-mode="'+mode+'"><div class="sheet-h"><span class="task">'+ITEM.task[lang]+'</span>'+(srcTag?'<span class="src">'+srcTag+'</span>':'')+'</div>';
+  if(ITEM.type==='match')h+='<div class="sheet-b">'+matchHTML(st,mode,0)+'</div>';
+  else{h+='<div class="sheet-b">';st.set.forEach(function(b,i){h+=qHTML(b,i,st,mode)});h+='</div>'}
+  if(st.shown&&!st.done)h+='<p class="note">'+u('locked')+'</p>';
+  h+='<div class="actions">';
+  h+='<button class="btn solid" data-act="check" '+(st.done||st.shown?'disabled':'')+'>'+u('check')+'</button>';
+  h+='<button class="btn" data-act="show" '+(st.done||st.shown?'disabled':'')+'>'+u('show')+'</button>';
+  h+='<button class="btn" data-act="new">'+u('next')+'</button>';
+  if(mode==='real'){h+='<select class="sess" data-act="sess" style="margin:0" aria-label="'+u('sess')+'">'+SRC_ORDER.map(function(s){return '<option value="'+s+'"'+(s===st.src?' selected':'')+'>'+SRC[s][lang]+'</option>'}).join('')+'</select>'}
+  h+=scoreHTML(st)+'</div></div>';
+  return h;
+}
+function scoreHTML(st){
+  if(!st.done)return '';
+  var c=st.correct||0,n=ITEM.type==='match'?5:st.set.length;
+  return '<span class="score">'+(c*2)+' <small>/ '+(n*2)+' '+u('pts')+'</small></span>';
+}
+function qHTML(b,i,st,mode){
+  var L=b[lang],key='q'+i,val=st.ans[key];
+  var rev=st.done||st.shown, state=st.res?st.res[key]:null;
+  var h='<div class="q"><span class="l">'+LETTERS.charAt(i%5)+')</span><div>';
+  if(ITEM.type==='fill'){
+    var parts=L[0].split('___');
+    h+='<div class="txt">'+esc(parts[0])+'<input class="blank'+(state===true?' ok':state===false?' no':'')+'" data-k="'+key+'" value="'+esc(val||'')+'" '+(rev?'disabled':'')+' autocomplete="off" spellcheck="false" aria-label="'+LETTERS.charAt(i%5)+'">'+esc(parts[1]||'')+'</div>';
+    if(teach&&!rev)h+='<div class="expl"><span class="key">'+esc(mainAns(L[1]))+'</span></div>';
+    if(rev){var acc=forms(L[1]);
+      h+='<div class="expl">'+(state===true?'':'<b>'+u('correct')+'</b> <span class="key">'+esc(acc[0])+'</span><br>')+esc(L[2])+
+        (acc.length>1?'<span class="alt">'+u('also')+' '+esc(acc.slice(1,5).join(', '))+'</span>':'')+
+        (state===false&&st.done&&!st.shown&&mode!=='test'?'<button data-act="syn" data-k="'+key+'">'+u('syn')+'</button>':'')+'</div>';}
+    h+='</div><span class="mk">'+(state===true?'<span class="key">+2</span>':state===false?'<span style="color:var(--bad)">0</span>':'')+'</span>';
+  }else{ /* tf */
+    h+='<div class="txt">'+esc(L[0])+'</div>';
+    if(rev)h+='<div class="expl"><b>'+(b.a?u('A'):u('F'))+'.</b> '+esc(L[1])+'</div>';
+    h+='</div><div class="tf">';
+    ['A','F'].forEach(function(x){var isA=x==='A',cls='';
+      if(val===isA)cls='sel';
+      if(st.done&&!st.shown&&val===isA)cls=(state?'ok':'no');
+      if(rev&&b.a===isA&&!(st.done&&!st.shown&&val===isA&&state))cls+=' key2';
+      if(teach&&!rev&&b.a===isA)cls+=' key2';
+      h+='<button data-k="'+key+'" data-v="'+(isA?1:0)+'" class="'+cls+'" '+(rev?'disabled':'')+'>'+u(x)+'</button>'});
+    h+='</div>';
+  }
+  return h+'</div>';
+}
+
+/* corespondențe: coloana stângă = mărimi (ordinea setului), dreapta = 6 unități amestecate */
+var PAL=['#2f6fdb','#e2562b','#7a4fd6','#0b93b3','#c23aa8'];
+function matchHTML(st,mode,si){
+  var set=st.sets?st.sets[si]:st.set, links=st.sets?st.links[si]:st.links;
+  if(!set._right)set._right=shuffle(set.pairs.map(function(p,i){return{t:p.u,i:i}}).concat([{t:set.extra,i:-1}]));
+  var rev=st.done||st.shown;
+  var h='<p class="match-hint">'+u('matchHint')+' '+u('extra')+'</p><div class="match" data-si="'+si+'"><svg class="lines"></svg><div class="col left">';
+  set.pairs.forEach(function(p,i){var lk=links[i],cls='node';
+    if(lk!=null)cls+=' linked'; if(st.done&&!st.shown&&lk!=null)cls+=(lk===i?' ok':' no');
+    h+='<button class="'+cls+'" style="--c:'+PAL[i]+'" data-side="L" data-i="'+i+'" '+(rev?'disabled':'')+'>'+esc(p.q[lang])+'<span class="dot"></span></button>'});
+  h+='</div><div></div><div class="col right">';
+  set._right.forEach(function(r,j){var by=null;for(var k in links)if(links[k]===r.i&&r.i>=0)by=+k;
+    if(r.i===-1)for(var k2 in links)if(links[k2]===-1)by=+k2;
+    h+='<button class="node'+(by!=null?' linked':'')+'" style="--c:'+(by!=null?PAL[by]:'var(--muted)')+'" data-side="R" data-j="'+j+'" '+(rev?'disabled':'')+'><span class="dot"></span>'+esc(uText(r.t))+'</button>'});
+  h+='</div></div>';
+  if(rev||teach){h+='<div class="expl" style="margin:0 0 12px">'+set.pairs.map(function(p){
+    var e=p.q.e==='SI'?u('si'):p.q.e; return '<b>'+esc(p.q[lang])+'</b> — <span class="key">'+esc(uText(p.u))+'</span> <span class="mono" style="font-size:12.5px">('+esc(e)+')</span>'}).join('<br>')+'</div>'}
+  return h;
+}
+function drawLines(){
+  document.querySelectorAll('.match').forEach(function(m){
+    var si=+m.dataset.si,mode=m.closest('[data-mode]').dataset.mode,st=stateOf(mode),
+        set=st.sets?st.sets[si]:st.set,links=st.sets?st.links[si]:st.links,rev=st.done||st.shown;
+    var svg=m.querySelector('svg'),R=m.getBoundingClientRect(),h='';
+    function pt(el,side){var r=el.querySelector('.dot').getBoundingClientRect();return[r.left+r.width/2-R.left,r.top+r.height/2-R.top]}
+    var lefts=m.querySelectorAll('[data-side=L]'),rights=m.querySelectorAll('[data-side=R]');
+    function line(i,ri,color,dash){var a=pt(lefts[i]),b=pt(rights[ri]);
+      h+='<path d="M'+a[0]+' '+a[1]+' C '+(a[0]+40)+' '+a[1]+', '+(b[0]-40)+' '+b[1]+', '+b[0]+' '+b[1]+'" fill="none" stroke="'+color+'" stroke-width="2.5" '+(dash?'stroke-dasharray="6 5"':'')+' marker-end="url(#ah'+i+')"/>'+
+         '<defs><marker id="ah'+i+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="'+color+'"/></marker></defs>'}
+    for(var k in links){var target=links[k];var ri=-1;set._right.forEach(function(r,j){if(r.i===target)ri=j});
+      if(ri>-1){var col=PAL[k];if(st.done&&!st.shown)col=target===+k?'var(--good)':'var(--bad)';line(+k,ri,col,false)}}
+    if(rev||teach)set.pairs.forEach(function(p,i){if(links[i]===i&&st.done&&!st.shown)return;var ri=-1;set._right.forEach(function(r,j){if(r.i===i)ri=j});line(i,ri,'var(--good)',true)});
+    svg.innerHTML=h;
+  });
+}
+
+/* testul de 10 */
+function testHTML(){
+  var st=S.test,h='<p class="note" style="padding:0 0 12px">'+u('testIntro')+' <span class="timer" id="timer"></span></p><div class="sheet" data-mode="test"><div class="sheet-h"><span class="task">'+ITEM.task[lang]+'</span></div><div class="sheet-b">';
+  if(ITEM.type==='match'){h+=matchHTML(st,'test',0)+'<hr style="border:0;border-top:1px dashed var(--line)">'+matchHTML(st,'test',1)}
+  else st.set.forEach(function(b,i){h=h+qHTML(b,i,st,'test').replace('<span class="l">'+LETTERS.charAt(i%5)+')','<span class="l">'+(i+1)+'.')});
+  h+='</div><div class="actions"><button class="btn solid" data-act="finish" '+(st.done?'disabled':'')+'>'+u('finish')+'</button><button class="btn" data-act="newtest">'+u('again')+'</button>';
+  if(st.done){var n=ITEM.type==='match'?10:st.set.length;h+='<span class="score">'+u('result')+': '+st.correct+' <small>/ '+n+' · '+Math.round(st.correct/n*100)+'%</small></span>'}
+  return h+'</div></div>';
+}
+function realHTML(){return sheetHTML(S.real,'real')}
+
+/* teoria: sfaturi + recapitulare generată din bancă */
+function theoryHTML(){
+  var h='<div class="theory"><div class="card">'+(THEORY[lang]||THEORY.ro)+'</div>';
+  if(ITEM.type==='match'){
+    h+='<div class="card"><h2>'+u('qty')+' · '+u('unit')+'</h2><table class="t"><thead><tr><th>'+u('qty')+'</th><th>'+u('unit')+'</th><th>'+u('rel')+'</th></tr></thead><tbody>';
+    Object.keys(DOM).forEach(function(d){Q.filter(function(q){return q.d===d}).forEach(function(q){
+      h+='<tr><td><span class="dchip" style="--c:var('+DOM[d].c+')">'+DOM[d][lang].split(/[ ,]/)[0]+'</span>'+esc(q[lang])+'</td><td class="m">'+q.u.map(function(x){return esc(lang==='ru'?x[1]:x[0])}).join(', ')+'</td><td class="m">'+esc(q.e==='SI'?u('si'):q.e)+'</td></tr>'})});
+    h+='</tbody></table></div>';
+  }else{
+    Object.keys(DOM).forEach(function(d){var list=BANK.filter(function(b){return b.d===d});if(!list.length)return;
+      h+='<div class="card"><h2><span class="dchip" style="--c:var('+DOM[d].c+');font-size:13px">'+list.length+'</span>'+DOM[d][lang]+'</h2>';
+      list.forEach(function(b){var L=b[lang];
+        if(ITEM.type==='fill'){var p=L[0].split('___');h+='<div class="fact">'+esc(p[0])+'<mark>'+esc(mainAns(L[1]))+'</mark>'+esc(p[1]||'')+' <span style="color:var(--muted);font-size:13px">— '+esc(L[2])+'</span></div>'}
+        else h+='<div class="fact"><b style="color:'+(b.a?'var(--good)':'var(--bad)')+'">'+(b.a?u('A'):u('F'))+'</b> · '+esc(L[0])+' <span style="color:var(--muted);font-size:13px">— '+esc(L[1])+'</span></div>'});
+      h+='</div>'});
+  }
+  return h+'</div>';
+}
+
+/* ======================= ACȚIUNI ======================= */
+function stateOf(mode){return mode==='ex'?S.ex:mode==='test'?S.test:S.real}
+function grade(st){
+  var c=0; st.res={};
+  if(ITEM.type==='match'){
+    if(st.sets){st.sets.forEach(function(set,si){for(var i=0;i<5;i++)if(st.links[si][i]===i)c++})}
+    else for(var i=0;i<5;i++){var ok=st.links[i]===i;st.res['q'+i]=ok;if(ok)c++}
+  }else st.set.forEach(function(b,i){var k='q'+i,v=st.ans[k],ok;
+    ok=ITEM.type==='fill'?isRight(v||'',b[lang][1].split('|').concat(b.ro[1].split('|'))):(v===b.a);
+    st.res[k]=ok;if(ok)c++});
+  st.correct=c;return c;
+}
+function complete(st){
+  if(ITEM.type==='match'){var L=st.sets?st.links:[st.links];return L.every(function(l){return Object.keys(l).length===5})}
+  return st.set.every(function(b,i){var v=st.ans['q'+i];return ITEM.type==='fill'?(v&&v.trim()):(v===true||v===false)});
+}
+var selL=null;
+function bind(){
+  var v=$('view');
+  if(ITEM.type==='calc')calcBind(v);
+  v.querySelectorAll('input.blank').forEach(function(inp){
+    inp.oninput=function(){var st=stateOf(inp.closest('[data-mode]').dataset.mode);st.ans[inp.dataset.k]=inp.value};
+    inp.onkeydown=function(e){if(e.key==='Enter'){var all=[].slice.call(v.querySelectorAll('input.blank:not(:disabled)')),i=all.indexOf(inp);if(all[i+1])all[i+1].focus();else{var b=v.querySelector('[data-act=check],[data-act=finish]');if(b&&!b.disabled)b.click()}}};
+  });
+  v.querySelectorAll('.tf button').forEach(function(b){b.onclick=function(){var st=stateOf(b.closest('[data-mode]').dataset.mode);st.ans[b.dataset.k]=b.dataset.v==='1';render()}});
+  v.querySelectorAll('.node').forEach(function(n){n.onclick=function(){
+    var m=n.closest('.match'),si=+m.dataset.si,st=stateOf(n.closest('[data-mode]').dataset.mode),links=st.sets?st.links[si]:st.links,set=st.sets?st.sets[si]:st.set;
+    if(n.dataset.side==='L'){var i=+n.dataset.i;if(links[i]!=null){delete links[i];selL=null}else selL={si:si,i:i,mode:m.closest('[data-mode]').dataset.mode};render();
+      if(selL){var el=$('view').querySelectorAll('.match')[si].querySelector('[data-side=L][data-i="'+selL.i+'"]');if(el)el.classList.add('sel')}}
+    else if(selL&&selL.si===si){var r=set._right[+n.dataset.j];for(var k in links)if(links[k]===r.i)delete links[k];links[selL.i]=r.i;selL=null;render()}
+  }});
+  v.querySelectorAll('[data-act]').forEach(function(b){
+    var act=b.dataset.act,host=b.closest('[data-mode]'),mode=host?host.dataset.mode:tab,st=stateOf(mode);
+    if(act==='sess'||act==='csess'){b.onchange=function(){newReal(b.value);render()};return}
+    if(act.charAt(0)==='c'&&ITEM.type==='calc'){b.onclick=function(){calcAct(act,mode,b)};return}
+    b.onclick=function(){
+      if(act==='check'){if(!complete(st)){toast(u('fillAll'));return}var c=grade(st);st.done=true;addProg(c);render()}
+      else if(act==='show'){st.shown=true;grade(st);render()}
+      else if(act==='new'){if(mode==='ex')newEx();else{var i=SRC_ORDER.indexOf(st.src);newReal(SRC_ORDER[(i+1)%SRC_ORDER.length])}render()}
+      else if(act==='finish'){if(!complete(st)){toast(u('fillAll'));return}grade(st);st.done=true;addProg(st.correct);render()}
+      else if(act==='newtest'){newTest();render()}
+      else if(act==='syn'){var k=b.dataset.k;if(st.res[k]===false){st.res[k]=true;st.correct++;addProg(1);render()}}
+    }});
+}
+/* cronometrul testului */
+setInterval(function(){var t=$('timer');if(!t||!S.test)return;if(S.test.done&&S.test.t1==null)S.test.t1=Date.now();
+  var s=Math.floor(((S.test.t1||Date.now())-S.test.t0)/1000);t.textContent='⏱ '+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500);
+addEventListener('resize',function(){if(ITEM.type==='match')drawLines()});
+
+/* ======================= FIȘA DE TIPAR ======================= */
+function buildPrint(){
+  /* fișa umple 2 pagini A4; enunțurile nu se repetă pe aceeași fișă */
+  var nSets=ITEM.type==='match'?8:(ITEM.type==='fill'?6:7), sets=[], h='', pool=ITEM.type==='match'?[]:shuffle(BANK);
+  for(var i=0;i<nSets;i++)sets.push(ITEM.type==='match'?pickMatch():pool.slice(i*ITEM.per,(i+1)*ITEM.per));
+  h+='<div class="ph"><span>BAC Fizică · '+u('item')+' '+ITEM.n+' · '+ITEM.title[lang]+'</span><span>'+ITEM.points+' '+u('pts')+'</span></div>';
+  h+='<h2>'+u('sheetT')+' — '+ITEM.title[lang]+'</h2><div class="who"><span>'+u('name')+':</span><span style="flex:.4">'+u('cls')+':</span><span style="flex:.5">'+u('date')+':</span></div>';
+  h+='<p style="margin:0 0 6pt;font-weight:600">'+ITEM.task[lang]+'</p>';
+  sets.forEach(function(s,si){
+    h+='<div class="set"><div class="h">'+u('setW')+' '+(si+1)+'</div>';
+    if(ITEM.type==='match'){s._right=shuffle(s.pairs.map(function(p,i){return{t:p.u,i:i}}).concat([{t:s.extra,i:-1}]));
+      h+='<div class="pm">';for(var r=0;r<6;r++){var p=s.pairs[r];h+='<div>'+(p?esc(p.q[lang]):'')+'</div><div class="c">'+(p?'•':'')+'&nbsp;&nbsp;&nbsp;&nbsp;•</div><div class="r">'+esc(uText(s._right[r].t))+'</div>'}h+='</div>'}
+    else s.forEach(function(b,i){var L=b[lang];h+='<div class="pq"><span>'+LETTERS[i]+')</span><span>'+(ITEM.type==='fill'?esc(L[0]).replace('___','<span style="display:inline-block;min-width:90pt;border-bottom:.6pt solid #000">&nbsp;</span>'):esc(L[0]))+'</span><span class="af">'+(ITEM.type==='tf'?u('A')+' '+u('F'):'')+'</span></div>'});
+    h+='</div>'});
+  h+='<div class="keyp"><h2>'+u('keyT')+'</h2><div class="k">';
+  sets.forEach(function(s,si){h+='<div><b>'+u('setW')+' '+(si+1)+':</b> ';
+    if(ITEM.type==='match')h+=s.pairs.map(function(p){return esc(p.q[lang])+' — '+esc(uText(p.u))}).join('; ');
+    else h+=s.map(function(b,i){return LETTERS[i]+') '+(ITEM.type==='fill'?esc(mainAns(b[lang][1])):(b.a?u('A'):u('F')))}).join('; ');
+    h+='</div>'});
+  h+='</div><div class="foot">BAC Fizică · '+u('aut')+' Godovaniuc Sergiu, Godovaniuc Ana · CC BY-NC-SA 4.0</div></div>';
+  $('print').innerHTML=h;
+}
+$('printBtn').onclick=function(){if(ITEM.type==='calc')calcPrint();else buildPrint();toast(u('withKey'));setTimeout(function(){window.print()},300)};
+$('teachBtn').onclick=function(){teach=!teach;try{sessionStorage.setItem('bacf-teach',teach?'1':'0')}catch(e){}$('teachBtn').classList.toggle('on',teach);if(teach)toast(u('teachOn'));render()};
+$('resetBtn').onclick=function(){if(confirm(u('resetQ'))){try{localStorage.removeItem(PKEY)}catch(e){}drawRing()}};
+document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){tab=t.dataset.t;selL=null;draw()}});
+
+function drawTheme(){var d=document.documentElement.classList.contains('dark');
+  $('themeBtn').innerHTML=d?'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>':'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'}
+$('themeBtn').onclick=function(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('bacf-theme',d?'dark':'light')}catch(e){}drawTheme();if(ITEM.type==='match')drawLines()};
+
+/* pornire: ?tab=test|real|th deschide direct fila */
+try{var tq=new URLSearchParams(location.search).get('tab');if(['ex','test','real','th'].indexOf(tq)>-1)tab=tq}catch(e){}
+newEx();newTest();newReal();draw();
+</script>
+</body>
+</html>

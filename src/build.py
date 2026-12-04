@@ -13,7 +13,9 @@ TITLES = {1:('Completarea enunțurilor','Дополнение утвержден
           6:('Cinematică și impuls','Кинематика и импульс','Kinematics & momentum'),
           7:('Electrostatică și lucru mecanic','Электростатика и работа','Electrostatics & work'),
           8:('Termodinamica gazului ideal','Термодинамика идеального газа','Ideal-gas thermodynamics'),
-          9:('Circuite electrice','Электрические цепи','Electric circuits')}
+          9:('Circuite electrice','Электрические цепи','Electric circuits'),
+          10:('Problemă: legi de conservare','Задача: законы сохранения','Problem: conservation laws'),
+          11:('Problemă: câmpuri, optică, gaze','Задача: поля, оптика, газы','Problem: fields, optics, gases')}
 built = sorted(int(p.stem[4:]) for p in (root/'src/data').glob('item*.js'))
 def link(n, cls):
     ro, ru, en = TITLES.get(n, ('', '', ''))

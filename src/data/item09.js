@@ -2,7 +2,7 @@
 var ITEM={n:9,type:'calc',printN:6,points:9,
 title:{ro:'Circuite electrice',ru:'Электрические цепи',en:'Electric circuits'},
 part:{ro:'Partea a II-a',ru:'Часть II',en:'Part II'},domains:['el']};
-function A9(pb){return {f:ansText(pb),p:2,d:L3('valoarea numerică 1 p, unitatea 1 p','числовое значение 1 б, единица 1 б','value 1 pt, unit 1 pt')}}
+function A9(pb){return {f:function(){return ansText(pb)},p:2,d:L3('valoarea numerică 1 p, unitatea 1 p','числовое значение 1 б, единица 1 б','value 1 pt, unit 1 pt')}}
 var FIN=L3('formula finală','итоговая формула','final formula');
 var UU=function(){return [[L3('mV','мВ'),1e-3],[L3('V','В'),1],[L3('kV','кВ'),1e3]]},
     UI=function(){return [[L3('mA','мА'),1e-3],[L3('A','А'),1]]},

@@ -10,7 +10,7 @@ function UVL(){return [[L3('mV','мВ'),1e-3],[L3('V','В'),1],[L3('kV','кВ'),
 var st5={law:{f:'<i>hν</i> = <i>L</i><sub>e</sub> + <i>E</i><sub>c max</sub>',p:1,d:L3('legea efectului fotoelectric','уравнение Эйнштейна для фотоэффекта','Einstein’s photoelectric equation')},
   nu:{f:'<i>ν</i> = '+fr('<i>c</i>','<i>λ</i>'),p:1,d:L3('frecvența fotonului','частота фотона','photon frequency')},
   ec:{f:'<i>E</i><sub>c max</sub> = <i>eU</i>',p:1,d:L3('energia cinetică prin tensiunea de stopare','энергия через задерживающее напряжение','kinetic energy via stopping voltage')},
-  ans:function(pb){return {f:ansText(pb),p:2,d:L3('valoarea numerică 1 p, unitatea 1 p','числовое значение 1 б, единица 1 б','value 1 pt, unit 1 pt')}}};
+  ans:function(pb){return {f:function(){return ansText(pb)},p:2,d:L3('valoarea numerică 1 p, unitatea 1 p','числовое значение 1 б, единица 1 б','value 1 pt, unit 1 pt')}}};
 
 var GENS={
 /* tensiunea de stopare din L (J) și λ */

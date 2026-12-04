@@ -4,7 +4,7 @@ title:{ro:'Cinematică și impuls',ru:'Кинематика и импульс',e
 part:{ro:'Partea a II-a',ru:'Часть II',en:'Part II'},domains:['mec']};
 function UmL(){return [[L3('cm','см'),0.01],[L3('m','м'),1],[L3('km','км'),1000]]}
 function UaL(){return [[L3('m/s²','м/с²'),1],[L3('cm/s²','см/с²'),0.01]]}
-var A6={f:function(pb){return {f:ansText(pb),p:2,d:L3('valoarea numerică 1 p, unitatea 1 p','числовое значение 1 б, единица 1 б','value 1 pt, unit 1 pt')}}};
+var A6={f:function(pb){return {f:function(){return ansText(pb)},p:2,d:L3('valoarea numerică 1 p, unitatea 1 p','числовое значение 1 б, единица 1 б','value 1 pt, unit 1 pt')}}};
 function vplot(v0,v1,T,mark){
   var ymax=Math.max(v0,v1,0),ymin=Math.min(v0,v1,0),pad=(ymax-ymin)*0.15;
   return plot({xmax:T*1.25,ymin:ymin-(ymin<0?pad:0),ymax:ymax+pad,xl:'t, s',yl:'v<tspan font-size="9" dy="3">x</tspan><tspan dy="-3">, m/s</tspan>',

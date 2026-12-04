@@ -18,6 +18,8 @@ function fmt(x,s){
     return dsep(m)+'·10<sup>'+(e<0?'−'+(-e):e)+'</sup>'}
   return dsep(+x.toPrecision(s)).replace('-','−');
 }
+/* vectori: litera urmată de U+20D7 → săgeată deasupra (afișare corectă în orice font) */
+function vecfix(h){return String(h).replace(/([A-Za-zα-ω])\u20D7/g,'<span class="vc">$1</span>')}
 function fr(a,b){return '<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>'}
 function v_(x,sub){return '<i>'+x+'</i>'+(sub!=null?'<sub>'+sub+'</sub>':'')}
 /* textul răspunsului: „2,5 V” */
@@ -62,7 +64,14 @@ function wire(d){return '<path d="'+d+'" fill="none" stroke="currentColor" strok
 function dot(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="3" fill="currentColor"/>'}
 
 /* ---------- starea unei probleme ---------- */
-function newProb(g,p){var pb=GENS[g](p||null);pb.g=g;return {pb:pb,val:'',unit:pb.ans.k,done:false,shown:false,ok:null,self:{}}}
+function newProb(g,p){var pb=GENS[g](p||null);pb.g=g;return {pb:pb,val:'',unit:pb.ans.k,val2:'',unit2:pb.ans2?pb.ans2.k:0,ch:-1,done:false,shown:false,ok:null,ok2:null,cok:null,self:{}}}
+function ansText2(pb){var u=pb.ans2.u[pb.ans2.k];return fmt(pb.ans2.v/u[1],pb.ans2.sig||3)+' '+uLab(u[0])}
+/* punctajul după barem: pașii „principali” se acordă dacă răspunsul principal e corect;
+   k:'a2' — dacă al doilea răspuns e corect; k:'ch' — dacă alegerea e corectă; man:true — doar prin bifă (desene) */
+function calcScore(st){var pb=st.pb,sum=0;pb.steps.forEach(function(s,j){
+  if(s.k==='a2'){if(st.ok2)sum+=s.p}else if(s.k==='ch'){if(st.cok)sum+=s.p}
+  else if(s.man){if(st.self[j])sum+=s.p}else if(st.ok||st.self[j])sum+=s.p});return sum}
+function autoMax(pb){return pb.steps.reduce(function(a,s){return a+(s.man?0:s.p)},0)}
 function randGen(){var keys=Object.keys(GENS);var w=keys.map(function(k){return GENS[k].w||1});var t=w.reduce(function(a,b){return a+b},0),r=Math.random()*t;
   for(var i=0;i<keys.length;i++){r-=w[i];if(r<=0)return keys[i]}return keys[0]}
 function calcNewEx(){S.ex=newProb(randGen())}
@@ -77,25 +86,36 @@ function calcNewReal(src){
 /* ---------- afișarea unei probleme ---------- */
 function probHTML(st,mode,idx){
   var pb=st.pb,rev=st.done||st.shown,pre=mode==='test'?'<span class="pn">'+(idx+1)+'</span>':'';
-  var h='<div class="prob" data-i="'+(idx||0)+'">'+pre+'<div class="ptext">'+pb.text[lang]+'</div>';
+  var h='<div class="prob" data-i="'+(idx||0)+'">'+pre+'<div class="ptext">'+vecfix(pb.text[lang])+'</div>';
   if(pb.fig)h+='<div class="fig">'+pb.fig()+'</div>';
-  h+='<div class="ansrow"><label>'+u('answer')+'</label><input class="numin'+(st.ok===true?' ok':st.ok===false?' no':'')+'" data-i="'+(idx||0)+'" inputmode="decimal" value="'+esc(st.val)+'" '+(rev?'disabled':'')+' placeholder="'+u('numPh')+'" autocomplete="off">';
-  h+='<select class="unitsel" data-i="'+(idx||0)+'" '+(rev?'disabled':'')+'>'+pb.ans.u.map(function(x,i){return '<option value="'+i+'"'+(i===st.unit?' selected':'')+'>'+uLab(x[0])+'</option>'}).join('')+'</select>';
+  if(pb.ans2){h+='<div class="ansrow"><label>'+pb.ans2.lab[lang]+'</label><input class="numin numin2'+(st.ok2===true?' ok':st.ok2===false?' no':'')+'" data-i="'+(idx||0)+'" inputmode="decimal" value="'+esc(st.val2)+'" '+(rev?'disabled':'')+' placeholder="'+u('numPh')+'" autocomplete="off">';
+    h+='<select class="unitsel unitsel2" data-i="'+(idx||0)+'" '+(rev?'disabled':'')+'>'+pb.ans2.u.map(function(x,i){return '<option value="'+i+'"'+(i===st.unit2?' selected':'')+'>'+uLab(x[0])+'</option>'}).join('')+'</select>';
+    if(teach&&!rev)h+='<span class="key">= '+ansText2(pb)+'</span>';
+    if(st.done&&!st.shown)h+='<span class="mk2">'+(st.ok2?'<span class="key">✓</span>':'<span style="color:var(--bad)">✗ '+u('correct')+' <b>'+ansText2(pb)+'</b></span>')+'</span>';
+    h+='</div>'}
+  h+='<div class="ansrow"><label>'+(pb.ans.lab?pb.ans.lab[lang]:u('answer'))+'</label><input class="numin numin1'+(st.ok===true?' ok':st.ok===false?' no':'')+'" data-i="'+(idx||0)+'" inputmode="decimal" value="'+esc(st.val)+'" '+(rev?'disabled':'')+' placeholder="'+u('numPh')+'" autocomplete="off">';
+  h+='<select class="unitsel unitsel1" data-i="'+(idx||0)+'" '+(rev?'disabled':'')+'>'+pb.ans.u.map(function(x,i){return '<option value="'+i+'"'+(i===st.unit?' selected':'')+'>'+uLab(x[0])+'</option>'}).join('')+'</select>';
   if(teach&&!rev)h+='<span class="key">= '+ansText(pb)+'</span>';
-  if(st.done&&!st.shown)h+='<span class="mk2">'+(st.ok?'<span class="key">✓ +'+pb.pts+' '+u('pts')+'</span>':'<span style="color:var(--bad)">✗ '+u('correct')+' <b>'+ansText(pb)+'</b></span>')+'</span>';
+  if(st.done&&!st.shown)h+='<span class="mk2">'+(st.ok?'<span class="key">✓</span>':'<span style="color:var(--bad)">✗ '+u('correct')+' <b>'+ansText(pb)+'</b></span>')+'</span>';
   h+='</div>';
+  if(pb.choice){h+='<div class="ansrow"><label>'+pb.choice.q[lang]+'</label><select class="chsel" data-i="'+(idx||0)+'" '+(rev?'disabled':'')+'><option value="-1">—</option>'+pb.choice.o.map(function(o,i){return '<option value="'+i+'"'+(i===st.ch?' selected':'')+'>'+o[lang]+'</option>'}).join('')+'</select>';
+    if(teach&&!rev)h+='<span class="key">'+pb.choice.o[pb.choice.k][lang]+'</span>';
+    if(st.done&&!st.shown)h+='<span class="mk2">'+(st.cok?'<span class="key">✓</span>':'<span style="color:var(--bad)">✗ '+u('correct')+' <b>'+pb.choice.o[pb.choice.k][lang]+'</b></span>')+'</span>';
+    h+='</div>'}
+  if(pb.partA)h+='<p class="note" style="padding:8px 0 0">'+pb.partA[lang]+'</p>';
   if(rev)h+=stepsHTML(st,mode,idx||0);
   return h+'</div>';
 }
 function stepsHTML(st,mode,idx){
-  var pb=st.pb,self=!st.ok&&mode!=='test';
+  var pb=st.pb,self=mode!=='test'&&mode!=='th'&&pb.steps.some(function(s){return s.man||(!st.ok&&!s.k)});
   var h='<div class="steps"><div class="steps-h">'+u('solution')+(self?' · <span>'+u('selfHint')+'</span>':'')+'</div><ol>';
   pb.steps.forEach(function(s,j){
-    var chk=st.ok||st.self[j];
-    h+='<li>'+(self?'<label class="sc"><input type="checkbox" data-step="'+j+'" data-i="'+idx+'"'+(st.self[j]?' checked':'')+'>':'<span class="sc">')+
-      '<span class="f">'+s.f+'</span><span class="d">'+(s.d?s.d[lang]:'')+'</span><span class="sp">'+(chk?'<b>'+s.p+'</b>':s.p)+' '+u('pts')+'</span>'+(self?'</label>':'</span>')+'</li>'});
+    var box=mode!=='test'&&mode!=='th'&&(s.man||(!st.ok&&!s.k)),
+        chk=mode==='th'?true:s.k==='a2'?st.ok2:s.k==='ch'?st.cok:s.man?st.self[j]:(st.ok||st.self[j]);
+    h+='<li>'+(box?'<label class="sc"><input type="checkbox" data-step="'+j+'" data-i="'+idx+'"'+(st.self[j]?' checked':'')+'>':'<span class="sc">')+
+      '<span class="f">'+(/<svg/.test(typeof s.f==='function'?s.f():s.f)?(typeof s.f==='function'?s.f():s.f):vecfix(typeof s.f==='function'?s.f():s.f))+'</span><span class="d">'+(s.d?s.d[lang]:'')+'</span><span class="sp">'+(chk?'<b>'+s.p+'</b>':s.p)+' '+u('pts')+'</span>'+(box?'</label>':'</span>')+'</li>'});
   h+='</ol>';
-  if(self){var sum=0;pb.steps.forEach(function(s,j){if(st.self[j])sum+=s.p});h+='<div class="selfsum">'+u('selfScore')+': <b>'+sum+'</b> / '+pb.pts+' '+u('pts')+'</div>'}
+  if(self)h+='<div class="selfsum">'+u('selfScore')+': <b>'+calcScore(st)+'</b> / '+pb.pts+' '+u('pts')+'</div>';
   return h+'</div>';
 }
 function calcSheet(st,mode){
@@ -106,25 +126,28 @@ function calcSheet(st,mode){
   h+='<button class="btn" data-act="cshow" '+(st.done||st.shown?'disabled':'')+'>'+u('show')+'</button>';
   h+='<button class="btn" data-act="cnew">'+u('next')+'</button>';
   if(mode==='real')h+='<select class="sess" data-act="csess" style="margin:0">'+OFFICIAL.map(function(o){return '<option value="'+o.s+'"'+(o.s===st.src?' selected':'')+'>'+SRC[o.s][lang]+'</option>'}).join('')+'</select>';
-  if(st.done&&!st.shown)h+='<span class="score">'+(st.ok?st.pb.pts:0)+' <small>/ '+st.pb.pts+' '+u('pts')+'</small></span>';
+  if(st.done&&!st.shown)h+='<span class="score">'+calcScore(st)+' <small>/ '+st.pb.pts+' '+u('pts')+'</small></span>';
   return h+'</div></div>';
 }
 function calcTest(){
   var T=S.test,h='<p class="note" style="padding:0 0 12px">'+u('testIntroC')+' <span class="timer" id="timer"></span></p><div class="sheet" data-mode="test"><div class="sheet-b">';
   T.list.forEach(function(st,i){h+=probHTML(st,'test',i)});
   h+='</div><div class="actions"><button class="btn solid" data-act="cfinish" '+(T.done?'disabled':'')+'>'+u('finish')+'</button><button class="btn" data-act="cnewtest">'+u('again')+'</button>';
-  if(T.done){var got=0,max=0;T.list.forEach(function(s){max+=s.pb.pts;if(s.ok)got+=s.pb.pts});h+='<span class="score">'+u('result')+': '+got+' <small>/ '+max+' '+u('pts')+'</small></span>'}
+  if(T.done){var got=0,max=0;T.list.forEach(function(s){max+=autoMax(s.pb);got+=calcScore(s)});h+='<span class="score">'+u('result')+': '+got+' <small>/ '+max+' '+u('pts')+'</small></span>'}
   return h+'</div></div>';
 }
 function calcCheck(st){
   var x=parseNum(st.val);if(isNaN(x))return false;
   var pb=st.pb,mult=pb.ans.u[st.unit][1];
+  if(pb.ans2){var y=parseNum(st.val2);if(isNaN(y))return false;st.ok2=near(y*pb.ans2.u[st.unit2][1],pb.ans2.v,pb.ans2.tol||0.03)}
+  if(pb.choice){if(st.ch<0)return false;st.cok=st.ch===pb.choice.k}
   var got=x*mult;st.ok=pb.ans.abs?near(Math.abs(got),Math.abs(pb.ans.v),pb.ans.tol||0.03):near(got,pb.ans.v,pb.ans.tol||0.03);st.done=true;return true;
 }
 function calcBind(v){
-  v.querySelectorAll('.numin').forEach(function(inp){inp.oninput=function(){var st=calcState(inp);st.val=inp.value};
+  v.querySelectorAll('.numin').forEach(function(inp){inp.oninput=function(){var st=calcState(inp);if(inp.classList.contains('numin2'))st.val2=inp.value;else st.val=inp.value};
     inp.onkeydown=function(e){if(e.key==='Enter'){var b=v.querySelector('[data-act=ccheck],[data-act=cfinish]');if(b&&!b.disabled)b.click()}}});
-  v.querySelectorAll('.unitsel').forEach(function(s){s.onchange=function(){calcState(s).unit=+s.value}});
+  v.querySelectorAll('.unitsel').forEach(function(s){s.onchange=function(){var st=calcState(s);if(s.classList.contains('unitsel2'))st.unit2=+s.value;else st.unit=+s.value}});
+  v.querySelectorAll('.chsel').forEach(function(s){s.onchange=function(){calcState(s).ch=+s.value}});
   v.querySelectorAll('input[data-step]').forEach(function(c){c.onchange=function(){calcState(c).self[+c.dataset.step]=c.checked;render()}});
 }
 function calcState(el){var mode=el.closest('[data-mode]').dataset.mode;return mode==='test'?S.test.list[+el.dataset.i]:stateOf(mode)}
@@ -133,7 +156,7 @@ function calcAct(act,mode,b){
   if(act==='ccheck'){if(!calcCheck(st)){toast(u('numBad'));return}if(st.ok)addProg(1);render()}
   else if(act==='cshow'){st.shown=true;render()}
   else if(act==='cnew'){if(mode==='ex')calcNewEx();else{var l=OFFICIAL.map(function(o){return o.s}),i=l.indexOf(st.src);calcNewReal(l[(i+1)%l.length])}render()}
-  else if(act==='cfinish'){var bad=S.test.list.some(function(s){return isNaN(parseNum(s.val))});if(bad){toast(u('numBad'));return}
+  else if(act==='cfinish'){var bad=S.test.list.some(function(s){return isNaN(parseNum(s.val))||(s.pb.ans2&&isNaN(parseNum(s.val2)))||(s.pb.choice&&s.ch<0)});if(bad){toast(u('numBad'));return}
     var c=0;S.test.list.forEach(function(s){calcCheck(s);if(s.ok)c++});S.test.done=true;addProg(c);render()}
   else if(act==='cnewtest'){calcNewTest();render()}
 }
@@ -144,7 +167,8 @@ function calcPrint(){
   h+='<h2>'+u('sheetT')+' — '+ITEM.title[lang]+'</h2><div class="who"><span>'+u('name')+':</span><span style="flex:.4">'+u('cls')+':</span><span style="flex:.5">'+u('date')+':</span></div>';
   list.forEach(function(pb,i){h+='<div class="set pprob"><div class="h">'+(i+1)+'.</div><div class="pt">'+pb.text[lang]+'</div>'+(pb.fig?'<div class="pfig">'+pb.fig()+'</div>':'')+'<div class="lines"><div></div><div></div><div></div></div><div class="pans">'+u('answer')+' ____________________</div></div>'});
   h+='<div class="keyp"><h2>'+u('keyT')+'</h2>';
-  list.forEach(function(pb,i){h+='<div class="kk"><b>'+(i+1)+'.</b> '+pb.steps[pb.steps.length-2].f+' <b>= '+ansText(pb)+'</b></div>'});
+  list.forEach(function(pb,i){var fin=pb.steps.filter(function(s){return s.d&&s.d.ro==='formula finală'})[0]||pb.steps[pb.steps.length-2];
+    h+='<div class="kk"><b>'+(i+1)+'.</b> '+(pb.ans2?pb.ans2.lab[lang]+' '+ansText2(pb)+'; ':'')+(typeof fin.f==='function'?fin.f():fin.f)+' <b>= '+ansText(pb)+'</b>'+(pb.choice?'; '+pb.choice.o[pb.choice.k][lang]:'')+'</div>'});
   h+='<div class="foot">BAC Fizică · '+u('aut')+' Godovaniuc Sergiu, Godovaniuc Ana · CC BY-NC-SA 4.0</div></div>';
   $('print').innerHTML=h;
 }

@@ -4,7 +4,7 @@ title:{ro:'Termodinamica gazului ideal',ru:'Термодинамика идеа�
 part:{ro:'Partea a II-a',ru:'Часть II',en:'Part II'},domains:['term']};
 function UQ(){return [[L3('J','Дж'),1],[L3('kJ','кДж'),1e3],[L3('MJ','МДж'),1e6]]}
 function UT(){return [[L3('K','К'),1]]}
-function A8(pb){return {f:ansText(pb)+(pb.ans.abs?' <span style="font-size:13px;color:var(--muted)">('+{ro:'semnul „−” arată căldura cedată',ru:'знак «−» означает отданную теплоту',en:'a “−” sign means heat given off'}[lang]+')</span>':''),p:2,d:L3('valoarea numerică 1 p, unitatea 1 p','числовое значение 1 б, единица 1 б','value 1 pt, unit 1 pt')}}
+function A8(pb){return {f:function(){return ansText(pb)+(pb.ans.abs?' <span style="font-size:13px;color:var(--muted)">('+{ro:'semnul „−” arată căldura cedată',ru:'знак «−» означает отданную теплоту',en:'a “−” sign means heat given off'}[lang]+')</span>':'')},p:2,d:L3('valoarea numerică 1 p, unitatea 1 p','числовое значение 1 б, единица 1 б','value 1 pt, unit 1 pt')}}
 var FIN=L3('formula finală','итоговая формула','final formula');
 var S8={I:{f:'<i>Q</i> = Δ<i>U</i> + <i>L</i>',p:1,d:L3('principiul I al termodinamicii','первый закон термодинамики','first law of thermodynamics')},
   dU:{f:'Δ<i>U</i> = '+fr('3','2')+'<i>νR</i>Δ<i>T</i>',p:1,d:L3('variația energiei interne (gaz monoatomic)','изменение внутренней энергии (одноатомный газ)','change in internal energy (monatomic gas)')},

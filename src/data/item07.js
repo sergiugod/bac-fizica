@@ -2,7 +2,7 @@
 var ITEM={n:7,type:'calc',printN:7,points:7,
 title:{ro:'Electrostatică și lucru mecanic',ru:'Электростатика и работа',en:'Electrostatics & work'},
 part:{ro:'Partea a II-a',ru:'Часть II',en:'Part II'},domains:['el','mec']};
-function A7(pb){return {f:ansText(pb),p:2,d:L3('valoarea numerică 1 p, unitatea 1 p','числовое значение 1 б, единица 1 б','value 1 pt, unit 1 pt')}}
+function A7(pb){return {f:function(){return ansText(pb)},p:2,d:L3('valoarea numerică 1 p, unitatea 1 p','числовое значение 1 б, единица 1 б','value 1 pt, unit 1 pt')}}
 var FIN=L3('formula finală','итоговая формула','final formula');
 var GENS={
 /* punctul în care câmpul rezultant este nul */
